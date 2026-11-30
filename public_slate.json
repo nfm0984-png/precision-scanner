@@ -1,7 +1,7 @@
 {
  "source": "precision",
- "ts": 1796058375,
- "updatedAt": "Mon Nov 30 · 9:06 AM PT",
+ "ts": 1796059440,
+ "updatedAt": "Mon Nov 30 · 9:24 AM PT",
  "picks": [
   {
    "ticker": "KXNFLGAME-26NOV30CARTB-CAR",
@@ -24,7 +24,7 @@
    "startTs": 1796061600,
    "lane": "p-soccer",
    "verdict": "GOOD",
-   "price": 0.46,
+   "price": 0.47,
    "maxPay": 0.62,
    "url": "https://kalshi.com/markets/kxsuperliggame/turkish-super-lig-game/kxsuperliggame-26nov30besgal",
    "combo": false
