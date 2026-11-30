@@ -66,8 +66,8 @@ table.t td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
 .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--text);color:var(--bg);padding:9px 16px;border-radius:999px;font-weight:700;font-size:13px;opacity:0;transition:opacity .2s;pointer-events:none}
 .toast.on{opacity:1}
 
-.dots{display:flex;align-items:center;flex-wrap:wrap;gap:2px;margin:2px 0}
-.dot{width:7px;height:7px;flex:none;border-radius:50%;display:inline-block;background:#6b7280}
+.dots{display:flex;align-items:center;flex-wrap:wrap;gap:3px;margin:2px 0}
+.dot{width:9px;height:9px;flex:none;border-radius:50%;display:inline-block;background:#6b7280}
 .dot.w{background:#2EE6A0}.dot.l{background:#FF5A5A}
 .dcap{font-size:11px;color:var(--mut,#9ca3af);margin-left:6px;white-space:nowrap}
 .sz{display:inline-block;font-size:11px;font-weight:700;padding:1px 7px;border-radius:999px;margin-left:4px;vertical-align:1px}
