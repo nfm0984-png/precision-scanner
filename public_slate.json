@@ -1,7 +1,7 @@
 {
  "source": "precision",
- "ts": 1796059549,
- "updatedAt": "Mon Nov 30 · 9:25 AM PT",
+ "ts": 1796061885,
+ "updatedAt": "Mon Nov 30 · 10:04 AM PT",
  "picks": [
   {
    "ticker": "KXNFLGAME-26NOV30CARTB-CAR",
@@ -17,16 +17,16 @@
    "combo": false
   },
   {
-   "ticker": "KXSUPERLIGGAME-26NOV30BESGAL-BES",
-   "yesNo": "Yes",
-   "side": "YES · Besiktas",
-   "game": "Besiktas vs Galatasaray",
-   "startTs": 1796061600,
+   "ticker": "KXLALIGAGAME-26NOV30ESPGET-TIE",
+   "yesNo": "No",
+   "side": "NO · Tie",
+   "game": "Espanyol vs Getafe",
+   "startTs": 1796068800,
    "lane": "p-soccer",
    "verdict": "GOOD",
-   "price": 0.47,
-   "maxPay": 0.62,
-   "url": "https://kalshi.com/markets/kxsuperliggame/turkish-super-lig-game/kxsuperliggame-26nov30besgal",
+   "price": 0.7,
+   "maxPay": 0.75,
+   "url": "https://kalshi.com/markets/kxlaligagame/la-liga-game/kxlaligagame-26nov30espget",
    "combo": false
   },
   {

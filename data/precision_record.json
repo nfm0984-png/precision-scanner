@@ -22,7 +22,7 @@
    "pro": "CAUTION",
    "startTs": 1796083200,
    "firstTs": 1796056818,
-   "lastSeenTs": 1796059549,
+   "lastSeenTs": 1796061885,
    "status": "open",
    "result": ""
   },
@@ -47,7 +47,7 @@
    "pro": "CAUTION",
    "startTs": 1796087700,
    "firstTs": 1796056818,
-   "lastSeenTs": 1796059549,
+   "lastSeenTs": 1796061885,
    "status": "open",
    "result": ""
   },
@@ -75,8 +75,34 @@
    "lastSeenTs": 1796059549,
    "status": "open",
    "result": ""
+  },
+  "2026-11-30|KXLALIGAGAME-26NOV30ESPGET-TIE|NO": {
+   "ticker": "KXLALIGAGAME-26NOV30ESPGET-TIE",
+   "side": "NO",
+   "label": "Tie is the result — NO · Tie",
+   "game": "Espanyol vs Getafe",
+   "league": "LAL",
+   "sport": "Soccer",
+   "lane": "p-soccer",
+   "lanes": [
+    "p-soccer",
+    "p-one"
+   ],
+   "combo": false,
+   "legs": 0,
+   "price": 0.7,
+   "band": "70–79¢",
+   "agree": 1,
+   "verdict": "GOOD",
+   "tier": "building",
+   "pro": "OK",
+   "startTs": 1796068800,
+   "firstTs": 1796061885,
+   "lastSeenTs": 1796061885,
+   "status": "open",
+   "result": ""
   }
  },
- "updatedTs": 1796059549,
- "updatedAt": "Mon Nov 30 · 9:25 AM PT"
+ "updatedTs": 1796061885,
+ "updatedAt": "Mon Nov 30 · 10:04 AM PT"
 }
