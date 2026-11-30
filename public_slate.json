@@ -1,7 +1,7 @@
 {
  "source": "precision",
- "ts": 1796078527,
- "updatedAt": "Mon Nov 30 · 2:42 PM PT",
+ "ts": 1796083117,
+ "updatedAt": "Mon Nov 30 · 3:58 PM PT",
  "picks": [
   {
    "ticker": "KXNHLGAME-26NOV30CARNYR-NYR",
@@ -11,7 +11,7 @@
    "startTs": 1796083200,
    "lane": "p-dog",
    "verdict": "GOOD",
-   "price": 0.36,
+   "price": 0.37,
    "maxPay": 0.4,
    "url": "https://kalshi.com/markets/kxnhlgame/nhl-game/kxnhlgame-26nov30carnyr",
    "combo": false
