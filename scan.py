@@ -150,7 +150,7 @@ def kalshi_candidates(k):
                     "stake": round(f(b.get("cost"), 0) or 0), "avg": f(b.get("avg")), "size": (b.get("size") or {}).get("label"),
                     "profile": (cmap.get((b.get("name") or "").lower()) or {}).get("profileUrl"),
                     "kname": (b.get("name") or "").lower(),
-                } for b in backers][:4],
+                } for b in backers][:8],
                 "mm": False, "jackpot": bool(cap.get("oneOff")),
             })
     return out
@@ -220,7 +220,7 @@ def poly_candidates(p):
                     "usd": f(s.get("usd")) or sum(f(b.get("cost"), 0) for b in backers), "agree": int(s.get("cappers") or len(backers) or 1),
                     "cappers": [x["name"] for x in people], "capRoi": best[0], "capN": best[1],
                     "sizeTag": "high" if "high" in tags else ("fun" if tags and all(t == "fun" for t in tags) else (tags[0] if tags else None)),
-                    "sizeLabel": (people[0].get("size") if people else None), "people": people[:4],
+                    "sizeLabel": (people[0].get("size") if people else None), "people": people[:8],
                     "opp": {"ticker": s.get("oppTicker"), "contract": s.get("oppContract"), "action": s.get("oppAction"), "price": f(s.get("oppPrice"))},
                     "mm": mm, "jackpot": jack, "flipped": flip, "wallets": [x["wallet"] for x in people if x.get("wallet")],
                 })
@@ -544,6 +544,21 @@ def main():
     kmed = form.kalshi_medians(kd.get("bet_size_history"))
     print("feeds loaded", int(time.time()) - now, "s")
     cands = kalshi_candidates(K) + poly_candidates(P)
+    # display-only: who is on the opposite side of each contract (real backers from either scanner)
+    by_cid, by_tk = defaultdict(list), defaultdict(list)
+    for c in cands:
+        if c.get("cid"):
+            by_cid[c["cid"]].append(c)
+        if c.get("ticker"):
+            by_tk[c["ticker"]].append(c)
+    opp_people = {}
+    for c in cands:
+        o = [x for d in (by_cid.get(c["cid"], []) if c.get("cid") else []) if d.get("polySide") and c.get("polySide") and d["polySide"] != c["polySide"] for x in d.get("people") or []]
+        o += [x for d in by_tk.get(c.get("ticker"), []) if d.get("yesNo") != c.get("yesNo") for x in d.get("people") or []]
+        lst = opp_people.setdefault((c.get("ticker"), c.get("yesNo")), [])
+        for x in o:
+            if x.get("name") not in {y.get("name") for y in lst}:
+                lst.append(x)
     for c in cands:  # display-only: last-20 form strip + usual bet size per capper
         for x in c.get("people") or []:
             nm = (x.get("name") or "").lower()
@@ -638,7 +653,8 @@ def main():
                           "entry": c.get("entry"), "usd": round(f(c.get("usd"), 0) or 0), "agree": c.get("agree"), "capN": c.get("capN"),
                           "capRoi": c.get("capRoi"), "startTs": c.get("startTs"), "start": pt(c.get("startTs")), "golden": c.get("source") == "poly-proven",
                           "provenVerdict": c.get("provenVerdict"), "what": what, "why": why, "url": c.get("url"), "combo": bool(c.get("combo")),
-                          "names": (c.get("cappers") or [])[:3]})
+                          "names": (c.get("cappers") or [])[:3],
+                          "who": [{k: x.get(k) for k in ("name", "stake", "med", "dots")} for x in (c.get("people") or [])[:8]]})
     for c in cands:
         m = mk.get(c["ticker"])
         if not m or not kalshi.is_open(m):
@@ -809,6 +825,8 @@ def main():
     strip = ("wallets",)
     def view(c):
         d = {k: v for k, v in c.items() if k not in strip}
+        if not c.get("combo"):
+            d["oppPeople"] = (opp_people.get((c.get("ticker"), c.get("yesNo"))) or [])[:6]
         return d
     dash = {
         "updatedTs": now, "updatedAt": pt(now), "errors": errors,
