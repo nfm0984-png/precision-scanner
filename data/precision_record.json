@@ -22,7 +22,7 @@
    "pro": "CAUTION",
    "startTs": 1796083200,
    "firstTs": 1796056818,
-   "lastSeenTs": 1796061885,
+   "lastSeenTs": 1796065829,
    "status": "open",
    "result": ""
   },
@@ -47,7 +47,7 @@
    "pro": "CAUTION",
    "startTs": 1796087700,
    "firstTs": 1796056818,
-   "lastSeenTs": 1796061885,
+   "lastSeenTs": 1796065829,
    "status": "open",
    "result": ""
   },
@@ -98,11 +98,62 @@
    "pro": "OK",
    "startTs": 1796068800,
    "firstTs": 1796061885,
-   "lastSeenTs": 1796061885,
+   "lastSeenTs": 1796065829,
+   "status": "open",
+   "result": ""
+  },
+  "2026-11-30|KXNHLGAME-26NOV30CHIWPG-CHI|YES": {
+   "ticker": "KXNHLGAME-26NOV30CHIWPG-CHI",
+   "side": "YES",
+   "label": "Chicago wins — YES · Chicago",
+   "game": "Winnipeg Jets vs Chicago Blackhawks",
+   "league": "NHL",
+   "sport": "NHL",
+   "lane": "p-dog",
+   "lanes": [
+    "p-dog"
+   ],
+   "combo": false,
+   "legs": 0,
+   "price": 0.27,
+   "band": "<40¢",
+   "agree": 1,
+   "verdict": "GOOD",
+   "tier": "proven",
+   "pro": "CAUTION",
+   "startTs": 1796085000,
+   "firstTs": 1796065829,
+   "lastSeenTs": 1796065829,
+   "status": "open",
+   "result": ""
+  },
+  "2026-11-30|KXLIGAPORTUGALSPREAD-26NOV30CASBRA-BRA2|NO": {
+   "ticker": "KXLIGAPORTUGALSPREAD-26NOV30CASBRA-BRA2",
+   "side": "NO",
+   "label": "Braga wins by more than 1.5 goals? — NO · Braga wins by more than 1.5 goals",
+   "game": "Casa Pia AC vs SC Braga - More Markets",
+   "league": "POR",
+   "sport": "Soccer",
+   "lane": "p-soccer",
+   "lanes": [
+    "p-soccer",
+    "p-one"
+   ],
+   "combo": false,
+   "legs": 0,
+   "price": 0.62,
+   "band": "55–69¢",
+   "agree": 1,
+   "verdict": "STRONG",
+   "tier": "proven",
+   "pro": "OK",
+   "startTs": 1796069700,
+   "firstTs": 1796065829,
+   "lastSeenTs": 1796065829,
    "status": "open",
    "result": ""
   }
  },
- "updatedTs": 1796061885,
- "updatedAt": "Mon Nov 30 · 10:04 AM PT"
+ "updatedTs": 1796065829,
+ "updatedAt": "Mon Nov 30 · 11:10 AM PT"
 }
