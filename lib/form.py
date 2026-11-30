@@ -1,7 +1,7 @@
 """Capper form strips: ordered W/L/P results (oldest -> newest), real graded data only. Display-only."""
 from statistics import median
 
-N = 20
+N = 10
 _MAP = {"win": "W", "won": "W", "loss": "L", "lost": "L", "push": "P", "void": "P"}
 
 

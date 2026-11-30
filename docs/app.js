@@ -30,7 +30,7 @@
     }).join("") + "</ul></details>";
   }
   function dotsRow(d, none) {
-    d = String(d || "").replace(/[^WLP]/g, "").slice(-20);
+    d = String(d || "").replace(/[^WLP]/g, "").slice(-10);
     if (!d) return none ? '<div class="dots"><span class="dcap">No history yet</span></div>' : "";
     var w = (d.match(/W/g) || []).length, l = (d.match(/L/g) || []).length, cap = "Last " + d.length + ": " + w + "-" + l;
     return '<div class="dots" title="' + cap + ' (oldest → newest)">' + d.split("").map(function (ch) { return '<i class="dot ' + (ch === "W" ? "w" : ch === "L" ? "l" : "p") + '"></i>'; }).join("") + '<span class="dcap">' + cap + "</span></div>";

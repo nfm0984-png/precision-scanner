@@ -12,7 +12,7 @@ class FormTest(unittest.TestCase):
                         {"id": "a|T4|No", "nickname": "Ann", "startTs": 4, "status": "push"}]}
         self.assertEqual(form.kalshi_seq(sr, tp)["ann"], "LWP")
         many = {"picks": {"x|%d" % i: {"capper": "B", "startTs": i, "status": "win" if i % 2 else "loss"} for i in range(30)}}
-        self.assertEqual(len(form.kalshi_seq(many, None)["b"]), 20)
+        self.assertEqual(len(form.kalshi_seq(many, None)["b"]), 10)
         self.assertEqual(form.kalshi_seq(many, None)["b"][-1], "W")
 
     def test_poly_and_merge(self):

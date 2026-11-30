@@ -164,7 +164,7 @@ def _pick_rec(recs, w, league, fam):
     return None
 
 
-def last_dots(c, k=20):
+def last_dots(c, k=10):
     """Up to the last k graded results (oldest->newest, W/L/P) from the Polymarket scanner's capper ledger; '' if none."""
     d = "".join(x for x in str(((c or {}).get("last20") or {}).get("dots") or "").upper() if x in "WLP")
     return d[-k:]
