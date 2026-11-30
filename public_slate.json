@@ -1,19 +1,19 @@
 {
  "source": "precision",
- "ts": 1796074043,
- "updatedAt": "Mon Nov 30 · 1:27 PM PT",
+ "ts": 1796078527,
+ "updatedAt": "Mon Nov 30 · 2:42 PM PT",
  "picks": [
   {
-   "ticker": "KXNHLGAME-26NOV30CHIWPG-CHI",
+   "ticker": "KXNHLGAME-26NOV30CARNYR-NYR",
    "yesNo": "Yes",
-   "side": "YES · Chicago",
-   "game": "Winnipeg Jets vs Chicago Blackhawks",
-   "startTs": 1796085000,
+   "side": "YES · New York R",
+   "game": "New York Rangers vs Carolina Hurricanes",
+   "startTs": 1796083200,
    "lane": "p-dog",
    "verdict": "GOOD",
-   "price": 0.27,
-   "maxPay": 0.35,
-   "url": "https://kalshi.com/markets/kxnhlgame/nhl-game/kxnhlgame-26nov30chiwpg",
+   "price": 0.36,
+   "maxPay": 0.4,
+   "url": "https://kalshi.com/markets/kxnhlgame/nhl-game/kxnhlgame-26nov30carnyr",
    "combo": false
   },
   {
@@ -27,19 +27,6 @@
    "price": 0.37,
    "maxPay": 0.43,
    "url": "https://kalshi.com/markets/kxnflgame/nfl-game/kxnflgame-26nov30cartb",
-   "combo": false
-  },
-  {
-   "ticker": "KXNHLGAME-26NOV30CARNYR-NYR",
-   "yesNo": "Yes",
-   "side": "YES · New York R",
-   "game": "New York Rangers vs Carolina Hurricanes",
-   "startTs": 1796083200,
-   "lane": "p-dog",
-   "verdict": "LEAN",
-   "price": 0.36,
-   "maxPay": 0.4,
-   "url": "https://kalshi.com/markets/kxnhlgame/nhl-game/kxnhlgame-26nov30carnyr",
    "combo": false
   }
  ]
