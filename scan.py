@@ -21,7 +21,7 @@ from zoneinfo import ZoneInfo
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, ROOT)
-from lib import rules, orca, procheck, kalshi, extras  # noqa: E402
+from lib import rules, orca, procheck, kalshi, extras, form  # noqa: E402
 
 PT = ZoneInfo("America/Los_Angeles")
 DOCS, DATA = os.path.join(ROOT, "docs"), os.path.join(ROOT, "data")
@@ -149,6 +149,7 @@ def kalshi_candidates(k):
                     "sportRec": b.get("sportRec"), "comboRec": crec.get((b.get("name") or "").lower()) or None,
                     "stake": round(f(b.get("cost"), 0) or 0), "avg": f(b.get("avg")), "size": (b.get("size") or {}).get("label"),
                     "profile": (cmap.get((b.get("name") or "").lower()) or {}).get("profileUrl"),
+                    "kname": (b.get("name") or "").lower(),
                 } for b in backers][:4],
                 "mm": False, "jackpot": bool(cap.get("oneOff")),
             })
@@ -163,7 +164,7 @@ def _pick_rec(recs, w, league, fam):
     return None
 
 
-def last_dots(c, k=10):
+def last_dots(c, k=20):
     """Up to the last k graded results (oldest->newest, W/L/P) from the Polymarket scanner's capper ledger; '' if none."""
     d = "".join(x for x in str(((c or {}).get("last20") or {}).get("dots") or "").upper() if x in "WLP")
     return d[-k:]
@@ -535,8 +536,20 @@ def main():
     except Exception as e:  # noqa: BLE001
         P, _ = {}, errors.append("Polymarket Scanner feed unreachable (%s)" % type(e).__name__)
 
+    try:
+        kd = {n: http_json(raw_url(SOURCES["kalshi"], "data/%s.json" % n), timeout=60) for n in ("scanner_record", "trial_picks", "bet_size_history")}
+    except Exception as e:  # noqa: BLE001
+        kd, _ = {}, errors.append("Kalshi capper history unreachable (%s)" % type(e).__name__)
+    capper_form = form.merge(form.poly_seq(P), form.kalshi_seq(kd.get("scanner_record"), kd.get("trial_picks")))
+    kmed = form.kalshi_medians(kd.get("bet_size_history"))
     print("feeds loaded", int(time.time()) - now, "s")
     cands = kalshi_candidates(K) + poly_candidates(P)
+    for c in cands:  # display-only: last-20 form strip + usual bet size per capper
+        for x in c.get("people") or []:
+            nm = (x.get("name") or "").lower()
+            x["dots"] = capper_form.get(nm) or capper_form.get((x.get("wallet") or "").lower()) or x.get("dots") or ""
+            if not x.get("med") and x.get("kname"):
+                x["med"] = kmed.get(x["kname"])
     tmap = poly_ticker_map(P)
     # merge duplicates (same Kalshi contract from several sources)
     merged = {}
@@ -805,6 +818,7 @@ def main():
         "lanes": rules.LANES, "record": ledger_summary(rec),
         "decisions": sorted(decisions, key=lambda d: (d["what"] != "pick", d["what"] != "on deck", d.get("startTs") or 0))[:250],
         "double": extras.precision_double(picks), "alerts": extras.alerts(feeds, tmap_cid, now),
+        "capperForm": capper_form,
         "polyAlerts": ((P.get("alerts") or {}).get("alerts") or [])[:30], "top100": extras.top_cappers(P),
         "cashout": extras.cashout(rec, pmk, K, now),
         "guardrails": ["$2–4 a ticket ($5 only for a STRONG 2-leg combo from proven cappers)", "About $40 a day total, never more than ~10% of the balance on one ticket",

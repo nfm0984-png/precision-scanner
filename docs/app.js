@@ -29,11 +29,19 @@
       return '<li><span class="i ' + k + '">' + s + "</span><span>" + esc(i.t) + "</span></li>";
     }).join("") + "</ul></details>";
   }
-  function dotsRow(d) {
-    d = String(d || "").replace(/[^WLP]/g, "").slice(-10);
-    if (!d) return "";
+  function dotsRow(d, none) {
+    d = String(d || "").replace(/[^WLP]/g, "").slice(-20);
+    if (!d) return none ? '<div class="dots"><span class="dcap">No history yet</span></div>' : "";
     var w = (d.match(/W/g) || []).length, l = (d.match(/L/g) || []).length, cap = "Last " + d.length + ": " + w + "-" + l;
     return '<div class="dots" title="' + cap + ' (oldest → newest)">' + d.split("").map(function (ch) { return '<i class="dot ' + (ch === "W" ? "w" : ch === "L" ? "l" : "p") + '"></i>'; }).join("") + '<span class="dcap">' + cap + "</span></div>";
+  }
+  function formOf(name) { return ((D.capperForm || {})[String(name || "").toLowerCase()]) || ""; }
+  function formStrip(c) {
+    var p = (c.people || []).length ? c.people : (c.cappers || []).map(function (n) { return { name: n }; });
+    if (!p.length) return "";
+    return '<div class="form">' + p.map(function (x) {
+      return '<div class="frow"><span class="fname">' + esc(x.name) + "</span>" + sizeBadge(x) + dotsRow(x.dots || formOf(x.name), true) + "</div>";
+    }).join("") + "</div>";
   }
   function sizeBadge(x) {
     if (!(x.med > 0) || !(x.stake > 0)) return "";
@@ -47,7 +55,7 @@
       var sr = x.sportRec || {}, rec = x.rec || [];
       return '<div class="mini" style="padding:6px 0;border-bottom:1px solid var(--line)"><div class="l"><b>' + esc(x.name) + "</b>" + sizeBadge(x) + (x.badge ? ' <span class="b a">' + esc(x.badge) + "</span>" : "") + (x.tier ? ' <span class="b n">' + esc(x.tier) + "</span>" : "") +
         '<div class="note">' + (rec[0] != null ? rec[0] + "-" + rec[1] + " overall · " : "") + (sr.n ? esc(sr.sport || "Sport") + " " + sr.w + "-" + sr.l + (sr.roi != null ? " (" + pct(sr.roi) + ")" : "") + " · " : "") + "month " + esc(x.month || "—") + " · all-time " + esc(x.allTime || "—") + "</div>" +
-        dotsRow(x.dots) + (x.size ? '<div class="note">' + esc(x.size) + "</div>" : "") + '</div><div class="r">' + usd(x.stake) + (x.avg ? "<br>@ " + c100(x.avg) : "") + "</div></div>";
+        (x.size ? '<div class="note">' + esc(x.size) + "</div>" : "") + '</div><div class="r">' + usd(x.stake) + (x.avg ? "<br>@ " + c100(x.avg) : "") + "</div></div>";
     }).join("") + "</details>";
   }
   function orcaBlock(c) {
@@ -100,7 +108,7 @@
       '<div class="mtitle">' + esc(c.combo ? "Kalshi combo" : (mk.title || c.game)) + "</div>" +
       '<div class="side ' + (yes ? "yes" : "no") + '">' + (c.combo ? "BUY YES · " + (c.legs || []).length + "-leg combo" : "BUY " + esc(c.sideText)) + "</div>" +
       '<div class="meta">' + esc(c.matchup || c.game) + " · " + esc(c.start) + " · via " + esc(SRC[c.source] || c.source) + (c.alsoFrom ? " + " + esc(c.alsoFrom.map(function (s) { return SRC[s] || s; }).join(", ")) : "") + "</div>" +
-      legs(c) +
+      legs(c) + formStrip(c) +
       '<div class="prices"><div><span>Now</span><b>' + c100(c.price) + "</b></div><div><span>Pay up to</span><b>" + c100(c.maxPay) + "</b></div><div><span>Stake</span><b>" + esc(c.stake) + "</b></div><div><span>Payout</span><b>" + payout + "</b></div></div>" +
       '<div class="actions"><a class="btn k" href="' + esc(c.url) + '" target="_blank" rel="noopener">Open on Kalshi ↗</a><button class="btn" onclick="__copy(' + i + "," + (deck ? 1 : 0) + ')">Copy bet</button></div>' +
       ((c.redFlags || []).length ? '<div class="flag">⚠ ' + esc(c.redFlags.join(" · ")) + "</div>" : "") +
@@ -131,6 +139,7 @@
       var tag = d.what === "pick" ? '<span class="b g">In Precision</span>' : d.what === "on deck" ? '<span class="b bl">On deck</span>' : '<span class="b r">Cut</span>';
       return '<div class="card"><div class="mini"><div class="l">' + (d.rank ? '<span class="rank">#' + d.rank + "</span> " : "") + tag + (d.golden ? ' <span class="b a">Golden ' + esc(d.provenVerdict || "") + "</span>" : "") + ' <span class="b n">' + esc(d.sport || "") + "</span>" +
         '<div style="margin-top:6px;font-weight:650">' + esc(d.label) + '</div><div class="note">' + esc(d.start || "") + " · " + usd(d.usd) + (d.agree > 1 ? " · " + d.agree + " whales" : "") + (d.names && d.names.length ? " · " + esc(d.names.join(", ")) : "") + (d.capN ? " · record n=" + d.capN + (d.capRoi != null ? " " + pct(d.capRoi) : "") : "") + "</div>" +
+        ((d.names || []).length ? '<div class="form">' + d.names.map(function (n) { return '<div class="frow"><span class="fname">' + esc(n) + "</span>" + dotsRow(formOf(n), true) + "</div>"; }).join("") + "</div>" : "") +
         ((d.why || []).length ? '<div class="note" style="color:var(--red)">Why cut: ' + esc(d.why.join(" · ")) + "</div>" : "") + '</div><div class="r">' + c100(d.price) + (d.entry ? "<br>entry " + c100(d.entry) : "") + (d.url ? '<br><a href="' + esc(d.url) + '" target="_blank" rel="noopener">Kalshi ↗</a>' : "") + "</div></div></div>";
     }).join("");
   }
