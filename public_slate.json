@@ -1,21 +1,8 @@
 {
  "source": "precision",
- "ts": 1796065829,
- "updatedAt": "Mon Nov 30 · 11:10 AM PT",
+ "ts": 1796066111,
+ "updatedAt": "Mon Nov 30 · 11:15 AM PT",
  "picks": [
-  {
-   "ticker": "KXNHLGAME-26NOV30CHIWPG-CHI",
-   "yesNo": "Yes",
-   "side": "YES · Chicago",
-   "game": "Winnipeg Jets vs Chicago Blackhawks",
-   "startTs": 1796085000,
-   "lane": "p-dog",
-   "verdict": "GOOD",
-   "price": 0.27,
-   "maxPay": 0.35,
-   "url": "https://kalshi.com/markets/kxnhlgame/nhl-game/kxnhlgame-26nov30chiwpg",
-   "combo": false
-  },
   {
    "ticker": "KXLIGAPORTUGALSPREAD-26NOV30CASBRA-BRA2",
    "yesNo": "No",
