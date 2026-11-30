@@ -29,14 +29,25 @@
       return '<li><span class="i ' + k + '">' + s + "</span><span>" + esc(i.t) + "</span></li>";
     }).join("") + "</ul></details>";
   }
+  function dotsRow(d) {
+    d = String(d || "").replace(/[^WLP]/g, "").slice(-10);
+    if (!d) return "";
+    var w = (d.match(/W/g) || []).length, l = (d.match(/L/g) || []).length, cap = "Last " + d.length + ": " + w + "-" + l;
+    return '<div class="dots" title="' + cap + ' (oldest → newest)">' + d.split("").map(function (ch) { return '<i class="dot ' + (ch === "W" ? "w" : ch === "L" ? "l" : "p") + '"></i>'; }).join("") + '<span class="dcap">' + cap + "</span></div>";
+  }
+  function sizeBadge(x) {
+    if (!(x.med > 0) || !(x.stake > 0)) return "";
+    var m = x.stake / x.med, k = m >= 1.5 ? ["big", "Big"] : m <= 0.5 ? ["fun", "Fun"] : ["avg", "Avg"];
+    return ' <span class="sz ' + k[0] + '" title="' + usd(x.stake) + " vs usual " + usd(x.med) + '">' + k[1] + " " + m.toFixed(1) + "x</span>";
+  }
   function people(c) {
     var p = c.people || [];
     if (!p.length) return "";
     return '<details><summary>Cappers (' + p.length + ")</summary>" + p.map(function (x) {
       var sr = x.sportRec || {}, rec = x.rec || [];
-      return '<div class="mini" style="padding:6px 0;border-bottom:1px solid var(--line)"><div class="l"><b>' + esc(x.name) + "</b>" + (x.badge ? ' <span class="b a">' + esc(x.badge) + "</span>" : "") + (x.tier ? ' <span class="b n">' + esc(x.tier) + "</span>" : "") +
+      return '<div class="mini" style="padding:6px 0;border-bottom:1px solid var(--line)"><div class="l"><b>' + esc(x.name) + "</b>" + sizeBadge(x) + (x.badge ? ' <span class="b a">' + esc(x.badge) + "</span>" : "") + (x.tier ? ' <span class="b n">' + esc(x.tier) + "</span>" : "") +
         '<div class="note">' + (rec[0] != null ? rec[0] + "-" + rec[1] + " overall · " : "") + (sr.n ? esc(sr.sport || "Sport") + " " + sr.w + "-" + sr.l + (sr.roi != null ? " (" + pct(sr.roi) + ")" : "") + " · " : "") + "month " + esc(x.month || "—") + " · all-time " + esc(x.allTime || "—") + "</div>" +
-        (x.size ? '<div class="note">' + esc(x.size) + "</div>" : "") + '</div><div class="r">' + usd(x.stake) + (x.avg ? "<br>@ " + c100(x.avg) : "") + "</div></div>";
+        dotsRow(x.dots) + (x.size ? '<div class="note">' + esc(x.size) + "</div>" : "") + '</div><div class="r">' + usd(x.stake) + (x.avg ? "<br>@ " + c100(x.avg) : "") + "</div></div>";
     }).join("") + "</details>";
   }
   function orcaBlock(c) {

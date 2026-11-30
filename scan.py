@@ -163,6 +163,12 @@ def _pick_rec(recs, w, league, fam):
     return None
 
 
+def last_dots(c, k=10):
+    """Up to the last k graded results (oldest->newest, W/L/P) from the Polymarket scanner's capper ledger; '' if none."""
+    d = "".join(x for x in str(((c or {}).get("last20") or {}).get("dots") or "").upper() if x in "WLP")
+    return d[-k:]
+
+
 def poly_candidates(p):
     ch = p.get("capperHistory") or {}
     cmap = {(c.get("wallet") or "").lower(): c for c in ch.get("cappers") or []}
@@ -200,7 +206,7 @@ def poly_candidates(p):
                         "rec": [c.get("w"), c.get("l")] if c else None, "roi": f(c.get("roi")) if c else None,
                         "sportRec": {"sport": b.get("sport"), "w": b.get("sw"), "l": b.get("sl"), "n": sn, "roi": sroi},
                         "month": money((win.get("month") or {}).get("pnl")), "allTime": money((win.get("all") or {}).get("pnl") or c.get("profit")),
-                        "badge": c.get("badge"), "f14": c.get("f14"),
+                        "badge": c.get("badge"), "f14": c.get("f14"), "dots": last_dots(c), "med": f(c.get("medBet")),
                         "stake": round(f(b.get("cost"), 0) or 0), "avg": f(b.get("avg")), "size": (b.get("size") or {}).get("label"),
                         "sizeTag": (b.get("size") or {}).get("tag"),
                     })
@@ -239,7 +245,7 @@ def poly_candidates(p):
             "people": [{"name": pp.get("name"), "wallet": w, "rec": pp.get("rec"), "roi": f(pp.get("roi")),
                         "sportRec": {"sport": pp.get("sport"), "w": sr.get("w"), "l": sr.get("l"), "n": sr.get("n"), "roi": sr.get("roi")},
                         "month": money((win.get("month") or {}).get("pnl")), "allTime": money((win.get("all") or {}).get("pnl") or c.get("profit")),
-                        "badge": pp.get("badge"), "f14": pp.get("f14"), "stake": round(f(pp.get("cost"), 0) or 0), "avg": f(pp.get("avg")),
+                        "badge": pp.get("badge"), "f14": pp.get("f14"), "dots": last_dots(c), "med": f(c.get("medBet")), "stake": round(f(pp.get("cost"), 0) or 0), "avg": f(pp.get("avg")),
                         "size": size.get("label"), "sizeTag": size.get("tag")}],
             "opp": {"contract": pp.get("opp")}, "mm": bool(c.get("mm")), "jackpot": bool(c.get("oneOff")), "flipped": False,
             "stale": bool(pp.get("stale")), "wallets": [w] if w else [], "proven": bool(pp.get("proven")), "elite": bool(pp.get("elite")),
