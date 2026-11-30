@@ -141,6 +141,11 @@ class Ranking(unittest.TestCase):
         ranked = sorted([small, prov], key=rules.rank_key, reverse=True)
         self.assertIs(ranked[0], prov)
 
+    def test_red_flag_ranks_last(self):
+        a = {"tier": "proven", "score": 40, "redFlags": ["smart money heavily on the other side"]}
+        b = {"tier": "building", "score": 10, "redFlags": []}
+        self.assertIs(sorted([a, b], key=rules.rank_key, reverse=True)[0], b)
+
     def test_shrink(self):
         self.assertLess(rules.shrink(100, 5, 30), rules.shrink(30, 300, 30))
 

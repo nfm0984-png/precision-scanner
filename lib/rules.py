@@ -273,5 +273,5 @@ def coin_flip(a_usd, b_usd, a_n, b_n):
 
 
 def rank_key(c):
-    """Proven records always above small samples; then score."""
-    return (1 if c.get("tier") == "proven" else 0, fnum(c.get("score"), 0) or 0)
+    """Red-flagged picks last; otherwise proven records always above small samples; then score."""
+    return (0 if c.get("redFlags") else 1, 1 if c.get("tier") == "proven" else 0, fnum(c.get("score"), 0) or 0)
