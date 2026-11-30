@@ -1,7 +1,7 @@
 {
  "source": "precision",
- "ts": 1796057321,
- "updatedAt": "Mon Nov 30 · 8:48 AM PT",
+ "ts": 1796058375,
+ "updatedAt": "Mon Nov 30 · 9:06 AM PT",
  "picks": [
   {
    "ticker": "KXNFLGAME-26NOV30CARTB-CAR",
@@ -24,7 +24,7 @@
    "startTs": 1796061600,
    "lane": "p-soccer",
    "verdict": "GOOD",
-   "price": 0.4,
+   "price": 0.46,
    "maxPay": 0.62,
    "url": "https://kalshi.com/markets/kxsuperliggame/turkish-super-lig-game/kxsuperliggame-26nov30besgal",
    "combo": false
@@ -37,7 +37,7 @@
    "startTs": 1796083200,
    "lane": "p-dog",
    "verdict": "LEAN",
-   "price": 0.35,
+   "price": 0.36,
    "maxPay": 0.4,
    "url": "https://kalshi.com/markets/kxnhlgame/nhl-game/kxnhlgame-26nov30carnyr",
    "combo": false
