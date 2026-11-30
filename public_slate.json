@@ -1,7 +1,7 @@
 {
  "source": "precision",
- "ts": 1796057081,
- "updatedAt": "Mon Nov 30 · 8:44 AM PT",
+ "ts": 1796057247,
+ "updatedAt": "Mon Nov 30 · 8:47 AM PT",
  "picks": [
   {
    "ticker": "KXNHLGAME-26NOV30CARNYR-NYR",
@@ -13,7 +13,7 @@
    "verdict": "LEAN",
    "price": 0.35,
    "maxPay": 0.4,
-   "url": "https://kalshi.com/markets/kxnhlgame-26nov30carnyr",
+   "url": "https://kalshi.com/markets/kxnhlgame/nhl-game/kxnhlgame-26nov30carnyr",
    "combo": false
   },
   {
@@ -26,7 +26,7 @@
    "verdict": "GOOD",
    "price": 0.37,
    "maxPay": 0.43,
-   "url": "https://kalshi.com/markets/kxnflgame-26nov30cartb",
+   "url": "https://kalshi.com/markets/kxnflgame/nfl-game/kxnflgame-26nov30cartb",
    "combo": false
   },
   {
@@ -39,7 +39,7 @@
    "verdict": "GOOD",
    "price": 0.4,
    "maxPay": 0.62,
-   "url": "https://kalshi.com/markets/kxsuperliggame-26nov30besgal",
+   "url": "https://kalshi.com/markets/kxsuperliggame/turkish-super-lig-game/kxsuperliggame-26nov30besgal",
    "combo": false
   }
  ]
