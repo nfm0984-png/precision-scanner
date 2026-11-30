@@ -736,6 +736,7 @@ def main():
             decide(c, "cut", ["score %.1f after OrcaLayer + pro-check (min %d)" % (c["score"], rules.MIN_SCORE)])
             continue
         c["checklist"], c["double"] = extras.checklist(c)
+        c["double"] = bool(c["double"] and not c.get("redFlags") and (c.get("pro") or {}).get("verdict") != "CAUTION")
         if c["double"]:
             c["score"] = round(c["score"] + 3, 2)
         c["matchup"] = (c.get("pro") or {}).get("matchup") or c.get("game")
