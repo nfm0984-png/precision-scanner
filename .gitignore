@@ -1,0 +1,8 @@
+__pycache__/
+.cache/
+*.pyc
+.orca_api_key
+.trigger_token
+config.js
+copies.json
+/tmp/

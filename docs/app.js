@@ -1,0 +1,186 @@
+(function () {
+  "use strict";
+  var D = window.__DATA || {};
+  var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
+  var c100 = function (p) { return p == null ? "—" : Math.round(p * 100) + "¢"; };
+  var pct = function (x, d) { return x == null ? "—" : (x > 0 ? "+" : "") + Number(x).toFixed(d == null ? 1 : d) + "%"; };
+  var usd = function (x) { if (x == null) return "—"; var a = Math.abs(x); var s = a >= 1e6 ? "$" + (a / 1e6).toFixed(1) + "M" : a >= 1e3 ? "$" + (a / 1e3).toFixed(1) + "k" : "$" + Math.round(a); return (x < 0 ? "-" : "") + s; };
+  var signed = function (x) { return x == null ? "—" : (x >= 0 ? "+$" : "-$") + Math.abs(x).toFixed(2); };
+  var cls = function (x) { return x == null ? "" : x > 0 ? "pos" : x < 0 ? "neg" : ""; };
+  var LANES = D.lanes || {};
+  var SRC = { kalshi: "Kalshi Scanner", poly: "Polymarket Scanner", "poly-proven": "Polymarket Scanner · Golden" };
+
+  function toast(t) { var el = document.querySelector(".toast"); if (!el) { el = document.createElement("div"); el.className = "toast"; document.body.appendChild(el); } el.textContent = t; el.classList.add("on"); setTimeout(function () { el.classList.remove("on"); }, 1600); }
+  window.__copy = function (i, deck) {
+    var c = (deck ? D.onDeck : D.picks)[i]; if (!c) return;
+    var txt = c.copyLine + "\nPay up to " + c100(c.maxPay) + " · stake " + c.stake + "\n" + c.url;
+    (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(function () { toast("Copied"); }).catch(function () { prompt("Copy:", txt); });
+  };
+
+  function vBadge(v) { return '<span class="b ' + (v || "lean").toLowerCase() + '">' + esc(v || "LEAN") + "</span>"; }
+  function proBadge(p) { var v = (p && p.verdict) || "OK"; var k = v === "GOOD" ? "g" : v === "CAUTION" ? "a" : v === "HOLD" ? "r" : "n"; return '<span class="b ' + k + '">Pro-check ' + esc(v) + "</span>"; }
+  function laneChip(k) { var l = LANES[k] || {}; return '<span class="b v" title="' + esc((l.roi != null ? "+" + l.roi + "% over " + l.n + " graded" : "")) + '">' + esc(l.label || k) + "</span>"; }
+
+  function checklist(c) {
+    var items = c.checklist || [];
+    if (!items.length) return "";
+    return '<details open><summary>Research checklist' + (c.double ? " · ★ Double-grade" : "") + '</summary><ul class="ck">' + items.map(function (i) {
+      var k = i.ok === true ? "ok" : i.ok === false ? "bad" : "unk", s = i.ok === true ? "✓" : i.ok === false ? "✕" : "?";
+      return '<li><span class="i ' + k + '">' + s + "</span><span>" + esc(i.t) + "</span></li>";
+    }).join("") + "</ul></details>";
+  }
+  function people(c) {
+    var p = c.people || [];
+    if (!p.length) return "";
+    return '<details><summary>Cappers (' + p.length + ")</summary>" + p.map(function (x) {
+      var sr = x.sportRec || {}, rec = x.rec || [];
+      return '<div class="mini" style="padding:6px 0;border-bottom:1px solid var(--line)"><div class="l"><b>' + esc(x.name) + "</b>" + (x.badge ? ' <span class="b a">' + esc(x.badge) + "</span>" : "") + (x.tier ? ' <span class="b n">' + esc(x.tier) + "</span>" : "") +
+        '<div class="note">' + (rec[0] != null ? rec[0] + "-" + rec[1] + " overall · " : "") + (sr.n ? esc(sr.sport || "Sport") + " " + sr.w + "-" + sr.l + (sr.roi != null ? " (" + pct(sr.roi) + ")" : "") + " · " : "") + "month " + esc(x.month || "—") + " · all-time " + esc(x.allTime || "—") + "</div>" +
+        (x.size ? '<div class="note">' + esc(x.size) + "</div>" : "") + '</div><div class="r">' + usd(x.stake) + (x.avg ? "<br>@ " + c100(x.avg) : "") + "</div></div>";
+    }).join("") + "</details>";
+  }
+  function orcaBlock(c) {
+    var o = c.orca || {}; var rows = [];
+    var s = o.smart;
+    if (s && s.share != null) rows.push(["Smart money", Math.round(s.share * 100) + "% on this side · " + usd(s.ourUsd) + " vs " + usd(s.otherUsd) + " (" + s.ourN + " vs " + s.otherN + " wallets)"]);
+    if (o.divergence) rows.push(["SM vs price", (o.divergence.ours ? "Smart money backs this side" : "Smart money is on the other side") + " (" + Math.round((o.divergence.share || 0) * 100) + "% of SM $)"]);
+    if (o.inForm) rows.push(["In-form whales", (o.inForm.ours ? "lean this side" : "lean the other side") + " (" + o.inForm.yes + " yes / " + o.inForm.no + " no)"]);
+    if (o.freshOurs) rows.push(["Fresh smart buys", o.freshOurs.n + " on this side in 12h · " + usd(o.freshOurs.usd)]);
+    if (o.freshOther) rows.push(["Against (12h)", o.freshOther.n + " smart buys on the other side · " + usd(o.freshOther.usd)]);
+    if (o.exits) rows.push(["Smart exits", o.exits.n + " wallets left this side (2d) · " + usd(o.exits.usd)]);
+    if (o.cluster) rows.push(["Conviction cluster", o.cluster.whales + " whales · " + usd(o.cluster.usd)]);
+    if (o.hot) rows.push(["Hot market", o.hot.uniqueWhales + " whales traded in 3h"]);
+    if (o.polyPrice != null) rows.push(["Polymarket price", c100(o.polyPrice) + (o.book && o.book.bestAsk != null ? " (ask " + c100(o.book.bestAsk) + ")" : "") + " vs Kalshi " + c100(c.price) + (o.move24h != null ? " · 24h " + (o.move24h > 0 ? "+" : "") + o.move24h + "¢" : "")]);
+    (o.wallets || []).forEach(function (w, i) {
+      var nm = ((c.people || [])[i] || {}).name || "Whale " + (i + 1);
+      var bits = [];
+      if (w.skillZ != null) bits.push("skill z " + w.skillZ.toFixed(1) + (w.skillBadge ? " ✓" : ""));
+      if (w.pnlPct != null) bits.push("top " + Math.max(0.1, (100 - w.pnlPct)).toFixed(1) + "% PnL");
+      if (w.wr != null) bits.push(w.wr.toFixed(0) + "% WR");
+      if (w.bandEdge != null && w.bandN >= 15) bits.push((w.bandEdge >= 0 ? "+" : "") + w.bandEdge.toFixed(1) + "¢ edge at this price (" + w.bandN + ")");
+      if (w.copy5m != null) bits.push("copy 5-min " + (w.copy5m >= 0 ? "+" : "") + (w.copy5m * 100).toFixed(1) + "¢/$");
+      if (w.weeks) bits.push(w.weeksUp + "/" + w.weeks + " weeks up");
+      if (w.hot24) bits.push("24h " + (w.hot24 === "win" ? "hot" : "cold"));
+      if (w.top7d) bits.push("top whale 7d");
+      rows.push([nm, bits.join(" · ") || "—"]);
+    });
+    if (!rows.length) return "";
+    return '<details><summary>OrcaLayer</summary><dl class="kv">' + rows.map(function (r) { return "<dt>" + esc(r[0]) + "</dt><dd>" + esc(r[1]) + "</dd>"; }).join("") + "</dl></details>";
+  }
+  function proBlock(p) {
+    if (!p || !(p.lines || []).length) return "";
+    return '<details><summary>Pro-check · ' + esc(p.verdict) + '</summary><ul class="ck">' + p.lines.map(function (l) { return '<li><span class="i unk">•</span><span>' + esc(l) + "</span></li>"; }).join("") + "</ul></details>";
+  }
+  function legs(c) {
+    if (!c.combo) return "";
+    return '<ul class="legs">' + (c.legs || []).map(function (l) {
+      var no = (l.yesNo || "").toLowerCase() === "no";
+      return "<li>" + (no ? "🔴" : "🟢") + " <b>" + esc(l.title || l.label) + " — " + esc((l.yesNo || "").toUpperCase()) + '</b><div class="note">' + esc(l.game || "") + (l.ask != null ? " · leg " + c100(l.ask) : "") + (l.pro ? " · pro-check " + esc(l.pro.verdict) : "") + ' · <a href="' + esc(l.url) + '" target="_blank" rel="noopener">Open leg ↗</a></div></li>';
+    }).join("") + "</ul>";
+  }
+  function card(c, i, deck) {
+    var yes = (c.yesNo || "") === "Yes";
+    var mk = c.market || {};
+    var payout = c.price ? (1 / c.price).toFixed(2) + "×" : "—";
+    var lad = (c.ladder || []).length ? '<details><summary>Other lines on this game (' + c.ladder.length + ")</summary>" + c.ladder.map(function (l) { return '<div class="note" style="padding:3px 0">' + esc(l.copyLine) + " · " + c100(l.price) + ' · <a href="' + esc(l.url) + '" target="_blank" rel="noopener">open</a></div>'; }).join("") + "</details>" : "";
+    return '<article class="card pick">' +
+      '<div class="row1"><span class="rank">#' + (i + 1) + "</span>" + vBadge(c.verdict) + (c.double ? '<span class="b g">★ Double</span>' : "") + laneChip(c.lane) +
+      '<span class="b n">' + esc(c.sport) + '</span><span class="b n">' + esc(c.band) + "</span>" + '<span class="b ' + (c.tier === "proven" ? "bl" : "a") + '">' + (c.tier === "proven" ? "Proven record" : "Small sample") + "</span>" + proBadge(c.pro) + "</div>" +
+      '<div class="mtitle">' + esc(c.combo ? "Kalshi combo" : (mk.title || c.game)) + "</div>" +
+      '<div class="side ' + (yes ? "yes" : "no") + '">' + (c.combo ? "BUY YES · " + (c.legs || []).length + "-leg combo" : "BUY " + esc(c.sideText)) + "</div>" +
+      '<div class="meta">' + esc(c.matchup || c.game) + " · " + esc(c.start) + " · via " + esc(SRC[c.source] || c.source) + (c.alsoFrom ? " + " + esc(c.alsoFrom.map(function (s) { return SRC[s] || s; }).join(", ")) : "") + "</div>" +
+      legs(c) +
+      '<div class="prices"><div><span>Now</span><b>' + c100(c.price) + "</b></div><div><span>Pay up to</span><b>" + c100(c.maxPay) + "</b></div><div><span>Stake</span><b>" + esc(c.stake) + "</b></div><div><span>Payout</span><b>" + payout + "</b></div></div>" +
+      '<div class="actions"><a class="btn k" href="' + esc(c.url) + '" target="_blank" rel="noopener">Open on Kalshi ↗</a><button class="btn" onclick="__copy(' + i + "," + (deck ? 1 : 0) + ')">Copy bet</button></div>' +
+      ((c.redFlags || []).length ? '<div class="flag">⚠ ' + esc(c.redFlags.join(" · ")) + "</div>" : "") +
+      checklist(c) + people(c) + orcaBlock(c) + proBlock(c.pro) + lad +
+      '<div class="note" style="margin-top:8px">Score ' + esc(c.score) + " · whale money " + usd(c.usd) + (c.agree > 1 ? " · " + c.agree + " whales" : "") + "</div>" +
+      "</article>";
+  }
+  function doubleCard(d) {
+    if (!d || d.empty) return '<div class="empty">' + esc((d && d.message) || "No Precision Double right now.") + "</div>";
+    return '<article class="card"><div class="row1"><span class="b strong">PRECISION DOUBLE</span><span class="b n">' + c100(d.price) + " · " + d.payout + '× · stake ' + esc(d.stake) + "</span></div>" +
+      '<ul class="legs">' + d.legs.map(function (l) { return "<li>" + esc(l.copy) + '<div class="note">Now ' + c100(l.price) + " · pay up to " + c100(l.maxPay) + ' · <a href="' + esc(l.url) + '" target="_blank" rel="noopener">Open ↗</a></div></li>'; }).join("") + "</ul>" +
+      '<p class="note" style="margin:8px 0 0">' + esc(d.note) + "</p></article>";
+  }
+  function list(arr, deck, emptyMsg) {
+    if (!arr.length) return '<div class="empty">' + esc(emptyMsg) + "</div>";
+    return arr.map(function (c) { var i = (deck ? D.onDeck : D.picks).indexOf(c); return card(c, i, deck); }).join("");
+  }
+  function recTable(title, rows) {
+    rows = rows || [];
+    if (!rows.length) return "";
+    return '<h2 class="sec">' + esc(title) + '</h2><div class="card tw"><table class="t"><tr><th>' + esc(title) + "</th><th>W–L</th><th>Open</th><th>P&amp;L ($1)</th><th>ROI</th></tr>" +
+      rows.map(function (r) { return "<tr><td>" + esc(r.label) + "</td><td>" + r.w + "–" + r.l + "</td><td>" + (r.pending || 0) + '</td><td class="' + cls(r.pnl) + '">' + signed(r.pnl) + "</td><td>" + (r.roi == null ? "—" : pct(r.roi)) + "</td></tr>"; }).join("") + "</table></div>";
+  }
+  function decisions(filter, title, note) {
+    var rows = (D.decisions || []).filter(filter);
+    if (!rows.length) return '<div class="empty">Nothing on this list right now.</div>';
+    return (note ? '<p class="note">' + esc(note) + "</p>" : "") + rows.map(function (d) {
+      var tag = d.what === "pick" ? '<span class="b g">In Precision</span>' : d.what === "on deck" ? '<span class="b bl">On deck</span>' : '<span class="b r">Cut</span>';
+      return '<div class="card"><div class="mini"><div class="l">' + (d.rank ? '<span class="rank">#' + d.rank + "</span> " : "") + tag + (d.golden ? ' <span class="b a">Golden ' + esc(d.provenVerdict || "") + "</span>" : "") + ' <span class="b n">' + esc(d.sport || "") + "</span>" +
+        '<div style="margin-top:6px;font-weight:650">' + esc(d.label) + '</div><div class="note">' + esc(d.start || "") + " · " + usd(d.usd) + (d.agree > 1 ? " · " + d.agree + " whales" : "") + (d.names && d.names.length ? " · " + esc(d.names.join(", ")) : "") + (d.capN ? " · record n=" + d.capN + (d.capRoi != null ? " " + pct(d.capRoi) : "") : "") + "</div>" +
+        ((d.why || []).length ? '<div class="note" style="color:var(--red)">Why cut: ' + esc(d.why.join(" · ")) + "</div>" : "") + '</div><div class="r">' + c100(d.price) + (d.entry ? "<br>entry " + c100(d.entry) : "") + (d.url ? '<br><a href="' + esc(d.url) + '" target="_blank" rel="noopener">Kalshi ↗</a>' : "") + "</div></div></div>";
+    }).join("");
+  }
+
+  var picks = D.picks || [], deck = D.onDeck || [], R = D.record || {}, all = R.all || {};
+  var soccer = function (c) { return /Soccer/.test(c.sport || ""); };
+  var tabs = [
+    ["picks", "Precision", picks.length], ["combos", "Combos", picks.filter(function (c) { return c.combo; }).length], ["soccer", "Soccer", picks.filter(soccer).length],
+    ["golden", "Golden", (D.decisions || []).filter(function (d) { return d.golden; }).length], ["ranked", "Ranked", (D.decisions || []).filter(function (d) { return d.rank; }).length],
+    ["coming", "Coming Up", (D.decisions || []).filter(function (d) { return d.src !== "kalshi"; }).length], ["kalshi", "Kalshi", (D.decisions || []).filter(function (d) { return d.src === "kalshi"; }).length],
+    ["alerts", "Alerts", (D.alerts || []).length], ["top", "Top 100", ((D.top100 || {}).rows || []).length], ["cash", "Cash-out", ((D.cashout || {}).precision || []).length],
+    ["score", "Scorecard"], ["how", "How it works"]
+  ];
+  var start = (location.hash || "#picks").slice(1);
+  var html = '<header class="top"><div class="brand"><h1><i></i>Precision Scanner</h1><div class="upd">Updated ' + esc(D.updatedAt || "—") + '<br>every 30 min · paper only</div></div><nav class="tabs" role="tablist">' +
+    tabs.map(function (t) { return '<button data-tab="' + t[0] + '" aria-selected="' + (t[0] === start) + '">' + esc(t[1]) + (t[2] != null ? '<span class="n">' + t[2] + "</span>" : "") + "</button>"; }).join("") + '</nav></header><div class="wrap">';
+  html += '<div class="summary"><div class="stat"><div class="l">Picks now</div><div class="v">' + picks.length + '</div></div><div class="stat"><div class="l">Record</div><div class="v">' + (all.w || 0) + "–" + (all.l || 0) + '</div></div><div class="stat"><div class="l">P&amp;L at $1</div><div class="v ' + cls(all.pnl) + '">' + signed(all.pnl || 0) + '</div></div><div class="stat"><div class="l">ROI</div><div class="v">' + (all.roi == null ? "—" : pct(all.roi)) + "</div></div></div>";
+  if ((D.errors || []).length) html += '<div class="flag">' + esc(D.errors.join(" · ")) + "</div>";
+  html += '<section data-panel="picks"><h2 class="sec">Today\'s precision picks</h2>' + list(picks, false, "No qualifying picks right now. Nothing passed every rule, so nothing is forced — check back after the next scan.") +
+    '<h2 class="sec">Precision Double</h2>' + doubleCard(D.double) +
+    '<h2 class="sec">On deck · later games (not graded yet)</h2>' + list(deck, true, "Nothing on deck.") +
+    '<h2 class="sec">Guardrails</h2><div class="card"><ul class="guard">' + (D.guardrails || []).map(function (g) { return "<li>" + esc(g) + "</li>"; }).join("") + "</ul></div></section>";
+  html += '<section data-panel="combos" hidden><h2 class="sec">2-leg Kalshi combos</h2>' + list(picks.filter(function (c) { return c.combo; }).concat(deck.filter(function (c) { return c.combo; })), false, "No 2-leg combo from a proven capper passes right now.") + "</section>";
+  html += '<section data-panel="soccer" hidden><h2 class="sec">Soccer</h2>' + list(picks.filter(soccer), false, "No soccer picks right now.") + "</section>";
+  html += '<section data-panel="golden" hidden><h2 class="sec">Golden Picks (Polymarket proven whales)</h2>' + decisions(function (d) { return d.golden; }, "", "Every Golden pick from the Polymarket Scanner, with what Precision did with it and why.") + "</section>";
+  html += '<section data-panel="ranked" hidden><h2 class="sec">Ranked · veterans first</h2>' + decisions(function (d) { return d.rank; }, "", "Polymarket picks whose whale has 30+ graded bets in the sport, ranked by record shrunk for sample size.") + "</section>";
+  html += '<section data-panel="coming" hidden><h2 class="sec">Coming Up · full Polymarket slate</h2>' + decisions(function (d) { return d.src !== "kalshi"; }) + "</section>";
+  html += '<section data-panel="kalshi" hidden><h2 class="sec">Kalshi Scanner picks</h2>' + decisions(function (d) { return d.src === "kalshi"; }) + "</section>";
+  html += '<section data-panel="alerts" hidden><h2 class="sec">Smart-money alerts · $1,000+ sports buys, last 12h</h2>' + ((D.alerts || []).length ? D.alerts.map(function (a) {
+    return '<div class="card"><div class="mini"><div class="l"><b>' + esc(a.name || "whale") + "</b> " + (a.smart ? '<span class="b g">Smart</span>' : "") + ' <span class="b n">' + (a.wr != null ? a.wr.toFixed(0) + "% WR" : "") + '</span><div style="margin-top:4px">' + esc(a.question) + " — <b>" + esc(a.side) + "</b> at " + c100(a.price) + '</div><div class="note">' + a.ago + " min ago · now " + c100(a.now) + (a.kalshi ? ' · <a href="' + esc(a.kalshi.url) + '" target="_blank" rel="noopener">Kalshi ' + esc(a.kalshi.yesNo) + " ↗</a>" : " · no Kalshi match") + '</div></div><div class="r"><b style="color:var(--text)">' + usd(a.usd) + "</b></div></div></div>";
+  }).join("") : '<div class="empty">No $1,000+ smart-money sports buys in the last 12 hours.</div>') + "</section>";
+  var T = D.top100 || {};
+  html += '<section data-panel="top" hidden><h2 class="sec">Top 100 sports whales · ' + esc(T.updatedAt || "") + '</h2><div class="card tw"><table class="t"><tr><th>#</th><th>Whale</th><th>Record</th><th>ROI</th><th>PnL</th><th>7d</th></tr>' +
+    (T.rows || []).map(function (r) { return "<tr><td>" + r.rank + "</td><td><b>" + esc(r.name) + '</b><div class="note">' + esc((r.tags || []).join(" · ")) + (r.sport ? " · " + esc(r.sport) : "") + "</div></td><td>" + (r.w || 0) + "–" + (r.l || 0) + "</td><td>" + pct(r.roi) + '</td><td class="' + cls(r.pnl) + '">' + usd(r.pnl) + "</td><td>" + (r.w7 != null ? r.w7 + "–" + r.l7 : "—") + "</td></tr>"; }).join("") + "</table></div></section>";
+  var CO = D.cashout || {};
+  html += '<section data-panel="cash" hidden><h2 class="sec">Cash-out helper · open Precision picks</h2><p class="note">' + esc(CO.rule || "") + "</p>" + ((CO.precision || []).length ? CO.precision.map(function (r) {
+    return '<div class="card"><div class="mini"><div class="l"><span class="b ' + (r.sig === "Sell half" ? "a" : "n") + '">' + esc(r.sig) + '</span><div style="margin-top:6px;font-weight:650">' + esc(r.label) + '</div><div class="note">' + esc(r.why) + '</div></div><div class="r">' + r.mult + '×<br><a href="' + esc(r.url) + '" target="_blank" rel="noopener">Kalshi ↗</a></div></div></div>';
+  }).join("") : '<div class="empty">No open Precision picks to manage.</div>') +
+    '<h2 class="sec">Kalshi Scanner Hold / Sell hints</h2>' + ((CO.kalshiScanner || []).length ? CO.kalshiScanner.map(function (r) { return '<div class="card"><span class="b ' + (/sell/i.test(r.sig) ? "a" : "n") + '">' + esc(r.sig) + '</span> <b>' + esc(r.label) + '</b><div class="note">' + esc(r.why) + "</div></div>"; }).join("") : '<div class="empty">None.</div>') + "</section>";
+  html += '<section data-panel="score" hidden><h2 class="sec">Scorecard · flat $1 at the first-shown Kalshi ask</h2><div class="card"><div class="mini"><div class="l">All Precision picks</div><div class="r"><b style="color:var(--text)">' + (all.w || 0) + "–" + (all.l || 0) + '</b> · <span class="' + cls(all.pnl) + '">' + signed(all.pnl || 0) + "</span> · " + (all.roi == null ? "—" : pct(all.roi)) + " · " + (all.pending || 0) + " open</div></div></div>" +
+    recTable("Lane", R.byLane) + recTable("Sport", R.bySport) + recTable("Price band", R.byBand) + recTable("Verdict", R.byVerdict) +
+    '<h2 class="sec">Recent</h2><div class="card tw"><table class="t"><tr><th>Pick</th><th>Price</th><th>Result</th></tr>' + (R.recent || []).map(function (r) { return "<tr><td>" + esc(r.label) + '<div class="note">' + esc(r.sport || "") + " · " + esc((LANES[r.lane] || {}).label || r.lane || "") + "</div></td><td>" + c100(r.price) + "</td><td>" + (r.result === "W" ? '<span class="pos">W</span>' : r.result === "L" ? '<span class="neg">L</span>' : esc(r.status)) + "</td></tr>"; }).join("") + "</table></div>" +
+    '<p class="note">The same ledger is graded on the <a href="https://nfm0984-png.github.io/scanner-paper-race/">Scanner Scoreboard</a> next to the Kalshi and Polymarket scanners.</p></section>';
+  var O = D.orca || {}, cnt = D.counts || {};
+  html += '<section data-panel="how" hidden><h2 class="sec">Pick rules</h2><div class="card"><ul class="guard" style="font-size:13.5px;line-height:1.6">' +
+    "<li><b>Only winning lanes:</b> " + Object.keys(LANES).map(function (k) { return esc(LANES[k].label) + " (+" + LANES[k].roi + "%, " + LANES[k].n + ")"; }).join(" · ") + ".</li>" +
+    "<li><b>Cut:</b> NBA singles, tennis, player props, Kalshi singles at 55–82¢, 5+ whale pileups, combos over 2 legs, regine/falcon999, true coin-flip splits (heavy side kept when lopsided).</li>" +
+    "<li><b>Gates:</b> $" + ((D.rules || {}).minStake || 500) + "+ behind the pick, no market makers/bots (scanner flags + OrcaLayer), no one-off jackpot records, no flipped whales, Kalshi price ≤6¢ worse than the whale entry, 3–90¢ (1.10× payout floor), today only before 7 PM PT / today + tomorrow after, 30-day horizon, live Kalshi market with an ask.</li>" +
+    "<li><b>Ranking:</b> proven records (30+ graded) always above small samples; then lane record + capper record (both shrunk for sample size) + OrcaLayer + pro-check. Picks whose evidence turns negative are cut, never used as filler.</li>" +
+    "<li><b>Verdict & stake:</b> STRONG $4 ($5 for a proven 2-leg combo), GOOD $3, LEAN $2. Pay-up-to = whale entry + 6¢, capped at 90¢.</li></ul></div>" +
+    '<h2 class="sec">This scan</h2><div class="card"><div class="note">' + (cnt.candidates || 0) + " candidates · " + (cnt.picks || 0) + " picks · " + (cnt.onDeck || 0) + " on deck</div>" + '<ul class="guard">' + Object.keys(cnt.rejected || {}).map(function (k) { return "<li>" + esc(k) + ": " + cnt.rejected[k] + "</li>"; }).join("") + "</ul></div>" +
+    '<h2 class="sec">OrcaLayer this scan</h2><div class="card tw"><div class="note">' + (O.calls || 0) + " live calls · " + (O.cached || 0) + " from cache" + (O.smTrackSports != null ? " · smart-money lean has been right " + O.smTrackSports + "% in sports" : "") + '</div><table class="t"><tr><th>Endpoint</th><th>Live</th><th>Cached</th><th>Errors</th></tr>' +
+    Object.keys(O.endpoints || {}).map(function (k) { var e = O.endpoints[k]; return "<tr><td>" + esc(k) + "</td><td>" + e.calls + "</td><td>" + e.cached + "</td><td>" + e.errors + "</td></tr>"; }).join("") + "</table></div>" +
+    '<p class="note">Feeds: Kalshi Scanner ' + esc((D.feeds || {}).kalshi || "—") + " · Polymarket Scanner " + esc((D.feeds || {}).poly || "—") + ". Paper/display only — nothing here places a bet.</p></section>";
+  html += "</div>";
+  document.getElementById("root").innerHTML = html;
+  function show(t) {
+    document.querySelectorAll(".tabs button").forEach(function (b) { b.setAttribute("aria-selected", String(b.getAttribute("data-tab") === t)); });
+    document.querySelectorAll("[data-panel]").forEach(function (p) { p.hidden = p.getAttribute("data-panel") !== t; });
+  }
+  document.querySelectorAll(".tabs button").forEach(function (b) { b.addEventListener("click", function () { var t = b.getAttribute("data-tab"); history.replaceState(null, "", "#" + t); show(t); window.scrollTo(0, 0); }); });
+  if (!document.querySelector('[data-panel="' + start + '"]')) start = "picks";
+  show(start);
+})();

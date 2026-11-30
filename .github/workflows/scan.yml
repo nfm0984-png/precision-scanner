@@ -1,0 +1,61 @@
+name: Precision Scan
+# Every 30 minutes (paper/display only). Skips midnight-6 AM PT. Manual runs always allowed.
+on:
+  schedule:
+    - cron: "7,37 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: precision-scan
+  cancel-in-progress: false
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Quiet hours (midnight-6 AM PT)
+        id: quiet
+        run: |
+          H=$(TZ=America/Los_Angeles date +%H)
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "$H" -lt 6 ]; then echo "skip=1" >> "$GITHUB_OUTPUT"; else echo "skip=0" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/checkout@v4
+        if: steps.quiet.outputs.skip != '1'
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        if: steps.quiet.outputs.skip != '1'
+        with:
+          python-version: "3.12"
+      - name: Restore OrcaLayer cache
+        if: steps.quiet.outputs.skip != '1'
+        uses: actions/cache@v4
+        with:
+          path: .cache
+          key: orca-${{ github.run_id }}
+          restore-keys: orca-
+      - name: Tests
+        if: steps.quiet.outputs.skip != '1'
+        run: python3 -m unittest discover -s tests -q
+      - name: Scan (paper/display only)
+        if: steps.quiet.outputs.skip != '1'
+        env:
+          KALSHI_SCANNER_PASSCODE: ${{ secrets.KALSHI_SCANNER_PASSCODE }}
+          ORCA_API_KEY: ${{ secrets.ORCA_API_KEY }}
+        run: |
+          pip install -q cryptography
+          python3 scan.py
+      - name: Commit and push
+        if: steps.quiet.outputs.skip != '1'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data.json public_slate.json data/precision_record.json
+          if git diff --staged --quiet; then echo "No changes."; exit 0; fi
+          git commit -m "scan $(date -u +%Y-%m-%dT%H:%MZ)"
+          for i in 1 2 3 4 5; do
+            if git pull --rebase origin main && git push origin HEAD:main; then exit 0; fi
+            git rebase --abort 2>/dev/null || true
+            sleep $((i * 5))
+          done
+          exit 1

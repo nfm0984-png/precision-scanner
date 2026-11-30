@@ -1,0 +1,82 @@
+{
+ "note": "Precision Scanner published picks, graded at flat $1 at the first-shown Kalshi ask. No capper names.",
+ "picks": {
+  "2026-11-30|KXNHLGAME-26NOV30CARNYR-NYR|YES": {
+   "ticker": "KXNHLGAME-26NOV30CARNYR-NYR",
+   "side": "YES",
+   "label": "New York R wins — YES · New York R",
+   "game": "New York Rangers vs Carolina Hurricanes",
+   "league": "NHL",
+   "sport": "NHL",
+   "lane": "p-dog",
+   "lanes": [
+    "p-dog"
+   ],
+   "combo": false,
+   "legs": 0,
+   "price": 0.35,
+   "band": "<40¢",
+   "agree": 1,
+   "verdict": "LEAN",
+   "tier": "proven",
+   "pro": "CAUTION",
+   "startTs": 1796083200,
+   "firstTs": 1796056818,
+   "lastSeenTs": 1796056818,
+   "status": "open",
+   "result": ""
+  },
+  "2026-11-30|KXNFLGAME-26NOV30CARTB-CAR|YES": {
+   "ticker": "KXNFLGAME-26NOV30CARTB-CAR",
+   "side": "YES",
+   "label": "Carolina wins — YES · Carolina",
+   "game": "Tampa Bay Buccaneers vs Carolina Panthers",
+   "league": "NFL",
+   "sport": "NFL",
+   "lane": "p-dog",
+   "lanes": [
+    "p-dog"
+   ],
+   "combo": false,
+   "legs": 0,
+   "price": 0.37,
+   "band": "<40¢",
+   "agree": 1,
+   "verdict": "GOOD",
+   "tier": "building",
+   "pro": "CAUTION",
+   "startTs": 1796087700,
+   "firstTs": 1796056818,
+   "lastSeenTs": 1796056818,
+   "status": "open",
+   "result": ""
+  },
+  "2026-11-30|KXSUPERLIGGAME-26NOV30BESGAL-BES|YES": {
+   "ticker": "KXSUPERLIGGAME-26NOV30BESGAL-BES",
+   "side": "YES",
+   "label": "Besiktas wins — YES · Besiktas",
+   "game": "Besiktas vs Galatasaray",
+   "league": "TUR",
+   "sport": "Soccer",
+   "lane": "p-soccer",
+   "lanes": [
+    "p-soccer"
+   ],
+   "combo": false,
+   "legs": 0,
+   "price": 0.4,
+   "band": "40–54¢",
+   "agree": 1,
+   "verdict": "GOOD",
+   "tier": "building",
+   "pro": "CAUTION",
+   "startTs": 1796061600,
+   "firstTs": 1796056818,
+   "lastSeenTs": 1796056818,
+   "status": "open",
+   "result": ""
+  }
+ },
+ "updatedTs": 1796056818,
+ "updatedAt": "Mon Nov 30 · 8:40 AM PT"
+}
