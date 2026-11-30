@@ -70,9 +70,28 @@ def settle_value(m, yes_no):
     return yv if (yes_no or "").lower() == "yes" else 1.0 - yv
 
 
+_SERIES = {}
+
+
+def series_slug(title):
+    import re
+    return re.sub(r"[^a-z0-9]+", "-", (title or "").lower()).strip("-")
+
+
 def event_url(ticker, event_ticker=None):
-    ev = event_ticker or (ticker or "").rsplit("-", 1)[0]
-    return "https://kalshi.com/markets/" + ev.lower() if ev else None
+    """Canonical Kalshi page: /markets/{series}/{series-title-slug}/{event}. (Tested Nov 30: the short
+    /markets/{event} form shows "Page Not Found"; this form opens the game.)"""
+    ev = (event_ticker or (ticker or "").rsplit("-", 1)[0] or "").upper()
+    if not ev:
+        return None
+    series = ev.split("-")[0]
+    if series not in _SERIES:
+        d = _json("%s/series/%s" % (API, urllib.parse.quote(series)), tries=2) or {}
+        _SERIES[series] = ((d.get("series") or {}).get("title") or "")
+    slug = series_slug(_SERIES[series])
+    if not slug:
+        return "https://kalshi.com/markets_by_ticker/" + urllib.parse.quote(ticker or ev)
+    return "https://kalshi.com/markets/%s/%s/%s" % (series.lower(), slug, ev.lower())
 
 
 def combo_url(ticker):
