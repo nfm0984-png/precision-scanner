@@ -233,8 +233,9 @@
    "startTs": 1796155200,
    "firstTs": 1796140015,
    "lastSeenTs": 1796155083,
-   "status": "open",
-   "result": ""
+   "status": "loss",
+   "result": "L",
+   "gradedTs": 1796162215
   },
   "2026-12-01|KXDFBPOKALGAME-26DEC01HOKKOE-KOE|NO": {
    "ticker": "KXDFBPOKALGAME-26DEC01HOKKOE-KOE",
@@ -285,8 +286,9 @@
    "startTs": 1796155200,
    "firstTs": 1796147818,
    "lastSeenTs": 1796155083,
-   "status": "open",
-   "result": ""
+   "status": "win",
+   "result": "W",
+   "gradedTs": 1796162215
   },
   "2026-12-01|KXNHLGAME-26DEC01CGYDET-CGY|YES": {
    "ticker": "KXNHLGAME-26DEC01CGYDET-CGY",
@@ -309,11 +311,11 @@
    "pro": "CAUTION",
    "startTs": 1796169600,
    "firstTs": 1796155083,
-   "lastSeenTs": 1796155083,
+   "lastSeenTs": 1796162215,
    "status": "open",
    "result": ""
   }
  },
- "updatedTs": 1796155083,
- "updatedAt": "Tue Dec 1 · 11:58 AM PT"
+ "updatedTs": 1796162215,
+ "updatedAt": "Tue Dec 1 · 1:56 PM PT"
 }

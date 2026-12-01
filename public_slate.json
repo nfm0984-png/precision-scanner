@@ -1,34 +1,8 @@
 {
  "source": "precision",
- "ts": 1796155083,
- "updatedAt": "Tue Dec 1 · 11:58 AM PT",
+ "ts": 1796162215,
+ "updatedAt": "Tue Dec 1 · 1:56 PM PT",
  "picks": [
-  {
-   "ticker": "KXCOPPAITALIATOTAL-26DEC01INTGEN-3",
-   "yesNo": "Yes",
-   "side": "YES · Reg Time: Over 2.5 goals scored",
-   "game": "Internazionale vs Genoa",
-   "startTs": 1796155200,
-   "lane": "p-soccer",
-   "verdict": "STRONG",
-   "price": 0.66,
-   "maxPay": 0.67,
-   "url": "https://kalshi.com/markets/kxcoppaitaliatotal/coppa-italia-total/kxcoppaitaliatotal-26dec01intgen",
-   "combo": false
-  },
-  {
-   "ticker": "KXEPLGAME-26DEC01COVIPS-COV",
-   "yesNo": "Yes",
-   "side": "YES · Coventry",
-   "game": "Coventry City vs Ipswich Town",
-   "startTs": 1796155200,
-   "lane": "p-soccer",
-   "verdict": "GOOD",
-   "price": 0.41,
-   "maxPay": 0.66,
-   "url": "https://kalshi.com/markets/kxeplgame/english-premier-league-game/kxeplgame-26dec01covips",
-   "combo": false
-  },
   {
    "ticker": "KXNHLGAME-26DEC01CGYDET-CGY",
    "yesNo": "Yes",
