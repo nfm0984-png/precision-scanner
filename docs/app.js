@@ -191,7 +191,7 @@
     '<h2 class="sec">On deck · later games (not graded yet)</h2>' + list(deck, true, "Nothing on deck.") +
     '<h2 class="sec">Guardrails</h2><div class="card"><ul class="guard">' + (D.guardrails || []).map(function (g) { return "<li>" + esc(g) + "</li>"; }).join("") + "</ul></div></section>";
   html += '<section data-panel="combos" hidden><h2 class="sec">2-leg Kalshi combos</h2>' + list(picks.filter(function (c) { return c.combo; }).concat(deck.filter(function (c) { return c.combo; })), false, "No 2-leg combo from a proven capper passes right now.") + "</section>";
-  html += '<section data-panel="backed" hidden><h2 class="sec">Backed by 2+ big cappers ($1,000+ each, same side)</h2>' + list(picks.filter(backed2), false, "No pick today is backed by two or more $1,000+ cappers.") +
+  html += '<section data-panel="backed" hidden><h2 class="sec">Backed by 2+ big cappers ($1,000+ each, same side)</h2>' + (picks.filter(backed2).length ? list(picks.filter(backed2), false, "") : '<div class="empty">' + (deck.filter(backed2).length ? "None in today's picks yet — see On deck below." : "No pick right now is backed by two or more $1,000+ cappers.") + "</div>") +
     (deck.filter(backed2).length ? '<h2 class="sec">On deck</h2>' + list(deck.filter(backed2), true, "") : "") + "</section>";
   html += '<section data-panel="soccer" hidden><h2 class="sec">Soccer</h2>' + list(picks.filter(soccer), false, "No soccer picks right now.") + "</section>";
   html += '<section data-panel="golden" hidden><h2 class="sec">Golden Picks (Polymarket proven whales)</h2>' + decisions(function (d) { return d.golden; }, "", "Every Golden pick from the Polymarket Scanner, with what Precision did with it and why.") + "</section>";
