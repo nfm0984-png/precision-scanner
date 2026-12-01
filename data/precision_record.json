@@ -311,11 +311,61 @@
    "pro": "CAUTION",
    "startTs": 1796169600,
    "firstTs": 1796155083,
-   "lastSeenTs": 1796162215,
+   "lastSeenTs": 1796168288,
+   "status": "open",
+   "result": ""
+  },
+  "2026-12-01|KXNBASPREAD-26DEC01ATLMIA-MIA5|YES": {
+   "ticker": "KXNBASPREAD-26DEC01ATLMIA-MIA5",
+   "side": "YES",
+   "label": "Miami wins by over 4.5 points — YES · Miami wins by over 4.5 points",
+   "game": "Miami Heat vs Atlanta Hawks",
+   "league": "NBA",
+   "sport": "NBA",
+   "lane": "p-one",
+   "lanes": [
+    "p-one"
+   ],
+   "combo": false,
+   "legs": 0,
+   "price": 0.44,
+   "band": "40–54¢",
+   "agree": 1,
+   "verdict": "STRONG",
+   "tier": "proven",
+   "pro": "OK",
+   "startTs": 1796171400,
+   "firstTs": 1796168288,
+   "lastSeenTs": 1796168288,
+   "status": "open",
+   "result": ""
+  },
+  "2026-12-01|KXNBASPREAD-26DEC01INDCLE-CLE2|NO": {
+   "ticker": "KXNBASPREAD-26DEC01INDCLE-CLE2",
+   "side": "NO",
+   "label": "Cleveland wins by over 1.5 points — NO · Cleveland wins by over 1.5 points",
+   "game": "Cleveland Cavaliers vs Indiana Pacers",
+   "league": "NBA",
+   "sport": "NBA",
+   "lane": "p-one",
+   "lanes": [
+    "p-one"
+   ],
+   "combo": false,
+   "legs": 0,
+   "price": 0.5,
+   "band": "40–54¢",
+   "agree": 1,
+   "verdict": "STRONG",
+   "tier": "proven",
+   "pro": "OK",
+   "startTs": 1796169600,
+   "firstTs": 1796168288,
+   "lastSeenTs": 1796168288,
    "status": "open",
    "result": ""
   }
  },
- "updatedTs": 1796162215,
- "updatedAt": "Tue Dec 1 · 1:56 PM PT"
+ "updatedTs": 1796168288,
+ "updatedAt": "Tue Dec 1 · 3:38 PM PT"
 }

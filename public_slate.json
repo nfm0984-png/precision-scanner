@@ -1,8 +1,34 @@
 {
  "source": "precision",
- "ts": 1796162215,
- "updatedAt": "Tue Dec 1 · 1:56 PM PT",
+ "ts": 1796168288,
+ "updatedAt": "Tue Dec 1 · 3:38 PM PT",
  "picks": [
+  {
+   "ticker": "KXNBASPREAD-26DEC01ATLMIA-MIA5",
+   "yesNo": "Yes",
+   "side": "YES · Miami wins by over 4.5 points",
+   "game": "Miami Heat vs Atlanta Hawks",
+   "startTs": 1796171400,
+   "lane": "p-one",
+   "verdict": "STRONG",
+   "price": 0.44,
+   "maxPay": 0.51,
+   "url": "https://kalshi.com/markets/kxnbaspread/nba-spread/kxnbaspread-26dec01atlmia",
+   "combo": false
+  },
+  {
+   "ticker": "KXNBASPREAD-26DEC01INDCLE-CLE2",
+   "yesNo": "No",
+   "side": "NO · Cleveland wins by over 1.5 points",
+   "game": "Cleveland Cavaliers vs Indiana Pacers",
+   "startTs": 1796169600,
+   "lane": "p-one",
+   "verdict": "STRONG",
+   "price": 0.5,
+   "maxPay": 0.53,
+   "url": "https://kalshi.com/markets/kxnbaspread/nba-spread/kxnbaspread-26dec01indcle",
+   "combo": false
+  },
   {
    "ticker": "KXNHLGAME-26DEC01CGYDET-CGY",
    "yesNo": "Yes",
