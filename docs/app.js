@@ -147,13 +147,15 @@
       return "<li>" + (no ? "🔴" : "🟢") + " <b>" + esc(l.title || l.label) + " — " + esc((l.yesNo || "").toUpperCase()) + '</b><div class="note">' + esc(l.game || "") + (l.ask != null ? " · leg " + c100(l.ask) : "") + (l.pro ? " · pro-check " + esc(l.pro.verdict) : "") + ' · <a href="' + esc(l.url) + '" target="_blank" rel="noopener">Open leg ↗</a></div></li>';
     }).join("") + "</ul>";
   }
-  function card(c, i, deck) {
+  function card(c, i, deck, rank) {
     var yes = (c.yesNo || "") === "Yes";
     var mk = c.market || {};
     var payout = c.price ? (1 / c.price).toFixed(2) + "×" : "—";
+    var live = !!(c.startTs && c.startTs * 1000 < Date.now());
     var lad = (c.ladder || []).length ? '<details><summary>Other lines on this game (' + c.ladder.length + ")</summary>" + c.ladder.map(function (l) { return '<div class="note" style="padding:3px 0">' + esc(l.copyLine) + " · " + c100(l.price) + ' · <a href="' + esc(l.url) + '" target="_blank" rel="noopener">open</a></div>'; }).join("") + "</details>" : "";
+    var where = live ? '<span class="b a">Live</span>' : (c.onDeck || deck ? '<span class="b bl">On deck</span>' : "");
     return '<article class="card pick">' +
-      '<div class="row1"><span class="rank">#' + (i + 1) + "</span>" + vBadge(c.verdict) + (c.double ? '<span class="b g">★ Double</span>' : "") + laneChip(c.lane) +
+      '<div class="row1"><span class="rank">#' + (rank != null ? rank : (i + 1)) + "</span>" + vBadge(c.verdict) + where + (c.double ? '<span class="b g">★ Double</span>' : "") + laneChip(c.lane) +
       '<span class="b n">' + esc(c.sport) + '</span><span class="b n">' + esc(c.band) + "</span>" + '<span class="b ' + (c.tier === "proven" ? "bl" : "a") + '">' + (c.tier === "proven" ? "Proven record" : "Small sample") + "</span>" + proBadge(c.pro) + "</div>" +
       matchLine(c.sportT || c.sport, c.matchupFull || c.matchup) +
       formStrip(c) +
@@ -173,9 +175,25 @@
       '<ul class="legs">' + d.legs.map(function (l) { return "<li>" + esc(l.copy) + '<div class="note">Now ' + c100(l.price) + " · pay up to " + c100(l.maxPay) + ' · <a href="' + esc(l.url) + '" target="_blank" rel="noopener">Open ↗</a></div></li>'; }).join("") + "</ul>" +
       '<p class="note" style="margin:8px 0 0">' + esc(d.note) + "</p></article>";
   }
-  function list(arr, deck, emptyMsg) {
+  function list(arr, deck, emptyMsg, ranks) {
     if (!arr.length) return '<div class="empty">' + esc(emptyMsg) + "</div>";
-    return arr.map(function (c) { var i = (deck ? D.onDeck : D.picks).indexOf(c); return card(c, i, deck); }).join("");
+    return arr.map(function (c, j) {
+      var i = (D.picks || []).indexOf(c);
+      var onDeck = false;
+      if (i < 0) { i = (D.onDeck || []).indexOf(c); onDeck = true; }
+      if (i < 0) i = j;
+      return card(c, i, deck || onDeck, ranks ? ranks[j] : null);
+    }).join("");
+  }
+  function qkey(c) {
+    var lead = (c.people || [])[0] || {};
+    var eliteN = (c.people || []).filter(function (p) { return p.eliteTier === "elite"; }).length;
+    return [(c.redFlags && c.redFlags.length) ? 0 : 1, lead.eliteTier === "elite" ? 1 : 0, eliteN, c.tier === "proven" ? 1 : 0, (Number(lead.q) || 0) + (Number(c.score) || 0)];
+  }
+  function cmpQ(a, b) {
+    var A = qkey(a), B = qkey(b);
+    for (var i = 0; i < A.length; i++) if (A[i] !== B[i]) return B[i] - A[i];
+    return (a.startTs || 0) - (b.startTs || 0);
   }
   function recTable(title, rows) {
     rows = rows || [];
@@ -215,12 +233,23 @@
   var picks = D.picks || [], deck = D.onDeck || [], R = D.record || {}, all = R.all || {};
   var backed2 = function (c) { return (c.bigN || 0) >= 2; };
   var soccer = function (c) { return /Soccer/.test(c.sport || ""); };
+  var qualifying = picks.concat(deck);
+  var ranked = qualifying.slice().sort(cmpQ);
+  ranked.forEach(function (c, i) { c.qualityRank = i + 1; });
+  var coming = qualifying.slice().sort(function (a, b) {
+    var al = (a.startTs && a.startTs * 1000 < Date.now()) ? 0 : 1;
+    var bl = (b.startTs && b.startTs * 1000 < Date.now()) ? 0 : 1;
+    if (al !== bl) return al - bl;
+    return (a.startTs || 9e15) - (b.startTs || 9e15);
+  });
   var primaryTabs = [
     ["picks", "Today", picks.length],
     ["deck", "On deck", deck.length],
-    ["backed", "Backed 2+", picks.concat(deck).filter(backed2).length],
-    ["soccer", "Soccer", picks.concat(deck).filter(soccer).length],
-    ["combos", "Combos", picks.concat(deck).filter(function (c) { return c.combo; }).length],
+    ["coming", "Coming Up", coming.length],
+    ["ranked", "Ranked", ranked.length],
+    ["backed", "Backed 2+", qualifying.filter(backed2).length],
+    ["soccer", "Soccer", qualifying.filter(soccer).length],
+    ["combos", "Combos", qualifying.filter(function (c) { return c.combo; }).length],
     ["all", "All candidates", (D.decisions || []).length]
   ];
   var moreTabs = [
@@ -231,7 +260,7 @@
     ["how", "How it works"]
   ];
   var tabs = primaryTabs.concat(moreTabs);
-  var alias = { golden: "all", ranked: "all", coming: "all", kalshi: "all", backed: "backed" };
+  var alias = { golden: "all", upcoming: "coming", kalshi: "all" };
   var start = (location.hash || "#picks").slice(1);
   if (alias[start]) start = alias[start];
   var feeds = D.feeds || {};
@@ -255,6 +284,10 @@
     '<h2 class="sec">Precision Double</h2>' + doubleCard(D.double) + "</section>";
   html += '<section data-panel="deck" hidden><h2 class="sec">On deck · later this week (not in today\'s window, not graded yet)</h2><p class="note">These already have an elite capper and passed the same gates. They move into Today after 7 PM PT the evening before, or on the morning of the game.</p>' +
     list(deck, true, "Nothing on deck.") + "</section>";
+  html += '<section data-panel="coming" hidden><h2 class="sec">Coming Up · all qualifying picks, start-time order, live first</h2><p class="note">Today and On deck together, soonest games first. Rank badges are the same quality rank as the Ranked tab (#1 is the best pick, not the next tip-off).</p>' +
+    list(coming, false, "No qualifying picks right now.", coming.map(function (c) { return c.qualityRank; })) + "</section>";
+  html += '<section data-panel="ranked" hidden><h2 class="sec">Ranked · all qualifying picks, best to worst</h2><p class="note">Today and On deck together, sorted by elite-capper quality. The same # carries over to Coming Up.</p>' +
+    list(ranked, false, "No qualifying picks right now.", ranked.map(function (c) { return c.qualityRank; })) + "</section>";
   html += '<section data-panel="combos" hidden><h2 class="sec">2-leg Kalshi combos</h2>' + list(picks.filter(function (c) { return c.combo; }).concat(deck.filter(function (c) { return c.combo; })), false, "No 2-leg combo from a proven capper passes right now.") + "</section>";
   html += '<section data-panel="backed" hidden><h2 class="sec">Backed by 2+ big cappers ($1,000+ each, same side)</h2>' + (picks.filter(backed2).length ? list(picks.filter(backed2), false, "") : '<div class="empty">' + (deck.filter(backed2).length ? "None in today's picks yet — see On deck below." : "No pick right now is backed by two or more $1,000+ cappers.") + "</div>") +
     (deck.filter(backed2).length ? '<h2 class="sec">On deck</h2>' + list(deck.filter(backed2), true, "") : "") + "</section>";
