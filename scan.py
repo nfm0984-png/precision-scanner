@@ -587,7 +587,11 @@ def main():
         kd = {n: http_json(raw_url(SOURCES["kalshi"], "data/%s.json" % n), timeout=60) for n in ("scanner_record", "trial_picks", "bet_size_history")}
     except Exception as e:  # noqa: BLE001
         kd, _ = {}, errors.append("Kalshi capper history unreachable (%s)" % type(e).__name__)
-    capper_form = form.merge(form.poly_seq(P), form.kalshi_seq(kd.get("scanner_record"), kd.get("trial_picks")))
+    try:
+        kd["last20"] = http_json(raw_url(SOURCES["kalshi"], "src/last20.json"), timeout=30)
+    except Exception:  # noqa: BLE001
+        kd.setdefault("last20", {})
+    capper_form = form.merge(form.poly_seq(P), form.kalshi_seq(kd.get("scanner_record"), kd.get("trial_picks"), extras=kd.get("last20")))
     kmed = form.kalshi_medians(kd.get("bet_size_history"))
     print("feeds loaded", int(time.time()) - now, "s")
     cands = kalshi_candidates(K) + poly_candidates(P)
@@ -614,14 +618,19 @@ def main():
         for key in (x.get("name"), x.get("wallet")):
             if key:
                 l20[str(key).lower()] = v
-    k20 = form.kalshi_seq(kd.get("scanner_record"), kd.get("trial_picks"), n=20)
+    k20 = form.kalshi_last20(kd.get("scanner_record"), kd.get("trial_picks"), n=20, extras=kd.get("last20"))
     for c in cands:
         for x in c.get("people") or []:
             v = l20.get((x.get("wallet") or "").lower()) or l20.get((x.get("name") or "").lower())
             if v:
                 x["dots20"], x["pnl20"], x["demoted"], x["vol20"] = v
             elif x.get("kname") and k20.get(x["kname"]):
-                x["dots20"] = k20[x["kname"]]
+                rec = k20[x["kname"]]
+                x["dots20"] = rec.get("dots") or ""
+                if rec.get("pnl") is not None:
+                    x["pnl20"] = rec["pnl"]
+                if rec.get("vol"):
+                    x["vol20"] = rec["vol"]
     for c in cands:  # display-only: last-20 form strip + usual bet size per capper
         for x in c.get("people") or []:
             nm = (x.get("name") or "").lower()
@@ -770,18 +779,18 @@ def main():
             c["sideText"] = "%s · %s" % (c["yesNo"].upper(), team or c["label"])
             c["copyTitle"] = "%s — %s" % (m.get("title") or c["game"], c["sideText"])
         c["sport"] = sport_of(c)
-        ex = rules.exclusions(c)
-        if ex:
-            for r in ex:
-                rejected[r] += 1
-            decide(c, "cut", ex)
-            continue
         if elite.annotate(c) is None:  # Noel (Dec 1): only a proven, hot capper can anchor a pick
             rejected["no elite anchor (hot + proven capper)"] += 1
             notes = ["%s: %s" % (p.get("name"), ", ".join(p.get("eliteWhy") or [p.get("eliteTier") or "?"])) for p in (c.get("people") or [])][:3]
             decide(c, "cut", ["no elite anchor — " + "; ".join(notes)])
             continue
-        c["lanes"] = rules.lanes_for(c)
+        ex = rules.exclusions(c)  # after annotate so the elite NBA 40–54¢ band can see the anchor
+        if ex:
+            for r in ex:
+                rejected[r] += 1
+            decide(c, "cut", ex)
+            continue
+        c["lanes"] = rules.assign_lanes(c)
         if not c["lanes"]:
             rejected["not in a winning lane"] += 1
             decide(c, "cut", ["not in a winning lane"])

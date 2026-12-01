@@ -6,7 +6,7 @@ COLD_MIN_N = 10        # need 10+ settled bets in the last-20 strip to call some
 HOT_WR = 0.55          # hot = 55%+ over the last 20 (e.g. 11-9 or better)
 PROVEN_N = 30          # overall graded sample
 MIN_ROI = 3.0          # overall ROI floor (Polymarket's own low-edge line is 2%)
-SPORT_N = 10           # sport-specific graded sample
+SPORT_N = 10           # sport-specific graded sample  # kept at 10: a 5+ sport rule with 30+/+3% overall failed the Dec 1 backtest
 KALSHI_PROVEN_N = 50   # Kalshi has no per-sport ledger: 50+ graded and 55%+ overall instead
 KALSHI_PROVEN_WR = 0.55
 SMALL_LOSS_VOL_SHARE = 0.10   # Noel Dec 1 8:17 AM: a 55%+ last 20 with a loss under 10% of last-20 volume isn't cold

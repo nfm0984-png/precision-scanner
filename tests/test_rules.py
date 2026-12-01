@@ -81,7 +81,16 @@ class Gates(unittest.TestCase):
 
 class Exclusions(unittest.TestCase):
     def test_nba_single(self):
-        self.assertIn("NBA single", rules.exclusions(base(ticker="KXNBAGAME-26NOV30WASCHA-WAS", league="NBA")))
+        self.assertIn("NBA single (elite 40–54¢ only)", rules.exclusions(base(ticker="KXNBAGAME-26NOV30WASCHA-WAS", league="NBA")))
+
+    def test_elite_nba_band_only(self):
+        nba = dict(ticker="KXNBAGAME-26NOV30WASCHA-WAS", league="NBA", price=0.44, anchor={"name": "elite"})
+        self.assertEqual(rules.exclusions(base(**nba)), [])
+        self.assertIn("NBA single (elite 40–54¢ only)", rules.exclusions(base(**{**nba, "price": 0.39})))
+        self.assertIn("NBA single (elite 40–54¢ only)", rules.exclusions(base(**{**nba, "price": 0.55})))
+        self.assertIn("NBA single (elite 40–54¢ only)", rules.exclusions(base(ticker=nba["ticker"], league="NBA", price=0.44)))
+        # Kalshi 55–82¢ dead band still applies even with an elite anchor
+        self.assertIn("Kalshi single 55-82c", rules.exclusions(base(source="kalshi", price=0.70, anchor={"name": "elite"})))
 
     def test_tennis(self):
         self.assertIn("tennis", rules.exclusions(base(ticker="KXATPMATCH-X", league="ATP")))
@@ -144,6 +153,16 @@ class Lanes(unittest.TestCase):
 
     def test_poly_nhl_favorite_two_whales_not_a_lane(self):
         self.assertEqual(rules.lanes_for(base(ticker="KXNHLGAME-1", league="NHL", price=0.6, agree=2)), [])
+
+    def test_elite_lane_bypass(self):
+        c = base(ticker="KXNFLGAME-1", league="NFL", price=0.60, agree=2, capN=5, capRoi=6)
+        self.assertEqual(rules.lanes_for(c), [])
+        self.assertEqual(rules.assign_lanes(c), [])
+        c["anchor"] = {"name": "elite"}
+        self.assertEqual(rules.assign_lanes(c), ["e-lead"])
+        # a pick already in a lane keeps that lane
+        soccer = base(source="kalshi", anchor={"name": "elite"})
+        self.assertEqual(rules.assign_lanes(soccer), ["k-soccer"])
 
 
 class Ranking(unittest.TestCase):

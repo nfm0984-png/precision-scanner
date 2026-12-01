@@ -1,9 +1,15 @@
 name: Precision Scan
-# Every 30 minutes (paper/display only). Skips midnight-6 AM PT. Manual runs always allowed.
+# Try about every 10–15 minutes (paper/display only) because GitHub often delays
+# a single "every 30 min" cron by an hour or more. A catch-up workflow uses a
+# second scheduler queue. Skip if a full scan already published in the last 22
+# minutes. Quiet hours: midnight–6 AM PT. Manual runs always allowed. This costs
+# no Grok Bot usage — it runs on GitHub Actions.
 on:
   schedule:
     - cron: "7,37 * * * *"
+    - cron: "17,47 * * * *"
   workflow_dispatch:
+  workflow_call:
 permissions:
   contents: write
 concurrency:
@@ -23,22 +29,41 @@ jobs:
         if: steps.quiet.outputs.skip != '1'
         with:
           ref: main
-      - uses: actions/setup-python@v5
+      - name: Skip if a full scan published in the last 22 minutes
         if: steps.quiet.outputs.skip != '1'
+        id: recent
+        run: |
+          # workflow_dispatch always runs. schedule and the catch-up workflow_call skip if recent.
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "skip=0" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          ts=$(git log -1 --format=%ct -- docs/data.json 2>/dev/null || echo 0)
+          now=$(date +%s)
+          age=$((now - ts))
+          echo "Last docs/data.json commit age: ${age}s"
+          if [ "$ts" != "0" ] && [ "$age" -lt 1320 ]; then
+            echo "A scan published ${age}s ago; skipping this catch-up slot."
+            echo "skip=1" >> "$GITHUB_OUTPUT"
+          else
+            echo "skip=0" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/setup-python@v5
+        if: steps.quiet.outputs.skip != '1' && steps.recent.outputs.skip != '1'
         with:
           python-version: "3.12"
       - name: Restore OrcaLayer cache
-        if: steps.quiet.outputs.skip != '1'
+        if: steps.quiet.outputs.skip != '1' && steps.recent.outputs.skip != '1'
         uses: actions/cache@v4
         with:
           path: .cache
           key: orca-${{ github.run_id }}
           restore-keys: orca-
       - name: Tests
-        if: steps.quiet.outputs.skip != '1'
+        if: steps.quiet.outputs.skip != '1' && steps.recent.outputs.skip != '1'
         run: python3 -m unittest discover -s tests -q
       - name: Scan (paper/display only)
-        if: steps.quiet.outputs.skip != '1'
+        if: steps.quiet.outputs.skip != '1' && steps.recent.outputs.skip != '1'
         env:
           KALSHI_SCANNER_PASSCODE: ${{ secrets.KALSHI_SCANNER_PASSCODE }}
           ORCA_API_KEY: ${{ secrets.ORCA_API_KEY }}
@@ -46,7 +71,7 @@ jobs:
           pip install -q cryptography
           python3 scan.py
       - name: Commit and push
-        if: steps.quiet.outputs.skip != '1'
+        if: steps.quiet.outputs.skip != '1' && steps.recent.outputs.skip != '1'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

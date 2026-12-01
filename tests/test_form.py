@@ -25,6 +25,23 @@ class FormTest(unittest.TestCase):
         h = {"cappers": {"A": [{"cost": c} for c in (10, 20, 30, 40, 50)], "B": [{"cost": 5}]}}
         self.assertEqual(form.kalshi_medians(h), {"a": 30.0})
 
+    def test_kalshi_last20_merges_baked_and_pnl(self):
+        sr = {"picks": {"a|T1|Yes": {"capper": "Ann", "startTs": 1, "status": "win", "cost": 40, "contracts": 100}}}
+        baked = {"Ann": {"dots": "LWLWLWLWLWLWLWLWLWLW", "pnl": 12.5, "n": 20}}
+        rec = form.kalshi_last20(sr, None, n=20, extras=baked)
+        self.assertEqual(rec["ann"]["dots"], "LWLWLWLWLWLWLWLWLWLW")
+        self.assertEqual(rec["ann"]["pnl"], 12.5)
+        # without a longer baked strip, rebuild from ticks and compute P&L
+        rec2 = form.kalshi_last20(sr, None, n=20)
+        self.assertEqual(rec2["ann"]["dots"], "W")
+        self.assertEqual(rec2["ann"]["pnl"], 60.0)
+        self.assertEqual(rec2["ann"]["vol"], 40.0)
+
+    def test_kalshi_seq_result_alias_and_extras_list(self):
+        tp = {"picks": [{"nickname": "Bo", "ticker": "KX", "yesNo": "Yes", "startTs": 2, "result": "loss"}]}
+        extra = {"picks": [{"id": "bo|KX2|No", "name": "Bo", "startTs": 3, "status": "win"}]}
+        self.assertEqual(form.kalshi_seq(None, tp, extras=extra)["bo"], "LW")
+
 
 class MatchupTest(unittest.TestCase):
     def test_no_espn_league_uses_source_title_or_unknown(self):

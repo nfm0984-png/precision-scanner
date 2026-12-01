@@ -1,0 +1,14 @@
+name: Precision Scan catch-up
+# Second GitHub scheduler queue (this file is a scheduling change only).
+# Same job as scan.yml, same concurrency group, skip-if-recent inside that job.
+# Costs no Grok Bot usage.
+on:
+  schedule:
+    - cron: "22,52 * * * *"
+    - cron: "27,57 * * * *"
+jobs:
+  scan:
+    uses: ./.github/workflows/scan.yml
+    secrets: inherit
+    permissions:
+      contents: write

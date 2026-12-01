@@ -20,6 +20,8 @@ EVENING_HOUR_PT = 19         # after 7 PM PT the window also covers tomorrow
 PILEUP_MAX = 4               # 5+ whale pileups are excluded
 MAX_LEGS = 2                 # singles or 2-leg combos only (4-legs went 0-9 Nov 11-12)
 KALSHI_SINGLE_DEAD_BAND = (0.55, 0.82)   # Kalshi singles here lost 14-17%
+NBA_ELITE_LO = 0.40                 # elite NBA singles only in this band (all-price NBA failed the Dec 1 backtest)
+NBA_ELITE_HI = 0.55                 # exclusive: 40–54¢
 DEMOTED = {"regine", "falcon999"}
 SOCCER_WORDS = ("SOCCER", "EPL", "UCL", "UEL", "MLS", "SERIE", "LALIGA", "LIGA", "BUNDES", "LIGUE", "EREDI",
                 "NWSL", "EFL", "SEA", "LAL", "BUN", "FL1", "ERE", "TUR", "POR", "ELC", "MEX", "SAUDI", "UECL")
@@ -36,6 +38,7 @@ LANES = {
     "p-dog":     {"label": "Whale underdog (<40c)",   "roi": 27.9, "n": 675, "src": "Polymarket underdogs <40c"},
     "p-soccer":  {"label": "Whale soccer",            "roi": 15.5, "n": 257, "src": "Polymarket soccer"},
     "p-one":     {"label": "Single proven whale",     "roi": 10.3, "n": 400, "src": "Polymarket 1-whale picks"},
+    "e-lead":    {"label": "Elite capper",            "roi": None, "n": 0,   "src": "Elite anchor with no legacy lane (Precision backtest Dec 1)"},
 }
 
 
@@ -139,6 +142,31 @@ def has_demoted(names):
     return any((n or "").strip().lower() in DEMOTED for n in names or [])
 
 
+def elite_nba_ok(c):
+    """True when an elite anchor is on an NBA single in the 40–54¢ band (live Kalshi ask).
+
+    All-price elite NBA (and the <40¢ pocket) lost money in the Dec 1 walk-forward
+    backtest; this tighter band did not make the combined book worse. Non-elite NBA
+    stays cut. Existing gates (stale, 1.10x, MM, jackpot, $1k) still apply later.
+    """
+    if not c.get("anchor"):
+        return False
+    p = fnum(c.get("price"))
+    return p is not None and NBA_ELITE_LO <= p < NBA_ELITE_HI
+
+
+def assign_lanes(c):
+    """Legacy winning lanes, or the elite-capper lane when an elite anchor has none.
+
+    Lane bypass (Dec 1 backtest) improved every 7/10/14/21-day window vs the current
+    elite model. Tennis, props, pileups, and non-band NBA are still cut in exclusions.
+    """
+    lanes = lanes_for(c)
+    if not lanes and c.get("anchor"):
+        return ["e-lead"]
+    return lanes
+
+
 def exclusions(c):
     """Reasons a candidate is excluded (known losing pockets). Empty list = keep."""
     why = []
@@ -158,8 +186,8 @@ def exclusions(c):
             why.append("tennis")
         if is_prop(c.get("bt"), tk, c.get("label")):
             why.append("player prop")
-        if is_nba(lg, tk):
-            why.append("NBA single")
+        if is_nba(lg, tk) and not elite_nba_ok(c):
+            why.append("NBA single (elite 40–54¢ only)")
         if c.get("source") == "kalshi":
             p = fnum(c.get("price"))
             lo, hi = KALSHI_SINGLE_DEAD_BAND
