@@ -1,6 +1,20 @@
 {
  "source": "precision",
- "ts": 1796093967,
- "updatedAt": "Mon Nov 30 · 6:59 PM PT",
- "picks": []
+ "ts": 1796097575,
+ "updatedAt": "Mon Nov 30 · 7:59 PM PT",
+ "picks": [
+  {
+   "ticker": "KXNHLGAME-26DEC01VANWSH-WSH",
+   "yesNo": "Yes",
+   "side": "YES · Washington",
+   "game": "Washington Capitals vs Vancouver Canucks",
+   "startTs": 1796169600,
+   "lane": "p-one",
+   "verdict": "GOOD",
+   "price": 0.75,
+   "maxPay": 0.79,
+   "url": "https://kalshi.com/markets/kxnhlgame/nhl-game/kxnhlgame-26dec01vanwsh",
+   "combo": false
+  }
+ ]
 }

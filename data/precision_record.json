@@ -127,8 +127,9 @@
    "startTs": 1796085000,
    "firstTs": 1796065829,
    "lastSeenTs": 1796074043,
-   "status": "open",
-   "result": ""
+   "status": "win",
+   "result": "W",
+   "gradedTs": 1796097575
   },
   "2026-11-30|KXLIGAPORTUGALSPREAD-26NOV30CASBRA-BRA2|NO": {
    "ticker": "KXLIGAPORTUGALSPREAD-26NOV30CASBRA-BRA2",
@@ -156,8 +157,33 @@
    "status": "win",
    "result": "W",
    "gradedTs": 1796078527
+  },
+  "2026-12-01|KXNHLGAME-26DEC01VANWSH-WSH|YES": {
+   "ticker": "KXNHLGAME-26DEC01VANWSH-WSH",
+   "side": "YES",
+   "label": "Washington wins — YES · Washington",
+   "game": "Washington Capitals vs Vancouver Canucks",
+   "league": "NHL",
+   "sport": "NHL",
+   "lane": "p-one",
+   "lanes": [
+    "p-one"
+   ],
+   "combo": false,
+   "legs": 0,
+   "price": 0.75,
+   "band": "70–79¢",
+   "agree": 1,
+   "verdict": "GOOD",
+   "tier": "proven",
+   "pro": "GOOD",
+   "startTs": 1796169600,
+   "firstTs": 1796097575,
+   "lastSeenTs": 1796097575,
+   "status": "open",
+   "result": ""
   }
  },
- "updatedTs": 1796093967,
- "updatedAt": "Mon Nov 30 · 6:59 PM PT"
+ "updatedTs": 1796097575,
+ "updatedAt": "Mon Nov 30 · 7:59 PM PT"
 }
