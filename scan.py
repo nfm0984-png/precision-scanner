@@ -14,7 +14,7 @@ from __future__ import annotations
 
 import functools
 print = functools.partial(print, flush=True)  # noqa: A001
-import base64, hashlib, json, os, secrets, sys, time, urllib.request
+import base64, hashlib, json, os, re, secrets, sys, time, urllib.request
 from collections import defaultdict
 from datetime import datetime
 from zoneinfo import ZoneInfo
@@ -507,6 +507,37 @@ def ledger_summary(rec):
 
 
 # ------------------------------------------------------------------ main
+_MU = {}
+
+
+def matchup_of(c):
+    """(matchup text, source). ESPN 'Away @ Home' when both teams match one ESPN game; else the source
+    scanner's own two-sided title ('A vs B'); else 'matchup unknown'. Display only."""
+    key = (c.get("ticker") or "", bool(c.get("combo")))
+    if key in _MU:
+        return _MU[key]
+    if c.get("combo"):
+        parts = [matchup_of(dict(l, combo=False))[0] for l in c.get("legs") or []]
+        parts = [p for p in parts if p != "matchup unknown"]
+        res = (" + ".join(parts), "legs") if parts else ("matchup unknown", None)
+    else:
+        game = re.sub(r"\s*\([A-Z][a-z]{2} \d{1,2}\)\s*$", "", c.get("game") or "").strip()
+        game = re.sub(r":\s*(Spread|Total Points|Total Goals|Totals?|Winner|Moneyline)\s*$", "", game, flags=re.I).strip()
+        mu = None
+        try:
+            mu = procheck.find_matchup(c.get("ticker"), c.get("startTs"), game)
+        except Exception:  # noqa: BLE001
+            mu = None
+        if mu:
+            res = (mu, "ESPN")
+        elif re.search(r"\s(?:vs\.?|v|@|at)\s", game, flags=re.I) and not game.upper().startswith("MVE"):
+            res = (re.sub(r"\s+vs\.\s+", " vs ", game), "source title")
+        else:
+            res = ("matchup unknown", None)
+    _MU[key] = res
+    return res
+
+
 def sport_of(c):
     tk, lg = c.get("ticker") or "", c.get("league") or ""
     if c.get("combo"):
@@ -658,7 +689,8 @@ def main():
                           "capRoi": c.get("capRoi"), "startTs": c.get("startTs"), "start": pt(c.get("startTs")), "golden": c.get("source") == "poly-proven",
                           "provenVerdict": c.get("provenVerdict"), "what": what, "why": why, "url": c.get("url"), "combo": bool(c.get("combo")),
                           "names": (c.get("cappers") or [])[:3],
-                          "who": [{k: x.get(k) for k in ("name", "stake", "med", "dots")} for x in rules.big_backers(c)[:8]]})
+                          "who": [{k: x.get(k) for k in ("name", "stake", "med", "dots")} for x in rules.big_backers(c)[:8]],
+                          "sportT": sport_of(c), "srcSport": c.get("sport"), "matchupFull": matchup_of(c)[0], "matchupSrc": matchup_of(c)[1]})
     for c in cands:
         m = mk.get(c["ticker"])
         if not m or not kalshi.is_open(m):
@@ -839,8 +871,13 @@ def main():
                   "uniqueCappers": len(poly_tracked | poly_backers | k_followed | k_backers),
                   "candidates": len(cands), "passGates": len(picks) + len(deck), "picks": len(picks), "onDeck": len(deck)}
     print("scan_stats", json.dumps(scan_stats), flush=True)
+    mis = [(d["ticker"], d.get("srcSport"), d["sportT"]) for d in decisions if d.get("srcSport") and d["srcSport"] != d["sportT"]]
+    known = sum(1 for d in decisions if d.get("matchupFull") != "matchup unknown")
+    print("matchups known %d/%d · sport label mismatches %s" % (known, len(decisions), json.dumps(mis)), flush=True)
     def view(c):
         d = {k: v for k, v in c.items() if k not in strip}
+        d["sportT"] = sport_of(c)
+        d["matchupFull"], d["matchupSrc"] = matchup_of(c)
         big = rules.big_backers(c)
         d["people"] = big[:8]
         d["bigN"], d["bigTotal"] = len(big), round(sum(f(x.get("stake"), 0) or 0 for x in big))

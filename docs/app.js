@@ -35,6 +35,18 @@
     var w = (d.match(/W/g) || []).length, l = (d.match(/L/g) || []).length, cap = "Last " + d.length + ": " + w + "-" + l;
     return '<div class="dots" title="' + cap + ' (oldest → newest)">' + d.split("").map(function (ch) { return '<i class="dot ' + (ch === "W" ? "w" : ch === "L" ? "l" : "p") + '"></i>'; }).join("") + '<span class="dcap">' + cap + "</span></div>";
   }
+  var EMO = [[/NBA|NCAAB|WNBA|Basketball/i, "🏀"], [/NFL|NCAAF|CFB|Football/i, "🏈"], [/NHL|Hockey/i, "🏒"], [/Soccer/i, "⚽"], [/MLB|Baseball/i, "⚾"],
+    [/Tennis/i, "🎾"], [/UFC|MMA|Boxing/i, "🥊"], [/Esports/i, "🎮"], [/Golf|PGA/i, "⛳"]];
+  function emo1(s) { for (var i = 0; i < EMO.length; i++) if (EMO[i][0].test(s)) return EMO[i][1]; return "🎯"; }
+  function sportEmoji(sp) {
+    sp = String(sp || "");
+    if (/^Combo/.test(sp)) { var parts = sp.replace(/^Combo\s*·?\s*/, "").split("/").filter(Boolean); return parts.length ? parts.map(emo1).filter(function (e, i, a) { return a.indexOf(e) === i; }).join("") : "🎯"; }
+    return emo1(sp);
+  }
+  function matchLine(sp, mu) {
+    sp = sp || "Other"; mu = mu || "matchup unknown";
+    return '<div class="mline"><span class="memo">' + sportEmoji(sp) + '</span><b>' + esc(sp) + '</b> · <span class="' + (mu === "matchup unknown" ? "mu-unk" : "") + '">' + esc(mu) + "</span></div>";
+  }
   function formOf(name) { return ((D.capperForm || {})[String(name || "").toLowerCase()]) || ""; }
   function money(x) { return "$" + Math.round(x).toLocaleString("en-US"); }
   function sizeTag(x) {
@@ -132,6 +144,7 @@
     return '<article class="card pick">' +
       '<div class="row1"><span class="rank">#' + (i + 1) + "</span>" + vBadge(c.verdict) + (c.double ? '<span class="b g">★ Double</span>' : "") + laneChip(c.lane) +
       '<span class="b n">' + esc(c.sport) + '</span><span class="b n">' + esc(c.band) + "</span>" + '<span class="b ' + (c.tier === "proven" ? "bl" : "a") + '">' + (c.tier === "proven" ? "Proven record" : "Small sample") + "</span>" + proBadge(c.pro) + "</div>" +
+      matchLine(c.sportT || c.sport, c.matchupFull || c.matchup) +
       formStrip(c) +
       '<div class="mtitle">' + esc(c.combo ? "Kalshi combo" : (mk.title || c.game)) + "</div>" +
       '<div class="side ' + (yes ? "yes" : "no") + '">' + (c.combo ? "BUY YES · " + (c.legs || []).length + "-leg combo" : "BUY " + esc(c.sideText)) + "</div>" +
@@ -164,7 +177,7 @@
     if (!rows.length) return '<div class="empty">Nothing on this list right now.</div>';
     return (note ? '<p class="note">' + esc(note) + "</p>" : "") + rows.map(function (d) {
       var tag = d.what === "pick" ? '<span class="b g">In Precision</span>' : d.what === "on deck" ? '<span class="b bl">On deck</span>' : '<span class="b r">Cut</span>';
-      return '<div class="card"><div class="mini"><div class="l">' + (d.rank ? '<span class="rank">#' + d.rank + "</span> " : "") + tag + (d.golden ? ' <span class="b a">Golden ' + esc(d.provenVerdict || "") + "</span>" : "") + ' <span class="b n">' + esc(d.sport || "") + "</span>" +
+      return '<div class="card">' + matchLine(d.sportT || d.sport, d.matchupFull) + '<div class="mini"><div class="l">' + (d.rank ? '<span class="rank">#' + d.rank + "</span> " : "") + tag + (d.golden ? ' <span class="b a">Golden ' + esc(d.provenVerdict || "") + "</span>" : "") + ' <span class="b n">' + esc(d.sport || "") + "</span>" +
         '<div style="margin-top:6px;font-weight:650">' + esc(d.label) + '</div><div class="note">' + esc(d.start || "") + " · " + usd(d.usd) + (d.agree > 1 ? " · " + d.agree + " whales" : "") + (d.names && d.names.length ? " · " + esc(d.names.join(", ")) : "") + (d.capN ? " · record n=" + d.capN + (d.capRoi != null ? " " + pct(d.capRoi) : "") : "") + "</div>" +
         whoBox(d.who || [], (d.who || []).length, 0) +
         ((d.why || []).length ? '<div class="note" style="color:var(--red)">Why cut: ' + esc(d.why.join(" · ")) + "</div>" : "") + '</div><div class="r">' + c100(d.price) + (d.entry ? "<br>entry " + c100(d.entry) : "") + (d.url ? '<br><a href="' + esc(d.url) + '" target="_blank" rel="noopener">Kalshi ↗</a>' : "") + "</div></div></div>";

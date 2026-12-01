@@ -8,7 +8,7 @@ on Nov 30, so fair prices come from the DraftKings moneyline ESPN publishes (de-
 from __future__ import annotations
 
 import json, re, time, urllib.request
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
 PT = ZoneInfo("America/Los_Angeles")
@@ -101,6 +101,42 @@ def events_for(path, start_ts):
         sb = _get("%s%s/scoreboard?dates=%s" % (ESPN, path, d.strftime("%Y%m%d")))
         out.extend((sb or {}).get("events") or [])
     return out
+
+
+def _ev_ts(e):
+    try:
+        return int(datetime.strptime((e.get("date") or "")[:16], "%Y-%m-%dT%H:%M").replace(tzinfo=timezone.utc).timestamp())
+    except Exception:  # noqa: BLE001
+        return None
+
+
+_GROUPS = {"basketball/mens-college-basketball": "50", "football/college-football": "80"}
+
+
+def find_matchup(ticker, start_ts, game):
+    """'Away @ Home' (ESPN full names) only when BOTH sides of the source title match one ESPN game
+    within 18h of the start time. Returns None otherwise (never guesses)."""
+    path = espn_path(ticker)
+    sides = [w for w in re.split(r"\s+(?:vs\.?|v\.?|at|@)\s+", game or "", flags=re.I) if w.strip()]
+    if not path or len(sides) != 2:
+        return None
+    evs = list(events_for(path, start_ts))
+    if path in _GROUPS:  # ESPN's default college scoreboard only lists ranked games; display lookup asks for the full slate
+        day = datetime.fromtimestamp(int(start_ts or time.time()), PT)
+        for d in {day.date(), (day + timedelta(days=1)).date(), (day - timedelta(days=1)).date()}:
+            sb = _get("%s%s/scoreboard?dates=%s&groups=%s&limit=400" % (ESPN, path, d.strftime("%Y%m%d"), _GROUPS[path]))
+            evs.extend((sb or {}).get("events") or [])
+    for e in evs:
+        et = _ev_ts(e)
+        if start_ts and et and abs(et - int(start_ts)) > 18 * 3600:
+            continue
+        cs = ((e.get("competitions") or [{}])[0]).get("competitors") or []
+        if len(cs) == 2 and all(any(team_match(w.strip(), c) for c in cs) for w in sides):
+            home = next(((c.get("team") or {}).get("displayName") for c in cs if c.get("homeAway") == "home"), None)
+            away = next(((c.get("team") or {}).get("displayName") for c in cs if c.get("homeAway") == "away"), None)
+            if home and away:
+                return "%s @ %s" % (away, home)
+    return None
 
 
 def injuries(path):

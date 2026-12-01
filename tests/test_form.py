@@ -26,5 +26,14 @@ class FormTest(unittest.TestCase):
         self.assertEqual(form.kalshi_medians(h), {"a": 30.0})
 
 
+class MatchupTest(unittest.TestCase):
+    def test_no_espn_league_uses_source_title_or_unknown(self):
+        import scan
+        self.assertEqual(scan.matchup_of({"ticker": "KXCS2GAME-26DEC01X-FLY", "game": "Counter-Strike: 100 Thieves vs. FlyQuest"}),
+                         ("Counter-Strike: 100 Thieves vs FlyQuest", "source title"))
+        self.assertEqual(scan.matchup_of({"ticker": "KXMLBNEXTTEAM-26X-NONE", "game": "Enrique Hernández Next Team"}), ("matchup unknown", None))
+        self.assertEqual(scan.matchup_of({"ticker": "KXMVEZ", "combo": True, "game": "MVE", "legs": [{"ticker": "KXCS2GAME-26DEC01Y-A", "game": "A vs B"}]})[0], "A vs B")
+
+
 if __name__ == "__main__":
     unittest.main()
