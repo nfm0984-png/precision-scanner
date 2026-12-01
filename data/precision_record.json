@@ -206,10 +206,37 @@
    "startTs": 1796113800,
    "firstTs": 1796105820,
    "lastSeenTs": 1796105820,
+   "status": "loss",
+   "result": "L",
+   "gradedTs": 1796140015
+  },
+  "2026-12-01|KXCOPPAITALIATOTAL-26DEC01INTGEN-3|YES": {
+   "ticker": "KXCOPPAITALIATOTAL-26DEC01INTGEN-3",
+   "side": "YES",
+   "label": "Will over 2.5 goals be scored? — YES · Reg Time: Over 2.5 goals scored",
+   "game": "Internazionale vs Genoa",
+   "league": "ITC",
+   "sport": "Soccer",
+   "lane": "p-soccer",
+   "lanes": [
+    "p-soccer",
+    "p-one"
+   ],
+   "combo": false,
+   "legs": 0,
+   "price": 0.62,
+   "band": "55–69¢",
+   "agree": 1,
+   "verdict": "STRONG",
+   "tier": "proven",
+   "pro": "OK",
+   "startTs": 1796155200,
+   "firstTs": 1796140015,
+   "lastSeenTs": 1796140015,
    "status": "open",
    "result": ""
   }
  },
- "updatedTs": 1796117598,
- "updatedAt": "Tue Dec 1 · 1:33 AM PT"
+ "updatedTs": 1796140015,
+ "updatedAt": "Tue Dec 1 · 7:46 AM PT"
 }

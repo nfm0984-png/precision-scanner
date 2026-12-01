@@ -1,6 +1,20 @@
 {
  "source": "precision",
- "ts": 1796117598,
- "updatedAt": "Tue Dec 1 · 1:33 AM PT",
- "picks": []
+ "ts": 1796140015,
+ "updatedAt": "Tue Dec 1 · 7:46 AM PT",
+ "picks": [
+  {
+   "ticker": "KXCOPPAITALIATOTAL-26DEC01INTGEN-3",
+   "yesNo": "Yes",
+   "side": "YES · Reg Time: Over 2.5 goals scored",
+   "game": "Internazionale vs Genoa",
+   "startTs": 1796155200,
+   "lane": "p-soccer",
+   "verdict": "STRONG",
+   "price": 0.62,
+   "maxPay": 0.67,
+   "url": "https://kalshi.com/markets/kxcoppaitaliatotal/coppa-italia-total/kxcoppaitaliatotal-26dec01intgen",
+   "combo": false
+  }
+ ]
 }
