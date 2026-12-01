@@ -232,11 +232,36 @@
    "pro": "OK",
    "startTs": 1796155200,
    "firstTs": 1796140015,
-   "lastSeenTs": 1796140015,
+   "lastSeenTs": 1796142765,
+   "status": "open",
+   "result": ""
+  },
+  "2026-12-01|KXDFBPOKALGAME-26DEC01HOKKOE-KOE|NO": {
+   "ticker": "KXDFBPOKALGAME-26DEC01HOKKOE-KOE",
+   "side": "NO",
+   "label": "Reg Time: FC Köln wins — NO · Reg Time: FC Köln",
+   "game": "Holstein Kiel vs FC Cologne",
+   "league": "DFB",
+   "sport": "Soccer",
+   "lane": "p-soccer",
+   "lanes": [
+    "p-soccer"
+   ],
+   "combo": false,
+   "legs": 0,
+   "price": 0.49,
+   "band": "40–54¢",
+   "agree": 1,
+   "verdict": "LEAN",
+   "tier": "proven",
+   "pro": "OK",
+   "startTs": 1796144400,
+   "firstTs": 1796142765,
+   "lastSeenTs": 1796142765,
    "status": "open",
    "result": ""
   }
  },
- "updatedTs": 1796140015,
- "updatedAt": "Tue Dec 1 · 7:46 AM PT"
+ "updatedTs": 1796142765,
+ "updatedAt": "Tue Dec 1 · 8:32 AM PT"
 }
