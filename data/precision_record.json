@@ -23,8 +23,9 @@
    "startTs": 1796083200,
    "firstTs": 1796056818,
    "lastSeenTs": 1796083117,
-   "status": "open",
-   "result": ""
+   "status": "loss",
+   "result": "L",
+   "gradedTs": 1796093967
   },
   "2026-11-30|KXNFLGAME-26NOV30CARTB-CAR|YES": {
    "ticker": "KXNFLGAME-26NOV30CARTB-CAR",
@@ -157,6 +158,6 @@
    "gradedTs": 1796078527
   }
  },
- "updatedTs": 1796089230,
- "updatedAt": "Mon Nov 30 · 5:40 PM PT"
+ "updatedTs": 1796093967,
+ "updatedAt": "Mon Nov 30 · 6:59 PM PT"
 }
