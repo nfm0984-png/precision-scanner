@@ -1,21 +1,8 @@
 {
  "source": "precision",
- "ts": 1796083117,
- "updatedAt": "Mon Nov 30 · 3:58 PM PT",
+ "ts": 1796083509,
+ "updatedAt": "Mon Nov 30 · 4:05 PM PT",
  "picks": [
-  {
-   "ticker": "KXNHLGAME-26NOV30CARNYR-NYR",
-   "yesNo": "Yes",
-   "side": "YES · New York R",
-   "game": "New York Rangers vs Carolina Hurricanes",
-   "startTs": 1796083200,
-   "lane": "p-dog",
-   "verdict": "GOOD",
-   "price": 0.37,
-   "maxPay": 0.4,
-   "url": "https://kalshi.com/markets/kxnhlgame/nhl-game/kxnhlgame-26nov30carnyr",
-   "combo": false
-  },
   {
    "ticker": "KXNFLGAME-26NOV30CARTB-CAR",
    "yesNo": "Yes",
