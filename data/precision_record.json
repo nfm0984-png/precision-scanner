@@ -232,7 +232,7 @@
    "pro": "OK",
    "startTs": 1796155200,
    "firstTs": 1796140015,
-   "lastSeenTs": 1796142765,
+   "lastSeenTs": 1796147818,
    "status": "open",
    "result": ""
   },
@@ -260,8 +260,34 @@
    "lastSeenTs": 1796142765,
    "status": "open",
    "result": ""
+  },
+  "2026-12-01|KXEPLGAME-26DEC01COVIPS-COV|YES": {
+   "ticker": "KXEPLGAME-26DEC01COVIPS-COV",
+   "side": "YES",
+   "label": "Coventry wins — YES · Coventry",
+   "game": "Coventry City FC vs. Ipswich Town FC",
+   "league": "Soccer",
+   "sport": "Soccer",
+   "lane": "p-soccer",
+   "lanes": [
+    "p-soccer",
+    "p-one"
+   ],
+   "combo": false,
+   "legs": 0,
+   "price": 0.4,
+   "band": "40–54¢",
+   "agree": 1,
+   "verdict": "LEAN",
+   "tier": "proven",
+   "pro": "CAUTION",
+   "startTs": 1796155200,
+   "firstTs": 1796147818,
+   "lastSeenTs": 1796147818,
+   "status": "open",
+   "result": ""
   }
  },
- "updatedTs": 1796142765,
- "updatedAt": "Tue Dec 1 · 8:32 AM PT"
+ "updatedTs": 1796147818,
+ "updatedAt": "Tue Dec 1 · 9:56 AM PT"
 }

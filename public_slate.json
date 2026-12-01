@@ -1,7 +1,7 @@
 {
  "source": "precision",
- "ts": 1796142765,
- "updatedAt": "Tue Dec 1 · 8:32 AM PT",
+ "ts": 1796147818,
+ "updatedAt": "Tue Dec 1 · 9:56 AM PT",
  "picks": [
   {
    "ticker": "KXCOPPAITALIATOTAL-26DEC01INTGEN-3",
@@ -17,16 +17,16 @@
    "combo": false
   },
   {
-   "ticker": "KXDFBPOKALGAME-26DEC01HOKKOE-KOE",
-   "yesNo": "No",
-   "side": "NO · Reg Time: FC Köln",
-   "game": "Holstein Kiel vs FC Cologne",
-   "startTs": 1796144400,
+   "ticker": "KXEPLGAME-26DEC01COVIPS-COV",
+   "yesNo": "Yes",
+   "side": "YES · Coventry",
+   "game": "Coventry City FC vs. Ipswich Town FC",
+   "startTs": 1796155200,
    "lane": "p-soccer",
    "verdict": "LEAN",
-   "price": 0.49,
-   "maxPay": 0.53,
-   "url": "https://kalshi.com/markets/kxdfbpokalgame/dfb-pokal-game/kxdfbpokalgame-26dec01hokkoe",
+   "price": 0.4,
+   "maxPay": 0.45,
+   "url": "https://kalshi.com/markets/kxeplgame/english-premier-league-game/kxeplgame-26dec01covips",
    "combo": false
   }
  ]
