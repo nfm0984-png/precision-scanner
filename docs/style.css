@@ -98,3 +98,6 @@ body{background:linear-gradient(180deg,#1A2547 0%,#16203A 320px) fixed}
 .mline .memo{font-size:18px;line-height:1}
 .mline b{font-weight:800;letter-spacing:.02em}
 .mu-unk{color:var(--muted);font-style:italic}
+.role{display:inline-block;margin-left:8px;font-size:10px;font-weight:800;letter-spacing:.05em;padding:2px 7px;border-radius:999px;vertical-align:2px}
+.role.anchor{background:#FFD43B;color:#3A2A00}.role.eb{background:rgba(46,230,160,.2);color:var(--green)}.role.oth{background:var(--panel);color:var(--muted);border:1px solid var(--line);font-weight:600}
+.coldnote{margin-top:6px;padding-top:6px;border-top:1px dashed var(--line);font-size:12px;color:var(--muted)}

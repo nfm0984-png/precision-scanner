@@ -55,9 +55,10 @@ class Gates(unittest.TestCase):
     def test_big_backers_and_rank(self):
         c = base(people=[{"name": "a", "stake": 999}, {"name": "b", "stake": 1000}, {"name": "c", "stake": 5000}])
         self.assertEqual([x["name"] for x in rules.big_backers(c)], ["c", "b"])
-        solo = {"tier": "proven", "score": 30, "people": [{"stake": 9000}]}
-        duo = {"tier": "proven", "score": 20, "people": [{"stake": 1200}, {"stake": 1100}]}
-        self.assertIs(sorted([solo, duo], key=rules.rank_key, reverse=True)[0], duo)
+        solo = {"tier": "proven", "score": 30, "anchor": {"name": "a"}, "eliteBackers": [], "anchorQ": 10}
+        duo = {"tier": "proven", "score": 20, "anchor": {"name": "b"}, "eliteBackers": [{"name": "c"}], "anchorQ": 10}
+        none = {"tier": "proven", "score": 99, "anchor": None, "eliteBackers": []}
+        self.assertEqual(sorted([none, solo, duo], key=rules.rank_key, reverse=True), [duo, solo, none])
 
     def test_slip_6c(self):
         self.assertTrue(rules.slip_ok(0.54, 0.48))

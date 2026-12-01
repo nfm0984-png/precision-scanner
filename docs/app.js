@@ -64,17 +64,28 @@
     return bits.length ? '<div class="frec">' + esc(bits.join(" · ")) + "</div>" : "";
   }
   function amt(x, lead) { return x.stake > 0 ? '<b class="amt' + (lead ? " lead" : "") + '">' + money(x.stake) + "</b>" : '<span class="amt na">amount not public</span>'; }
-  function capRow(x, lead) {
-    return '<div class="frow' + (lead ? " leadrow" : "") + '"><div class="fline">' + amt(x, lead) + sizeTag(x) + '</div><div class="fname">' + esc(x.name) + "</div>" + dotsRow(x.dots || formOf(x.name), true) + recLine(x) + "</div>";
+  function roleChip(x, i) {
+    if (x.eliteTier === "elite") return '<span class="role ' + (i === 0 ? "anchor" : "eb") + '">' + (i === 0 ? "ANCHOR · ELITE" : "ELITE BACKER") + "</span>";
+    if (x.eliteTier === "solid" || x.eliteTier === "weak") return '<span class="role oth">also on this side</span>';
+    return "";
+  }
+  function capRow(x, lead, i) {
+    return '<div class="frow' + (lead ? " leadrow" : "") + '"><div class="fline">' + amt(x, lead) + sizeTag(x) + '</div><div class="fname">' + esc(x.name) + roleChip(x, i || 0) + "</div>" + dotsRow(x.dots || formOf(x.name), true) + recLine(x) + "</div>";
   }
   function sumStake(p) { return p.reduce(function (a, x) { return a + (x.stake > 0 ? x.stake : 0); }, 0); }
-  function whoBox(p, n, usdTot, opp) {
+  function coldLine(cold) {
+    cold = cold || [];
+    if (!cold.length) return "";
+    return '<div class="coldnote">🧊 Cold, not counted: ' + cold.map(function (x) { return esc(x.name) + (x.stake ? " " + money(x.stake) : "") + ((x.why || []).length ? " (" + esc(x.why.join(", ")) + ")" : ""); }).join(" · ") + "</div>";
+  }
+  function whoBox(p, n, usdTot, opp, cold) {
     p = (p || []).filter(function (x) { return x.stake >= 1000; });
     if (!p.length) return "";
     n = p.length;
-    var tot = sumStake(p);
-    var h = '<div class="form">' + (n > 1 ? '<div class="bigback">BACKED BY ' + n + " BIG CAPPERS · " + money(tot) + " total</div>" : '<div class="fhead">Capper bet</div>') +
-      p.map(function (x, i) { return capRow(x, i === 0); }).join("");
+    var el = p.filter(function (x) { return x.eliteTier === "elite"; });
+    var tot = sumStake(el.length ? el : p);
+    var h = '<div class="form">' + (el.length > 1 ? '<div class="bigback">BACKED BY ' + el.length + " ELITE CAPPERS · " + money(tot) + " total</div>" : '<div class="fhead">' + (el.length ? "Elite anchor" : "Capper bet") + "</div>") +
+      p.map(function (x, i) { return capRow(x, i === 0, i); }).join("") + coldLine(cold);
     opp = (opp || []).filter(function (x) { return x.stake >= 1000; });
     if (opp.length) {
       var ot = sumStake(opp);
@@ -85,7 +96,7 @@
   }
   function formStrip(c) {
     var p = (c.people || []).length ? c.people : (c.cappers || []).map(function (n) { return { name: n }; });
-    return whoBox(p, p.length, 0, c.oppPeople);
+    return whoBox(p, p.length, 0, c.oppPeople, c.coldNotes);
   }
   function people(c) {
     var p = c.people || [];
@@ -179,7 +190,7 @@
       var tag = d.what === "pick" ? '<span class="b g">In Precision</span>' : d.what === "on deck" ? '<span class="b bl">On deck</span>' : '<span class="b r">Cut</span>';
       return '<div class="card">' + matchLine(d.sportT || d.sport, d.matchupFull) + '<div class="mini"><div class="l">' + (d.rank ? '<span class="rank">#' + d.rank + "</span> " : "") + tag + (d.golden ? ' <span class="b a">Golden ' + esc(d.provenVerdict || "") + "</span>" : "") + ' <span class="b n">' + esc(d.sport || "") + "</span>" +
         '<div style="margin-top:6px;font-weight:650">' + esc(d.label) + '</div><div class="note">' + esc(d.start || "") + " · " + usd(d.usd) + (d.agree > 1 ? " · " + d.agree + " whales" : "") + (d.names && d.names.length ? " · " + esc(d.names.join(", ")) : "") + (d.capN ? " · record n=" + d.capN + (d.capRoi != null ? " " + pct(d.capRoi) : "") : "") + "</div>" +
-        whoBox(d.who || [], (d.who || []).length, 0) +
+        whoBox(d.who || [], (d.who || []).length, 0, null, d.coldNotes) +
         ((d.why || []).length ? '<div class="note" style="color:var(--red)">Why cut: ' + esc(d.why.join(" · ")) + "</div>" : "") + '</div><div class="r">' + c100(d.price) + (d.entry ? "<br>entry " + c100(d.entry) : "") + (d.url ? '<br><a href="' + esc(d.url) + '" target="_blank" rel="noopener">Kalshi ↗</a>' : "") + "</div></div></div>";
     }).join("");
   }
@@ -230,6 +241,7 @@
   html += '<section data-panel="how" hidden><h2 class="sec">Pick rules</h2><div class="card"><ul class="guard" style="font-size:13.5px;line-height:1.6">' +
     "<li><b>Only winning lanes:</b> " + Object.keys(LANES).map(function (k) { return esc(LANES[k].label) + " (+" + LANES[k].roi + "%, " + LANES[k].n + ")"; }).join(" · ") + ".</li>" +
     "<li><b>Cut:</b> NBA singles, tennis, player props, Kalshi singles at 55–82¢, 5+ whale pileups, combos over 2 legs, regine/falcon999, true coin-flip splits (heavy side kept when lopsided).</li>" +
+    "<li><b>Elite capper model (Dec 1):</b> every pick needs an elite anchor — proven (30+ graded, positive ROI, 10+ in this sport with positive ROI; Kalshi cappers 50+ graded at 55%+) and hot (55%+ over the last 20), not a small bet (over 0.5x their usual). Other elite cappers on the same side boost it. Cold cappers (under .500 over the last 20 or a losing month) never anchor or boost and are shown only as notes. Two-sided markets go to the side with the better elite capper quality — never to more dollars or more cappers.</li>" +
     "<li><b>Gates:</b> the lead capper bet $" + ((D.rules || {}).minStake || 1000).toLocaleString("en-US") + "+ of their own money (smaller backers are hidden), no market makers/bots (scanner flags + OrcaLayer), no one-off jackpot records, no flipped whales, Kalshi price ≤6¢ worse than the whale entry, 3–90¢ (1.10× payout floor), today only before 7 PM PT / today + tomorrow after, 30-day horizon, live Kalshi market with an ask.</li>" +
     "<li><b>Ranking:</b> proven records (30+ graded) always above small samples; then lane record + capper record (both shrunk for sample size) + OrcaLayer + pro-check. Picks whose evidence turns negative are cut, never used as filler.</li>" +
     "<li><b>Verdict & stake:</b> STRONG $4 ($5 for a proven 2-leg combo), GOOD $3, LEAN $2. Pay-up-to = whale entry + 6¢, capped at 90¢.</li></ul></div>" +

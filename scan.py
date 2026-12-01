@@ -21,7 +21,7 @@ from zoneinfo import ZoneInfo
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, ROOT)
-from lib import rules, orca, procheck, kalshi, extras, form  # noqa: E402
+from lib import rules, orca, procheck, kalshi, extras, form, elite  # noqa: E402
 
 PT = ZoneInfo("America/Los_Angeles")
 DOCS, DATA = os.path.join(ROOT, "docs"), os.path.join(ROOT, "data")
@@ -207,6 +207,7 @@ def poly_candidates(p):
                         "name": b.get("name") or (w[:6] + "…"), "wallet": w,
                         "rec": [c.get("w"), c.get("l")] if c else None, "roi": f(c.get("roi")) if c else None,
                         "sportRec": {"sport": b.get("sport"), "w": b.get("sw"), "l": b.get("sl"), "n": sn, "roi": sroi},
+                        "sportAlt": dict(((c.get("sports") or {}).get(fam) or {}), sport=fam) if c else None,
                         "month": money((win.get("month") or {}).get("pnl")), "allTime": money((win.get("all") or {}).get("pnl") or c.get("profit")),
                         "badge": c.get("badge"), "f14": c.get("f14"), "dots": last_dots(c), "med": f(c.get("medBet")),
                         "stake": round(f(b.get("cost"), 0) or 0), "avg": f(b.get("avg")), "size": (b.get("size") or {}).get("label"),
@@ -246,6 +247,7 @@ def poly_candidates(p):
             "sizeTag": size.get("tag"), "sizeLabel": size.get("label"),
             "people": [{"name": pp.get("name"), "wallet": w, "rec": pp.get("rec"), "roi": f(pp.get("roi")),
                         "sportRec": {"sport": pp.get("sport"), "w": sr.get("w"), "l": sr.get("l"), "n": sr.get("n"), "roi": sr.get("roi")},
+                        "sportAlt": dict(((c.get("sports") or {}).get(fam_map.get(pp.get("league") or "") or pp.get("sport")) or {}), sport=pp.get("sport")) if c else None,
                         "month": money((win.get("month") or {}).get("pnl")), "allTime": money((win.get("all") or {}).get("pnl") or c.get("profit")),
                         "badge": pp.get("badge"), "f14": pp.get("f14"), "dots": last_dots(c), "med": f(c.get("medBet")), "stake": round(f(pp.get("cost"), 0) or 0), "avg": f(pp.get("avg")),
                         "size": size.get("label"), "sizeTag": size.get("tag")}],
@@ -592,6 +594,22 @@ def main():
         for x in o:
             if x.get("name") not in {y.get("name") for y in lst}:
                 lst.append(x)
+    # elite model inputs: full last-20 strip, last-20 P&L and the Polymarket demotion flag (display strip stays last 10)
+    l20 = {}
+    for x in ((P.get("capperHistory") or {}).get("cappers") or []):
+        r = (x.get("last20") or {})
+        v = ("".join(ch for ch in str(r.get("dots") or "").upper() if ch in "WLP")[-20:], r.get("pnl"), bool(x.get("demoted")))
+        for key in (x.get("name"), x.get("wallet")):
+            if key:
+                l20[str(key).lower()] = v
+    k20 = form.kalshi_seq(kd.get("scanner_record"), kd.get("trial_picks"), n=20)
+    for c in cands:
+        for x in c.get("people") or []:
+            v = l20.get((x.get("wallet") or "").lower()) or l20.get((x.get("name") or "").lower())
+            if v:
+                x["dots20"], x["pnl20"], x["demoted"] = v
+            elif x.get("kname") and k20.get(x["kname"]):
+                x["dots20"] = k20[x["kname"]]
     for c in cands:  # display-only: last-20 form strip + usual bet size per capper
         for x in c.get("people") or []:
             nm = (x.get("name") or "").lower()
@@ -636,10 +654,12 @@ def main():
             sides.setdefault(c.get("polySide"), []).append(c)
         if len(sides) < 2:
             continue
+        # Noel (Dec 1): splits are won by capper quality (elite anchor + elite backers), never by dollars or headcount
         tot = {k: (sum(f(x.get("usd"), 0) or 0 for x in v), sum(int(x.get("agree") or 1) for x in v)) for k, v in sides.items()}
-        ks = sorted(tot, key=lambda k: -tot[k][0])
+        qual = {k: elite.side_quality(v) for k, v in sides.items()}
+        ks = sorted(qual, key=lambda k: -(qual[k] if qual[k] is not None else -1e9))
         a, b = ks[0], ks[1]
-        verdict = rules.coin_flip(tot[a][0], tot[b][0], tot[a][1], tot[b][1])
+        verdict = elite.split(qual[a], qual[b])
         for k in ks[1:]:
             for x in sides[k]:
                 drop_ids.add(id(x))
@@ -648,7 +668,8 @@ def main():
                 drop_ids.add(id(x))
         else:
             for x in sides[a]:
-                x["split"] = {"heavyUsd": round(tot[a][0]), "otherUsd": round(tot[b][0]), "heavyN": tot[a][1], "otherN": tot[b][1]}
+                x["split"] = {"winUsd": round(tot[a][0]), "otherUsd": round(tot[b][0]), "winN": tot[a][1], "otherN": tot[b][1],
+                              "winQ": qual[a], "otherQ": qual[b], "by": "capper quality"}
     by_tk = defaultdict(list)
     for c in cands:
         if id(c) not in drop_ids:
@@ -657,9 +678,10 @@ def main():
         yn = {c["yesNo"] for c in grp}
         if len(yn) < 2:
             continue
-        grp.sort(key=lambda x: -(f(x.get("usd"), 0) or 0))
+        qk = {id(x): elite.side_quality([x]) for x in grp}
+        grp.sort(key=lambda x: -(qk[id(x)] if qk[id(x)] is not None else -1e9))
         a, b = grp[0], grp[1]
-        v = rules.coin_flip(a.get("usd"), b.get("usd"), int(a.get("agree") or 1), int(b.get("agree") or 1))
+        v = elite.split(qk[id(a)], qk[id(b)])
         for x in grp[1:]:
             drop_ids.add(id(x))
         if v == "flip":
@@ -680,6 +702,13 @@ def main():
     kept, ondeck = [], []
     decisions = []
 
+    def ordered_people(c):
+        if "anchor" not in c:
+            elite.annotate(c)
+        big = lambda x: (f(x.get("stake"), 0) or 0) >= rules.MIN_STAKE_USD
+        out = ([c["anchor"]] if c.get("anchor") else []) + list(c.get("eliteBackers") or []) + [x for x in c.get("others") or [] if big(x)]
+        return out
+
     def decide(c, what, why):
         if rules.lead_stake(c) < rules.MIN_STAKE_USD:  # Noel: show nothing whose lead capper bet is under $1,000
             return
@@ -689,7 +718,8 @@ def main():
                           "capRoi": c.get("capRoi"), "startTs": c.get("startTs"), "start": pt(c.get("startTs")), "golden": c.get("source") == "poly-proven",
                           "provenVerdict": c.get("provenVerdict"), "what": what, "why": why, "url": c.get("url"), "combo": bool(c.get("combo")),
                           "names": (c.get("cappers") or [])[:3],
-                          "who": [{k: x.get(k) for k in ("name", "stake", "med", "dots")} for x in rules.big_backers(c)[:8]],
+                          "who": [{k: x.get(k) for k in ("name", "stake", "med", "dots", "eliteTier", "q")} for x in ordered_people(c)[:8]],
+                          "coldNotes": [{"name": x.get("name"), "why": x.get("eliteWhy")} for x in c.get("coldNotes") or []][:4],
                           "sportT": sport_of(c), "srcSport": c.get("sport"), "matchupFull": matchup_of(c)[0], "matchupSrc": matchup_of(c)[1]})
     for c in cands:
         m = mk.get(c["ticker"])
@@ -733,6 +763,11 @@ def main():
             for r in ex:
                 rejected[r] += 1
             decide(c, "cut", ex)
+            continue
+        if elite.annotate(c) is None:  # Noel (Dec 1): only a proven, hot capper can anchor a pick
+            rejected["no elite anchor (hot + proven capper)"] += 1
+            notes = ["%s: %s" % (p.get("name"), ", ".join(p.get("eliteWhy") or [p.get("eliteTier") or "?"])) for p in (c.get("people") or [])][:3]
+            decide(c, "cut", ["no elite anchor — " + "; ".join(notes)])
             continue
         c["lanes"] = rules.lanes_for(c)
         if not c["lanes"]:
@@ -797,6 +832,7 @@ def main():
             continue
         c["tier"] = rules.proven_tier(c)
         c["score"] = rules.score(c, {"points": opts}, pro)
+        c["score"] = round(c["score"] + elite.boost(c), 2)
         c["verdict"] = rules.verdict(c)
         c["stake"] = rules.stake_note(c["verdict"], c)
         c["maxPay"] = rules.max_pay(c.get("entry"), c["price"])
@@ -878,9 +914,13 @@ def main():
         d = {k: v for k, v in c.items() if k not in strip}
         d["sportT"] = sport_of(c)
         d["matchupFull"], d["matchupSrc"] = matchup_of(c)
-        big = rules.big_backers(c)
+        big = ordered_people(c)
         d["people"] = big[:8]
-        d["bigN"], d["bigTotal"] = len(big), round(sum(f(x.get("stake"), 0) or 0 for x in big))
+        eb = ([c["anchor"]] if c.get("anchor") else []) + list(c.get("eliteBackers") or [])
+        d["bigN"], d["bigTotal"] = len(eb), round(sum(f(x.get("stake"), 0) or 0 for x in eb))
+        d["coldNotes"] = [{"name": x.get("name"), "why": x.get("eliteWhy"), "stake": x.get("stake")} for x in c.get("coldNotes") or []][:4]
+        for k in ("anchor", "eliteBackers", "others"):
+            d.pop(k, None)
         if not c.get("combo"):
             d["oppPeople"] = rules.big_backers(c, opp_people.get((c.get("ticker"), c.get("yesNo"))) or [])[:6]
         return d

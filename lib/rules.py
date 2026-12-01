@@ -284,6 +284,7 @@ def big_backers(c, people=None):
 
 
 def rank_key(c):
-    """Red-flagged picks last; proven records above small samples; then picks backed by 2+ big cappers; then score."""
-    return (0 if c.get("redFlags") else 1, 1 if c.get("tier") == "proven" else 0,
-            1 if len(big_backers(c)) >= 2 else 0, fnum(c.get("score"), 0) or 0)
+    """Red-flagged last; picks with an elite anchor first; more elite backers higher; proven tier; then anchor quality + score."""
+    # Noel (Dec 1): the elite anchor's quality leads; elite backers boost; cold cappers add nothing
+    return (0 if c.get("redFlags") else 1, 1 if c.get("anchor") else 0, len(c.get("eliteBackers") or []),
+            1 if c.get("tier") == "proven" else 0, (fnum(c.get("anchorQ"), 0) or 0) + (fnum(c.get("score"), 0) or 0))
