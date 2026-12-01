@@ -1,33 +1,6 @@
 {
  "source": "precision",
- "ts": 1796105820,
- "updatedAt": "Mon Nov 30 · 10:17 PM PT",
- "picks": [
-  {
-   "ticker": "KXNHLGAME-26DEC01VANWSH-WSH",
-   "yesNo": "Yes",
-   "side": "YES · Washington",
-   "game": "Washington Capitals vs Vancouver Canucks",
-   "startTs": 1796169600,
-   "lane": "p-one",
-   "verdict": "GOOD",
-   "price": 0.75,
-   "maxPay": 0.79,
-   "url": "https://kalshi.com/markets/kxnhlgame/nhl-game/kxnhlgame-26dec01vanwsh",
-   "combo": false
-  },
-  {
-   "ticker": "KXCS2GAME-26DEC010330FLY100T-FLY",
-   "yesNo": "Yes",
-   "side": "YES · FlyQuest",
-   "game": "Counter-Strike: 100 Thieves vs FlyQuest",
-   "startTs": 1796113800,
-   "lane": "p-dog",
-   "verdict": "LEAN",
-   "price": 0.31,
-   "maxPay": 0.38,
-   "url": "https://kalshi.com/markets/kxcs2game/counter-strike-2-game/kxcs2game-26dec010330fly100t",
-   "combo": false
-  }
- ]
+ "ts": 1796117598,
+ "updatedAt": "Tue Dec 1 · 1:33 AM PT",
+ "picks": []
 }
