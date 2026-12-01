@@ -232,7 +232,7 @@
    "pro": "OK",
    "startTs": 1796155200,
    "firstTs": 1796140015,
-   "lastSeenTs": 1796147818,
+   "lastSeenTs": 1796155083,
    "status": "open",
    "result": ""
   },
@@ -258,8 +258,9 @@
    "startTs": 1796144400,
    "firstTs": 1796142765,
    "lastSeenTs": 1796142765,
-   "status": "open",
-   "result": ""
+   "status": "win",
+   "result": "W",
+   "gradedTs": 1796155083
   },
   "2026-12-01|KXEPLGAME-26DEC01COVIPS-COV|YES": {
    "ticker": "KXEPLGAME-26DEC01COVIPS-COV",
@@ -278,16 +279,41 @@
    "price": 0.4,
    "band": "40–54¢",
    "agree": 1,
-   "verdict": "LEAN",
+   "verdict": "GOOD",
    "tier": "proven",
    "pro": "CAUTION",
    "startTs": 1796155200,
    "firstTs": 1796147818,
-   "lastSeenTs": 1796147818,
+   "lastSeenTs": 1796155083,
+   "status": "open",
+   "result": ""
+  },
+  "2026-12-01|KXNHLGAME-26DEC01CGYDET-CGY|YES": {
+   "ticker": "KXNHLGAME-26DEC01CGYDET-CGY",
+   "side": "YES",
+   "label": "Calgary wins — YES · Calgary",
+   "game": "Detroit Red Wings vs Calgary Flames",
+   "league": "NHL",
+   "sport": "NHL",
+   "lane": "p-one",
+   "lanes": [
+    "p-one"
+   ],
+   "combo": false,
+   "legs": 0,
+   "price": 0.44,
+   "band": "40–54¢",
+   "agree": 1,
+   "verdict": "GOOD",
+   "tier": "proven",
+   "pro": "CAUTION",
+   "startTs": 1796169600,
+   "firstTs": 1796155083,
+   "lastSeenTs": 1796155083,
    "status": "open",
    "result": ""
   }
  },
- "updatedTs": 1796147818,
- "updatedAt": "Tue Dec 1 · 9:56 AM PT"
+ "updatedTs": 1796155083,
+ "updatedAt": "Tue Dec 1 · 11:58 AM PT"
 }

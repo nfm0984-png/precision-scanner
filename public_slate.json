@@ -1,7 +1,7 @@
 {
  "source": "precision",
- "ts": 1796147818,
- "updatedAt": "Tue Dec 1 · 9:56 AM PT",
+ "ts": 1796155083,
+ "updatedAt": "Tue Dec 1 · 11:58 AM PT",
  "picks": [
   {
    "ticker": "KXCOPPAITALIATOTAL-26DEC01INTGEN-3",
@@ -9,9 +9,9 @@
    "side": "YES · Reg Time: Over 2.5 goals scored",
    "game": "Internazionale vs Genoa",
    "startTs": 1796155200,
-   "lane": "p-proven",
+   "lane": "p-soccer",
    "verdict": "STRONG",
-   "price": 0.62,
+   "price": 0.66,
    "maxPay": 0.67,
    "url": "https://kalshi.com/markets/kxcoppaitaliatotal/coppa-italia-total/kxcoppaitaliatotal-26dec01intgen",
    "combo": false
@@ -20,13 +20,26 @@
    "ticker": "KXEPLGAME-26DEC01COVIPS-COV",
    "yesNo": "Yes",
    "side": "YES · Coventry",
-   "game": "Coventry City FC vs. Ipswich Town FC",
+   "game": "Coventry City vs Ipswich Town",
    "startTs": 1796155200,
    "lane": "p-soccer",
-   "verdict": "LEAN",
-   "price": 0.4,
-   "maxPay": 0.45,
+   "verdict": "GOOD",
+   "price": 0.41,
+   "maxPay": 0.66,
    "url": "https://kalshi.com/markets/kxeplgame/english-premier-league-game/kxeplgame-26dec01covips",
+   "combo": false
+  },
+  {
+   "ticker": "KXNHLGAME-26DEC01CGYDET-CGY",
+   "yesNo": "Yes",
+   "side": "YES · Calgary",
+   "game": "Detroit Red Wings vs Calgary Flames",
+   "startTs": 1796169600,
+   "lane": "p-one",
+   "verdict": "GOOD",
+   "price": 0.44,
+   "maxPay": 0.48,
+   "url": "https://kalshi.com/markets/kxnhlgame/nhl-game/kxnhlgame-26dec01cgydet",
    "combo": false
   }
  ]
