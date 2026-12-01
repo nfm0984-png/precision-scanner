@@ -109,3 +109,9 @@ body{background:linear-gradient(180deg,#1A2547 0%,#16203A 320px) fixed}
   .amt.lead{font-size:24px}
   .brand h1{font-size:16px}
 }
+.tabs.more{margin-top:0;padding-top:0;opacity:.95}
+.tabs.more button{padding:6px 10px;font-size:12px}
+@media(max-width:520px){
+  .tabs{flex-wrap:wrap;overflow:visible;gap:5px;padding-bottom:8px}
+  .tabs.more{padding-bottom:10px}
+}

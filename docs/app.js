@@ -215,26 +215,31 @@
   var picks = D.picks || [], deck = D.onDeck || [], R = D.record || {}, all = R.all || {};
   var backed2 = function (c) { return (c.bigN || 0) >= 2; };
   var soccer = function (c) { return /Soccer/.test(c.sport || ""); };
-  var tabs = [
+  var primaryTabs = [
     ["picks", "Today", picks.length],
     ["deck", "On deck", deck.length],
     ["backed", "Backed 2+", picks.concat(deck).filter(backed2).length],
     ["soccer", "Soccer", picks.concat(deck).filter(soccer).length],
     ["combos", "Combos", picks.concat(deck).filter(function (c) { return c.combo; }).length],
-    ["all", "All candidates", (D.decisions || []).length],
+    ["all", "All candidates", (D.decisions || []).length]
+  ];
+  var moreTabs = [
     ["alerts", "Alerts", (D.alerts || []).length],
     ["top", "Top 100", ((D.top100 || {}).rows || []).length],
     ["cash", "Cash-out", ((D.cashout || {}).precision || []).length],
     ["score", "Scorecard"],
     ["how", "How it works"]
   ];
+  var tabs = primaryTabs.concat(moreTabs);
   var alias = { golden: "all", ranked: "all", coming: "all", kalshi: "all", backed: "backed" };
   var start = (location.hash || "#picks").slice(1);
   if (alias[start]) start = alias[start];
   var feeds = D.feeds || {};
   var html = '<header class="top"><div class="brand"><h1><i></i>Precision Scanner</h1><div class="upd">Updated ' + esc(D.updatedAt || "—") +
     "<br>Kalshi " + esc(feeds.kalshi || "—") + " · Poly " + esc(feeds.poly || "—") + '<br>paper only</div></div><nav class="tabs" role="tablist">' +
-    tabs.map(function (t) { return '<button data-tab="' + t[0] + '" aria-selected="' + (t[0] === start) + '">' + esc(t[1]) + (t[2] != null ? '<span class="n">' + t[2] + "</span>" : "") + "</button>"; }).join("") + '</nav></header><div class="wrap">';
+    primaryTabs.map(function (t) { return '<button data-tab="' + t[0] + '" aria-selected="' + (t[0] === start) + '">' + esc(t[1]) + (t[2] != null ? '<span class="n">' + t[2] + "</span>" : "") + "</button>"; }).join("") +
+    '</nav><nav class="tabs more" role="tablist">' +
+    moreTabs.map(function (t) { return '<button data-tab="' + t[0] + '" aria-selected="' + (t[0] === start) + '">' + esc(t[1]) + (t[2] != null ? '<span class="n">' + t[2] + "</span>" : "") + "</button>"; }).join("") + '</nav></header><div class="wrap">';
 
   var rejected = (D.counts || {}).rejected || {};
   var whyBits = Object.keys(rejected).map(function (k) { return rejected[k] + " " + k; });
