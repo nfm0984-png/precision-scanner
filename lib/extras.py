@@ -50,7 +50,10 @@ def checklist(c):
         add(True, "Opposite side: %s%s" % (opp.get("contract"), (" at %d¢" % round(opp["price"] * 100)) if opp.get("price") else ""))
     sp = c.get("split")
     if sp:
-        add(True, "Lopsided split: $%s vs $%s on the other side" % (format(sp["heavyUsd"], ","), format(sp["otherUsd"], ",")))
+        if sp.get("by") == "capper quality":
+            add(True, "Split won on capper quality (%s vs %s)" % (sp.get("winQ"), sp.get("otherQ")))
+        elif sp.get("heavyUsd") is not None:
+            add(True, "Lopsided split: $%s vs $%s on the other side" % (format(sp["heavyUsd"], ","), format(sp.get("otherUsd") or 0, ",")))
     known = [i for i in items if i["ok"] is not None]
     is_double = len(known) >= 4 and all(i["ok"] for i in known)
     return items, is_double
