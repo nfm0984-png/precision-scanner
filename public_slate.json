@@ -1,20 +1,6 @@
 {
  "source": "precision",
- "ts": 1796083509,
- "updatedAt": "Mon Nov 30 · 4:05 PM PT",
- "picks": [
-  {
-   "ticker": "KXNFLGAME-26NOV30CARTB-CAR",
-   "yesNo": "Yes",
-   "side": "YES · Carolina",
-   "game": "Tampa Bay Buccaneers vs Carolina Panthers",
-   "startTs": 1796087700,
-   "lane": "p-dog",
-   "verdict": "GOOD",
-   "price": 0.37,
-   "maxPay": 0.43,
-   "url": "https://kalshi.com/markets/kxnflgame/nfl-game/kxnflgame-26nov30cartb",
-   "combo": false
-  }
- ]
+ "ts": 1796089230,
+ "updatedAt": "Mon Nov 30 · 5:40 PM PT",
+ "picks": []
 }
