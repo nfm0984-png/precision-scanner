@@ -11,7 +11,7 @@ from zoneinfo import ZoneInfo
 
 PT = ZoneInfo("America/Los_Angeles")
 
-MIN_STAKE_USD = 500          # whale/capper money behind a pick
+MIN_STAKE_USD = 1000         # the lead capper's own bet on the pick (Noel, Nov 30 4:02 PM)
 MAX_SLIP = 0.06              # Kalshi price may be at most 6c worse than the entry
 MAX_PRICE = 0.909            # 1.10x payout floor (no 100c locks)
 MIN_PRICE = 0.03
@@ -32,7 +32,7 @@ SOCCER_TICKER = ("KXEPL", "KXUCL", "KXUEL", "KXUECL", "KXMLS", "KXSERIEA", "KXLA
 LANES = {
     "k-combo":   {"label": "Kalshi combo",            "roi": 31.9, "n": 38,  "src": "Kalshi Scanner combos"},
     "k-soccer":  {"label": "Kalshi soccer",           "roi": 29.9, "n": 46,  "src": "Kalshi Scanner soccer"},
-    "p-proven":  {"label": "Proven whale ($500+)",    "roi": 26.9, "n": 342, "src": "Polymarket proven $500-1k"},
+    "p-proven":  {"label": "Proven whale ($1k+)",      "roi": 26.9, "n": 342, "src": "Polymarket proven $500-1k"},
     "p-dog":     {"label": "Whale underdog (<40c)",   "roi": 27.9, "n": 675, "src": "Polymarket underdogs <40c"},
     "p-soccer":  {"label": "Whale soccer",            "roi": 15.5, "n": 257, "src": "Polymarket soccer"},
     "p-one":     {"label": "Single proven whale",     "roi": 10.3, "n": 400, "src": "Polymarket 1-whale picks"},
@@ -175,8 +175,8 @@ def exclusions(c):
 def gates(c, now_ts):
     """Quality gates kept from the live scanners. Empty list = passes."""
     why = []
-    if (fnum(c.get("usd"), 0) or 0) < MIN_STAKE_USD:
-        why.append("under $500")
+    if (fnum(c.get("usd"), 0) or 0) < MIN_STAKE_USD or lead_stake(c) < MIN_STAKE_USD:
+        why.append("lead capper bet under $1,000")
     if c.get("mm"):
         why.append("market maker")
     if c.get("jackpot"):
@@ -272,6 +272,18 @@ def coin_flip(a_usd, b_usd, a_n, b_n):
     return "flip"
 
 
+def lead_stake(c):
+    """The biggest single capper bet on this pick (real stakes only; 0 if none known)."""
+    return max([fnum(x.get("stake"), 0) or 0 for x in c.get("people") or []] or [0])
+
+
+def big_backers(c, people=None):
+    """Cappers with $1,000+ on this side, biggest first."""
+    ppl = c.get("people") if people is None else people
+    return sorted([x for x in ppl or [] if (fnum(x.get("stake"), 0) or 0) >= MIN_STAKE_USD], key=lambda x: -(fnum(x.get("stake"), 0) or 0))
+
+
 def rank_key(c):
-    """Red-flagged picks last; otherwise proven records always above small samples; then score."""
-    return (0 if c.get("redFlags") else 1, 1 if c.get("tier") == "proven" else 0, fnum(c.get("score"), 0) or 0)
+    """Red-flagged picks last; proven records above small samples; then picks backed by 2+ big cappers; then score."""
+    return (0 if c.get("redFlags") else 1, 1 if c.get("tier") == "proven" else 0,
+            1 if len(big_backers(c)) >= 2 else 0, fnum(c.get("score"), 0) or 0)

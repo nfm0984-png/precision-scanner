@@ -19,7 +19,7 @@ NOW_PM = ts(2026, 11, 30, 20)
 def base(**kw):
     c = {"source": "poly", "ticker": "KXSERIEAGAME-26NOV30LECATA-ATA", "yesNo": "No", "league": "SEA", "price": 0.47,
          "entry": 0.48, "usd": 1500, "agree": 1, "cappers": ["w1"], "startTs": ts(2026, 11, 30, 9, 30) + 3600,
-         "capN": 91, "capRoi": 16.5}
+         "capN": 91, "capRoi": 16.5, "people": [{"name": "w1", "stake": 1500}]}
     c.update(kw)
     return c
 
@@ -42,7 +42,22 @@ class Gates(unittest.TestCase):
         self.assertEqual(rules.gates(base(startTs=ts(2026, 11, 30, 12)), NOW_AM), [])
 
     def test_min_stake(self):
-        self.assertIn("under $500", rules.gates(base(usd=499, startTs=ts(2026, 11, 30, 12)), NOW_AM))
+        self.assertIn("lead capper bet under $1,000", rules.gates(base(usd=999, startTs=ts(2026, 11, 30, 12)), NOW_AM))
+
+    def test_lead_capper_must_bet_1000(self):
+        # $2,400 total from three small bets is NOT enough: the lead capper's own bet must be $1,000+
+        c = base(usd=2400, people=[{"name": "a", "stake": 900}, {"name": "b", "stake": 800}, {"name": "c", "stake": 700}], startTs=ts(2026, 11, 30, 12))
+        self.assertIn("lead capper bet under $1,000", rules.gates(c, NOW_AM))
+        c["people"][1]["stake"] = 1000
+        self.assertEqual(rules.gates(c, NOW_AM), [])
+        self.assertIn("lead capper bet under $1,000", rules.gates(base(people=[], startTs=ts(2026, 11, 30, 12)), NOW_AM))
+
+    def test_big_backers_and_rank(self):
+        c = base(people=[{"name": "a", "stake": 999}, {"name": "b", "stake": 1000}, {"name": "c", "stake": 5000}])
+        self.assertEqual([x["name"] for x in rules.big_backers(c)], ["c", "b"])
+        solo = {"tier": "proven", "score": 30, "people": [{"stake": 9000}]}
+        duo = {"tier": "proven", "score": 20, "people": [{"stake": 1200}, {"stake": 1100}]}
+        self.assertIs(sorted([solo, duo], key=rules.rank_key, reverse=True)[0], duo)
 
     def test_slip_6c(self):
         self.assertTrue(rules.slip_ok(0.54, 0.48))

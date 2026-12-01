@@ -31,6 +31,7 @@ SOURCES = {
     "poly": "nfm0984-png/whale-scanner-kexg2auz",
 }
 UA = {"User-Agent": "precision-scanner/1.0"}
+ORCA_WALLETS = set()  # wallets checked on OrcaLayer this scan (for the scan-size stats)
 f = rules.fnum
 
 
@@ -379,6 +380,7 @@ def orca_enrich(c, feeds, track_pct):
     for w in (c.get("wallets") or [])[:3]:
         if not w:
             continue
+        ORCA_WALLETS.add(w.lower())
         b = orca.wallet(w)
         ov = b.get("overview") or {}
         rk = b.get("rankings") or {}
@@ -648,13 +650,15 @@ def main():
     decisions = []
 
     def decide(c, what, why):
+        if rules.lead_stake(c) < rules.MIN_STAKE_USD:  # Noel: show nothing whose lead capper bet is under $1,000
+            return
         decisions.append({"src": c.get("source"), "label": c.get("copyTitle") or "%s — %s %s" % (c.get("game"), c.get("yesNo"), c.get("label")),
                           "ticker": c.get("ticker"), "game": c.get("game"), "sport": c.get("sport") or sport_of(c), "price": c.get("price"),
                           "entry": c.get("entry"), "usd": round(f(c.get("usd"), 0) or 0), "agree": c.get("agree"), "capN": c.get("capN"),
                           "capRoi": c.get("capRoi"), "startTs": c.get("startTs"), "start": pt(c.get("startTs")), "golden": c.get("source") == "poly-proven",
                           "provenVerdict": c.get("provenVerdict"), "what": what, "why": why, "url": c.get("url"), "combo": bool(c.get("combo")),
                           "names": (c.get("cappers") or [])[:3],
-                          "who": [{k: x.get(k) for k in ("name", "stake", "med", "dots")} for x in (c.get("people") or [])[:8]]})
+                          "who": [{k: x.get(k) for k in ("name", "stake", "med", "dots")} for x in rules.big_backers(c)[:8]]})
     for c in cands:
         m = mk.get(c["ticker"])
         if not m or not kalshi.is_open(m):
@@ -823,10 +827,25 @@ def main():
         rank += 1
         d["rank"] = rank
     strip = ("wallets",)
+    poly_tracked = {(x.get("wallet") or "").lower() for x in ((P.get("capperHistory") or {}).get("cappers") or []) if x.get("wallet")}
+    poly_backers = {(b.get("wallet") or b.get("name") or "").lower() for g in P.get("comingUp") or [] if isinstance(g, dict)
+                    for m in g.get("markets") or [] for sd in m.get("sides") or [] for b in sd.get("backers") or []}
+    poly_backers |= {(pp.get("wallet") or "").lower() for pp in ((P.get("provenPicks") or {}).get("picks") or [])}
+    poly_backers.discard("")
+    k_followed = {(x.get("nickname") or "").lower() for x in K.get("cappers") or [] if x.get("nickname")}
+    k_backers = {(b.get("name") or "").lower() for g in K.get("games") or [] for pk in g.get("picks") or [] for b in pk.get("backers") or [] if b.get("name")}
+    scan_stats = {"polyTracked": len(poly_tracked), "polyBackersToday": len(poly_backers), "kalshiFollowed": len(k_followed),
+                  "kalshiBackersToday": len(k_backers), "orcaWallets": len(ORCA_WALLETS),
+                  "uniqueCappers": len(poly_tracked | poly_backers | k_followed | k_backers),
+                  "candidates": len(cands), "passGates": len(picks) + len(deck), "picks": len(picks), "onDeck": len(deck)}
+    print("scan_stats", json.dumps(scan_stats), flush=True)
     def view(c):
         d = {k: v for k, v in c.items() if k not in strip}
+        big = rules.big_backers(c)
+        d["people"] = big[:8]
+        d["bigN"], d["bigTotal"] = len(big), round(sum(f(x.get("stake"), 0) or 0 for x in big))
         if not c.get("combo"):
-            d["oppPeople"] = (opp_people.get((c.get("ticker"), c.get("yesNo"))) or [])[:6]
+            d["oppPeople"] = rules.big_backers(c, opp_people.get((c.get("ticker"), c.get("yesNo"))) or [])[:6]
         return d
     dash = {
         "updatedTs": now, "updatedAt": pt(now), "errors": errors,
@@ -837,6 +856,7 @@ def main():
         "decisions": sorted(decisions, key=lambda d: (d["what"] != "pick", d["what"] != "on deck", d.get("startTs") or 0))[:250],
         "double": extras.precision_double(picks), "alerts": extras.alerts(feeds, tmap_cid, now),
         "capperForm": capper_form,
+        "scanStats": scan_stats,
         "polyAlerts": ((P.get("alerts") or {}).get("alerts") or [])[:30], "top100": extras.top_cappers(P),
         "cashout": extras.cashout(rec, pmk, K, now),
         "guardrails": ["$2–4 a ticket ($5 only for a STRONG 2-leg combo from proven cappers)", "About $40 a day total, never more than ~10% of the balance on one ticket",

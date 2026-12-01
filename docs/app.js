@@ -57,11 +57,13 @@
   }
   function sumStake(p) { return p.reduce(function (a, x) { return a + (x.stake > 0 ? x.stake : 0); }, 0); }
   function whoBox(p, n, usdTot, opp) {
+    p = (p || []).filter(function (x) { return x.stake >= 1000; });
     if (!p.length) return "";
-    var tot = sumStake(p); if (n > p.length && usdTot > tot) tot = usdTot;
-    var h = '<div class="form"><div class="fhead">' + (n > 1 ? "Backed by " + n + " cappers" : "Capper bet") + (n > 1 && tot > 0 ? " · total <b>" + money(tot) + "</b>" : "") + "</div>" +
-      p.map(function (x, i) { return capRow(x, i === 0); }).join("") + (n > p.length ? '<div class="note">+' + (n - p.length) + " more backer" + (n - p.length > 1 ? "s" : "") + " not listed by the source scanner</div>" : "");
-    opp = opp || [];
+    n = p.length;
+    var tot = sumStake(p);
+    var h = '<div class="form">' + (n > 1 ? '<div class="bigback">BACKED BY ' + n + " BIG CAPPERS · " + money(tot) + " total</div>" : '<div class="fhead">Capper bet</div>') +
+      p.map(function (x, i) { return capRow(x, i === 0); }).join("");
+    opp = (opp || []).filter(function (x) { return x.stake >= 1000; });
     if (opp.length) {
       var ot = sumStake(opp);
       h += '<details class="opp"><summary>Other side: ' + opp.length + " capper" + (opp.length > 1 ? "s" : "") + (ot > 0 ? " · " + money(ot) : "") + "</summary>" +
@@ -71,7 +73,7 @@
   }
   function formStrip(c) {
     var p = (c.people || []).length ? c.people : (c.cappers || []).map(function (n) { return { name: n }; });
-    return whoBox(p, Math.max(p.length, c.agree || 0), c.usd || 0, c.oppPeople);
+    return whoBox(p, p.length, 0, c.oppPeople);
   }
   function people(c) {
     var p = c.people || [];
@@ -164,19 +166,20 @@
       var tag = d.what === "pick" ? '<span class="b g">In Precision</span>' : d.what === "on deck" ? '<span class="b bl">On deck</span>' : '<span class="b r">Cut</span>';
       return '<div class="card"><div class="mini"><div class="l">' + (d.rank ? '<span class="rank">#' + d.rank + "</span> " : "") + tag + (d.golden ? ' <span class="b a">Golden ' + esc(d.provenVerdict || "") + "</span>" : "") + ' <span class="b n">' + esc(d.sport || "") + "</span>" +
         '<div style="margin-top:6px;font-weight:650">' + esc(d.label) + '</div><div class="note">' + esc(d.start || "") + " · " + usd(d.usd) + (d.agree > 1 ? " · " + d.agree + " whales" : "") + (d.names && d.names.length ? " · " + esc(d.names.join(", ")) : "") + (d.capN ? " · record n=" + d.capN + (d.capRoi != null ? " " + pct(d.capRoi) : "") : "") + "</div>" +
-        whoBox((d.who || []).length ? d.who : (d.names || []).map(function (n) { return { name: n }; }), Math.max((d.who || d.names || []).length, d.agree || 0), d.usd || 0) +
+        whoBox(d.who || [], (d.who || []).length, 0) +
         ((d.why || []).length ? '<div class="note" style="color:var(--red)">Why cut: ' + esc(d.why.join(" · ")) + "</div>" : "") + '</div><div class="r">' + c100(d.price) + (d.entry ? "<br>entry " + c100(d.entry) : "") + (d.url ? '<br><a href="' + esc(d.url) + '" target="_blank" rel="noopener">Kalshi ↗</a>' : "") + "</div></div></div>";
     }).join("");
   }
 
   var picks = D.picks || [], deck = D.onDeck || [], R = D.record || {}, all = R.all || {};
+  var backed2 = function (c) { return (c.bigN || 0) >= 2; };
   var soccer = function (c) { return /Soccer/.test(c.sport || ""); };
   var tabs = [
     ["picks", "Precision", picks.length], ["combos", "Combos", picks.filter(function (c) { return c.combo; }).length], ["soccer", "Soccer", picks.filter(soccer).length],
     ["golden", "Golden", (D.decisions || []).filter(function (d) { return d.golden; }).length], ["ranked", "Ranked", (D.decisions || []).filter(function (d) { return d.rank; }).length],
     ["coming", "Coming Up", (D.decisions || []).filter(function (d) { return d.src !== "kalshi"; }).length], ["kalshi", "Kalshi", (D.decisions || []).filter(function (d) { return d.src === "kalshi"; }).length],
     ["alerts", "Alerts", (D.alerts || []).length], ["top", "Top 100", ((D.top100 || {}).rows || []).length], ["cash", "Cash-out", ((D.cashout || {}).precision || []).length],
-    ["score", "Scorecard"], ["how", "How it works"]
+    ["backed", "Backed 2+", picks.concat(deck).filter(backed2).length], ["score", "Scorecard"], ["how", "How it works"]
   ];
   var start = (location.hash || "#picks").slice(1);
   var html = '<header class="top"><div class="brand"><h1><i></i>Precision Scanner</h1><div class="upd">Updated ' + esc(D.updatedAt || "—") + '<br>every 30 min · paper only</div></div><nav class="tabs" role="tablist">' +
@@ -188,6 +191,8 @@
     '<h2 class="sec">On deck · later games (not graded yet)</h2>' + list(deck, true, "Nothing on deck.") +
     '<h2 class="sec">Guardrails</h2><div class="card"><ul class="guard">' + (D.guardrails || []).map(function (g) { return "<li>" + esc(g) + "</li>"; }).join("") + "</ul></div></section>";
   html += '<section data-panel="combos" hidden><h2 class="sec">2-leg Kalshi combos</h2>' + list(picks.filter(function (c) { return c.combo; }).concat(deck.filter(function (c) { return c.combo; })), false, "No 2-leg combo from a proven capper passes right now.") + "</section>";
+  html += '<section data-panel="backed" hidden><h2 class="sec">Backed by 2+ big cappers ($1,000+ each, same side)</h2>' + list(picks.filter(backed2), false, "No pick today is backed by two or more $1,000+ cappers.") +
+    (deck.filter(backed2).length ? '<h2 class="sec">On deck</h2>' + list(deck.filter(backed2), true, "") : "") + "</section>";
   html += '<section data-panel="soccer" hidden><h2 class="sec">Soccer</h2>' + list(picks.filter(soccer), false, "No soccer picks right now.") + "</section>";
   html += '<section data-panel="golden" hidden><h2 class="sec">Golden Picks (Polymarket proven whales)</h2>' + decisions(function (d) { return d.golden; }, "", "Every Golden pick from the Polymarket Scanner, with what Precision did with it and why.") + "</section>";
   html += '<section data-panel="ranked" hidden><h2 class="sec">Ranked · veterans first</h2>' + decisions(function (d) { return d.rank; }, "", "Polymarket picks whose whale has 30+ graded bets in the sport, ranked by record shrunk for sample size.") + "</section>";
@@ -212,7 +217,7 @@
   html += '<section data-panel="how" hidden><h2 class="sec">Pick rules</h2><div class="card"><ul class="guard" style="font-size:13.5px;line-height:1.6">' +
     "<li><b>Only winning lanes:</b> " + Object.keys(LANES).map(function (k) { return esc(LANES[k].label) + " (+" + LANES[k].roi + "%, " + LANES[k].n + ")"; }).join(" · ") + ".</li>" +
     "<li><b>Cut:</b> NBA singles, tennis, player props, Kalshi singles at 55–82¢, 5+ whale pileups, combos over 2 legs, regine/falcon999, true coin-flip splits (heavy side kept when lopsided).</li>" +
-    "<li><b>Gates:</b> $" + ((D.rules || {}).minStake || 500) + "+ behind the pick, no market makers/bots (scanner flags + OrcaLayer), no one-off jackpot records, no flipped whales, Kalshi price ≤6¢ worse than the whale entry, 3–90¢ (1.10× payout floor), today only before 7 PM PT / today + tomorrow after, 30-day horizon, live Kalshi market with an ask.</li>" +
+    "<li><b>Gates:</b> the lead capper bet $" + ((D.rules || {}).minStake || 1000).toLocaleString("en-US") + "+ of their own money (smaller backers are hidden), no market makers/bots (scanner flags + OrcaLayer), no one-off jackpot records, no flipped whales, Kalshi price ≤6¢ worse than the whale entry, 3–90¢ (1.10× payout floor), today only before 7 PM PT / today + tomorrow after, 30-day horizon, live Kalshi market with an ask.</li>" +
     "<li><b>Ranking:</b> proven records (30+ graded) always above small samples; then lane record + capper record (both shrunk for sample size) + OrcaLayer + pro-check. Picks whose evidence turns negative are cut, never used as filler.</li>" +
     "<li><b>Verdict & stake:</b> STRONG $4 ($5 for a proven 2-leg combo), GOOD $3, LEAN $2. Pay-up-to = whale entry + 6¢, capped at 90¢.</li></ul></div>" +
     '<h2 class="sec">This scan</h2><div class="card"><div class="note">' + (cnt.candidates || 0) + " candidates · " + (cnt.picks || 0) + " picks · " + (cnt.onDeck || 0) + " on deck</div>" + '<ul class="guard">' + Object.keys(cnt.rejected || {}).map(function (k) { return "<li>" + esc(k) + ": " + cnt.rejected[k] + "</li>"; }).join("") + "</ul></div>" +
