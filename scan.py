@@ -151,10 +151,22 @@ def kalshi_candidates(k):
                     "stake": round(f(b.get("cost"), 0) or 0), "avg": f(b.get("avg")), "size": (b.get("size") or {}).get("label"),
                     "profile": (cmap.get((b.get("name") or "").lower()) or {}).get("profileUrl"),
                     "kname": (b.get("name") or "").lower(),
+                    "kGraded": _kgraded(cmap.get((b.get("name") or "").lower())),
                 } for b in backers][:8],
                 "mm": False, "jackpot": bool(cap.get("oneOff")),
             })
     return out
+
+
+def _kgraded(cap):
+    """Fuller of a Kalshi capper's graded / gradedAll: [n, profit] (profit None if unknown)."""
+    best = None
+    for k in ("gradedAll", "graded"):
+        g = (cap or {}).get(k) or {}
+        n = int(g.get("w") or 0) + int(g.get("l") or 0)
+        if n and (best is None or n > best[0]):
+            best = [n, g.get("profit")]
+    return best
 
 
 def _pick_rec(recs, w, league, fam):
@@ -598,7 +610,7 @@ def main():
     l20 = {}
     for x in ((P.get("capperHistory") or {}).get("cappers") or []):
         r = (x.get("last20") or {})
-        v = ("".join(ch for ch in str(r.get("dots") or "").upper() if ch in "WLP")[-20:], r.get("pnl"), bool(x.get("demoted")))
+        v = ("".join(ch for ch in str(r.get("dots") or "").upper() if ch in "WLP")[-20:], r.get("pnl"), bool(x.get("demoted")), r.get("vol"))
         for key in (x.get("name"), x.get("wallet")):
             if key:
                 l20[str(key).lower()] = v
@@ -607,7 +619,7 @@ def main():
         for x in c.get("people") or []:
             v = l20.get((x.get("wallet") or "").lower()) or l20.get((x.get("name") or "").lower())
             if v:
-                x["dots20"], x["pnl20"], x["demoted"] = v
+                x["dots20"], x["pnl20"], x["demoted"], x["vol20"] = v
             elif x.get("kname") and k20.get(x["kname"]):
                 x["dots20"] = k20[x["kname"]]
     for c in cands:  # display-only: last-20 form strip + usual bet size per capper

@@ -9,6 +9,9 @@ MIN_ROI = 3.0          # overall ROI floor (Polymarket's own low-edge line is 2%
 SPORT_N = 10           # sport-specific graded sample
 KALSHI_PROVEN_N = 50   # Kalshi has no per-sport ledger: 50+ graded and 55%+ overall instead
 KALSHI_PROVEN_WR = 0.55
+SMALL_LOSS_VOL_SHARE = 0.10   # Noel Dec 1 8:17 AM: a 55%+ last 20 with a loss under 10% of last-20 volume isn't cold
+SMALL_LOSS_USUAL_X = 2.0       # fallback when volume is unknown: loss under 2x their usual bet
+KALSHI_MIN_PROFIT_PER_BET = 10.0  # Kalshi lead floor: graded profit per graded bet (blocks arbitrage books)
 SMALL_X = 0.5          # a bet at <=0.5x their usual can't anchor
 SPLIT_MARGIN = 8.0     # quality points one side must lead by to win a split
 BACKER_BOOST = 6.0     # per elite backer, max 2
@@ -39,6 +42,26 @@ def mult(p):
     return st / md if st > 0 and md > 0 else None
 
 
+def small_loss_ok(p, w, l):
+    """Winning last 20 (55%+) beats a small last-20 dollar loss."""
+    n = w + l
+    if n < COLD_MIN_N or w < HOT_WR * n:
+        return False
+    loss = -(fnum(p.get("pnl20"), 0) or 0)
+    vol = fnum(p.get("vol20"), 0) or 0
+    if vol > 0:
+        return loss < SMALL_LOSS_VOL_SHARE * vol
+    md = fnum(p.get("med"), 0) or 0
+    return md > 0 and loss < SMALL_LOSS_USUAL_X * md
+
+
+def kalshi_profit_ok(p):
+    kg = p.get("kGraded")
+    if not kg or not kg[0] or kg[1] is None:
+        return False
+    return float(kg[1]) / float(kg[0]) >= KALSHI_MIN_PROFIT_PER_BET
+
+
 def classify(p):
     """'cold' | 'elite' | 'solid' | 'weak' plus the reasons."""
     w, l = _form(p)
@@ -48,7 +71,7 @@ def classify(p):
         why.append("last %d: %d-%d" % (n20, w, l))
     if _neg(p.get("month")):
         why.append("month P&L %s" % p.get("month"))
-    if p.get("pnl20") is not None and (fnum(p.get("pnl20"), 0) or 0) < 0:
+    if p.get("pnl20") is not None and (fnum(p.get("pnl20"), 0) or 0) < 0 and not small_loss_ok(p, w, l):
         why.append("last-20 P&L -$%s" % format(int(abs(fnum(p.get("pnl20"), 0))), ","))
     if why:
         return "cold", why
@@ -58,7 +81,10 @@ def classify(p):
     roi = fnum(p.get("roi"))
     sn, sroi, _ = sport_rec(p)
     if p.get("kname") is not None and sn < SPORT_N:  # Kalshi capper
-        proven = n_all >= KALSHI_PROVEN_N and n_all and rw / n_all >= KALSHI_PROVEN_WR and not _neg(p.get("allTime"))
+        proven = (n_all >= KALSHI_PROVEN_N and n_all and rw / n_all >= KALSHI_PROVEN_WR and not _neg(p.get("allTime"))
+                  and kalshi_profit_ok(p))
+        if not proven and n_all >= KALSHI_PROVEN_N and not kalshi_profit_ok(p):
+            why.append("profit under $%d per graded bet (arbitrage-style)" % KALSHI_MIN_PROFIT_PER_BET)
     else:
         proven = (n_all >= PROVEN_N and (roi is None or roi >= MIN_ROI) and sn >= SPORT_N and (sroi or 0) > 0
                   and not p.get("demoted"))

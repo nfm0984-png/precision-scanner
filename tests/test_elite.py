@@ -41,9 +41,34 @@ class Classify(unittest.TestCase):
     def test_kalshi_capper_uses_overall_record(self):
         k = person("k", "WWWWWWWLLWWWLWWWWWLW", (229, 170), None, ("", 0, 0, None), 4440, 959, kname="k", month="", )
         k["allTime"] = "+$61.2k"
+        k["kGraded"] = [399, 77131.8]
         self.assertEqual(elite.classify(k)[0], "elite")
         loser = dict(k, rec=[47, 105])
         self.assertNotEqual(elite.classify(loser)[0], "elite")
+
+
+class Tweaks(unittest.TestCase):
+    """Noel Dec 1 8:17 AM."""
+    def test_arbitrage_book_cannot_lead(self):
+        arb = person("ippeiarbs", "WWWWWWWWWWWWWWWWWWWL", (371, 29), None, ("", 0, 0, None), 1229, 1000, kname="ippeiarbs", month="")
+        arb["allTime"] = "+$113.5k"
+        arb["kGraded"] = [400, -1651.86]
+        c, why = elite.classify(arb)
+        self.assertNotEqual(c, "elite")
+        self.assertTrue(any("per graded bet" in w for w in why))
+        arb["kGraded"] = None  # unknown profit fails the floor too
+        self.assertNotEqual(elite.classify(arb)[0], "elite")
+
+    def test_winning_last20_beats_small_loss(self):
+        j = dict(JIAOWOBABA, dots20="WLWWLWWWLLLWWWWWWLWW", pnl20=-767, vol20=60000)
+        self.assertNotEqual(elite.classify(j)[0], "cold")
+        big = dict(j, pnl20=-9000)
+        self.assertEqual(elite.classify(big)[0], "cold")
+        fallback = dict(j, vol20=None, med=1148)  # 2x usual = $2,296
+        self.assertNotEqual(elite.classify(fallback)[0], "cold")
+        self.assertEqual(elite.classify(dict(fallback, pnl20=-3000))[0], "cold")
+        even = dict(j, dots20="WLWLWLWLWLWLWLWLWLWL")  # 10-10 isn't a winning last 20
+        self.assertEqual(elite.classify(even)[0], "cold")
 
 
 class Splits(unittest.TestCase):
