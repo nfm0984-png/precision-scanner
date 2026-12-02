@@ -598,10 +598,61 @@
    "startTs": 1796242500,
    "firstTs": 1796241756,
    "lastSeenTs": 1796241756,
+   "status": "loss",
+   "result": "L",
+   "gradedTs": 1796250946
+  },
+  "2026-12-02|KXNBATOTAL-26DEC02MINLAC-217|NO": {
+   "ticker": "KXNBATOTAL-26DEC02MINLAC-217",
+   "side": "NO",
+   "label": "Full Game: Over 216.5 points scored — NO · Over 216.5 points",
+   "game": "LA Clippers vs Minnesota Timberwolves",
+   "league": "NBA",
+   "sport": "NBA",
+   "lane": "p-one",
+   "lanes": [
+    "p-one"
+   ],
+   "combo": false,
+   "legs": 0,
+   "price": 0.52,
+   "band": "40–54¢",
+   "agree": 1,
+   "verdict": "STRONG",
+   "tier": "proven",
+   "pro": "OK",
+   "startTs": 1796268600,
+   "firstTs": 1796250946,
+   "lastSeenTs": 1796250946,
+   "status": "open",
+   "result": ""
+  },
+  "2026-12-02|KXNBASPREAD-26DEC02MINLAC-MIN5|YES": {
+   "ticker": "KXNBASPREAD-26DEC02MINLAC-MIN5",
+   "side": "YES",
+   "label": "Minnesota wins by over 4.5 points — YES · Minnesota wins by over 4.5 points",
+   "game": "LA Clippers vs Minnesota Timberwolves",
+   "league": "NBA",
+   "sport": "NBA",
+   "lane": "p-one",
+   "lanes": [
+    "p-one"
+   ],
+   "combo": false,
+   "legs": 0,
+   "price": 0.52,
+   "band": "40–54¢",
+   "agree": 1,
+   "verdict": "STRONG",
+   "tier": "proven",
+   "pro": "OK",
+   "startTs": 1796268600,
+   "firstTs": 1796250946,
+   "lastSeenTs": 1796250946,
    "status": "open",
    "result": ""
   }
  },
- "updatedTs": 1796249090,
- "updatedAt": "Wed Dec 2 · 2:04 PM PT"
+ "updatedTs": 1796250946,
+ "updatedAt": "Wed Dec 2 · 2:35 PM PT"
 }
