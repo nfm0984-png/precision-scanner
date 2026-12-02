@@ -521,8 +521,9 @@
    "startTs": 1796234400,
    "firstTs": 1796226904,
    "lastSeenTs": 1796234378,
-   "status": "open",
-   "result": ""
+   "status": "win",
+   "result": "W",
+   "gradedTs": 1796243403
   },
   "2026-12-02|KXNBAGAME-26DEC02MEMDET-MEM|YES": {
    "ticker": "KXNBAGAME-26DEC02MEMDET-MEM",
@@ -545,7 +546,7 @@
    "pro": "CAUTION",
    "startTs": 1796256000,
    "firstTs": 1796237928,
-   "lastSeenTs": 1796241756,
+   "lastSeenTs": 1796243403,
    "status": "open",
    "result": ""
   },
@@ -570,7 +571,7 @@
    "pro": "OK",
    "startTs": 1796256000,
    "firstTs": 1796237928,
-   "lastSeenTs": 1796241756,
+   "lastSeenTs": 1796243403,
    "status": "open",
    "result": ""
   },
@@ -601,6 +602,6 @@
    "result": ""
   }
  },
- "updatedTs": 1796241756,
- "updatedAt": "Wed Dec 2 · 12:02 PM PT"
+ "updatedTs": 1796243403,
+ "updatedAt": "Wed Dec 2 · 12:30 PM PT"
 }

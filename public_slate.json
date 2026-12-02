@@ -1,21 +1,8 @@
 {
  "source": "precision",
- "ts": 1796241756,
- "updatedAt": "Wed Dec 2 · 12:02 PM PT",
+ "ts": 1796243403,
+ "updatedAt": "Wed Dec 2 · 12:30 PM PT",
  "picks": [
-  {
-   "ticker": "KXEPLTOTAL-26DEC02BREARS-3",
-   "yesNo": "Yes",
-   "side": "YES · Over 2.5 goals scored",
-   "game": "Brentford vs Arsenal",
-   "startTs": 1796242500,
-   "lane": "p-soccer",
-   "verdict": "STRONG",
-   "price": 0.57,
-   "maxPay": 0.61,
-   "url": "https://kalshi.com/markets/kxepltotal/english-premier-league-total-goals/kxepltotal-26dec02brears",
-   "combo": false
-  },
   {
    "ticker": "KXNBAGAME-26DEC02MEMDET-MEM",
    "yesNo": "Yes",
