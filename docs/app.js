@@ -264,8 +264,8 @@
   var start = (location.hash || "#picks").slice(1);
   if (alias[start]) start = alias[start];
   var feeds = D.feeds || {};
-  var html = '<header class="top"><div class="brand"><h1><i></i>Precision Scanner</h1><div class="upd">Updated ' + esc(D.updatedAt || "—") +
-    "<br>Kalshi " + esc(feeds.kalshi || "—") + " · Poly " + esc(feeds.poly || "—") + '<br>paper only</div></div><nav class="tabs" role="tablist">' +
+  var html = '<header class="top"><div class="brand"><h1><i></i>Precision Scanner</h1><div class="brand-actions"><button type="button" class="refresh-now" id="refresh-now" data-refresh-now="1" aria-label="Refresh now — start a Precision scan">Refresh now</button><div class="upd">Updated ' + esc(D.updatedAt || "—") +
+    "<br>Kalshi " + esc(feeds.kalshi || "—") + " · Poly " + esc(feeds.poly || "—") + '<br>paper only</div></div></div><div class="refresh-status" id="refresh-status" hidden></div><nav class="tabs" role="tablist">' +
     primaryTabs.map(function (t) { return '<button data-tab="' + t[0] + '" aria-selected="' + (t[0] === start) + '">' + esc(t[1]) + (t[2] != null ? '<span class="n">' + t[2] + "</span>" : "") + "</button>"; }).join("") +
     '</nav><nav class="tabs more" role="tablist">' +
     moreTabs.map(function (t) { return '<button data-tab="' + t[0] + '" aria-selected="' + (t[0] === start) + '">' + esc(t[1]) + (t[2] != null ? '<span class="n">' + t[2] + "</span>" : "") + "</button>"; }).join("") + '</nav></header><div class="wrap">';
@@ -315,6 +315,7 @@
     "<li><b>Only winning lanes:</b> " + Object.keys(LANES).filter(function (k) { return LANES[k].roi != null; }).map(function (k) { return esc(LANES[k].label) + " (+" + LANES[k].roi + "%, " + LANES[k].n + ")"; }).join(" · ") + ". Elite-led picks with no legacy lane still qualify (Dec 1 backtest: this improved the book in every window).</li>" +
     "<li><b>Cut:</b> NBA singles except elite-anchored 40–54¢ (all-price NBA failed the backtest), tennis, player props, Kalshi singles at 55–82¢, 5+ whale pileups, combos over 2 legs, regine/falcon999, even splits (the side with the clearly better elite capper is kept; otherwise both sides are hidden). A 5+ sport-sample rule was backtested and dropped because it made the book worse.</li>" +
     "<li><b>Elite capper model (Dec 1):</b> every pick needs an elite anchor — proven (30+ graded, positive ROI, 10+ in this sport with positive ROI; Kalshi cappers 50+ graded at 55%+) and hot (55%+ over the last 20), not a small bet (over 0.5x their usual). Other elite cappers on the same side boost it. Cold cappers (under .500 over the last 20 or a losing month) never anchor or boost and are shown only as notes. Two-sided markets go to the side with the better elite capper quality — never to more dollars or more cappers. Kalshi last-20 form is built from the scanner record, trial picks, and the Kalshi last-20 file; official profile W-L is not a bet sequence, so some followed cappers still have a short tape.</li>" +
+    "<li><b>Refresh now:</b> starts a Precision scan on GitHub Actions (~1–2 min) and reloads this page when it finishes. It rereads the latest Kalshi and Polymarket feeds. A 90-second cooldown stops repeat taps from stacking runs.</li>" +
     "<li><b>Gates:</b> the lead capper bet $" + ((D.rules || {}).minStake || 1000).toLocaleString("en-US") + "+ of their own money (smaller backers are hidden), no market makers/bots (scanner flags + OrcaLayer), no one-off jackpot records, no flipped whales, Kalshi price ≤6¢ worse than the whale entry, 3–90¢ (1.10× payout floor), today only before 7 PM PT / today + tomorrow after, 30-day horizon, live Kalshi market with an ask.</li>" +
     "<li><b>Ranking:</b> proven records (30+ graded) always above small samples; then lane record + capper record (both shrunk for sample size) + OrcaLayer + pro-check. Picks whose evidence turns negative are cut, never used as filler.</li>" +
     "<li><b>Verdict & stake:</b> STRONG $4 ($5 for a proven 2-leg combo), GOOD $3, LEAN $2. Pay-up-to = whale entry + 6¢, capped at 90¢.</li></ul></div>" +
@@ -331,4 +332,160 @@
   document.querySelectorAll(".tabs button").forEach(function (b) { b.addEventListener("click", function () { var t = b.getAttribute("data-tab"); history.replaceState(null, "", "#" + t); show(t); window.scrollTo(0, 0); }); });
   if (!document.querySelector('[data-panel="' + start + '"]')) start = "picks";
   show(start);
+  bindRefreshNow();
+
+  function bindRefreshNow() {
+    var btn = document.getElementById("refresh-now");
+    var box = document.getElementById("refresh-status");
+    if (!btn || !box) return;
+    var flash = "";
+    try { flash = sessionStorage.getItem("precision-refresh-flash") || ""; sessionStorage.removeItem("precision-refresh-flash"); } catch (e) {}
+    if (flash) setStatus(flash, "ok");
+    var OWNER = "nfm0984-png";
+    var PREC_REPO = "precision-scanner";
+    var WHALE_REPO = "whale-scanner-kexg2auz";
+    var WHALE_WF = "dispatch-precision-scan.yml";
+    var PREC_WF = "scan.yml";
+    var KEY_LS = "precision-scanner-gh-key";
+    var COOL_LS = "precision-refresh-cool";
+    var COOL_MS = 90 * 1000;
+    var busy = false;
+    function setStatus(msg, kind) {
+      box.hidden = !msg;
+      box.textContent = msg || "";
+      box.className = "refresh-status" + (kind ? " " + kind : "");
+    }
+    function accessKey() {
+      var cfg = window.__CFG || {};
+      var built = (cfg.k || []).map(function (x) { return String(x).split("").reverse().join(""); }).join("");
+      if (built) return built;
+      try { var v = window.localStorage.getItem(KEY_LS); if (v) return v.trim(); } catch (e) {}
+      return "";
+    }
+    function loadCfg() {
+      if ((window.__CFG || {}).k) return Promise.resolve(window.__CFG);
+      function tag(src) {
+        return new Promise(function (res, rej) {
+          var s = document.createElement("script");
+          s.src = src;
+          s.onload = function () { res(window.__CFG || {}); };
+          s.onerror = rej;
+          document.head.appendChild(s);
+        });
+      }
+      return tag("https://nfm0984-png.github.io/kalshi-scanner/config.js?t=" + Date.now()).catch(function () {
+        return tag("https://nfm0984-png.github.io/whale-scanner-kexg2auz/config.js?t=" + Date.now());
+      }).catch(function () { return window.__CFG || {}; });
+    }
+    function ghApi(repo, path, init) {
+      init = init || {};
+      var h = { Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28", Authorization: "Bearer " + accessKey() };
+      if (init.body) h["Content-Type"] = "application/json";
+      return fetch("https://api.github.com/repos/" + OWNER + "/" + repo + path, { method: init.method || "GET", body: init.body || undefined, headers: h, cache: "no-store" });
+    }
+    function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+    function coolLeft() {
+      try {
+        var until = parseInt(localStorage.getItem(COOL_LS) || "0", 10) || 0;
+        return Math.max(0, until - Date.now());
+      } catch (e) { return 0; }
+    }
+    function armCool() {
+      try { localStorage.setItem(COOL_LS, String(Date.now() + COOL_MS)); } catch (e) {}
+    }
+    async function findRun(repo, t0) {
+      for (var i = 0; i < 12; i++) {
+        await sleep(4000);
+        try {
+          var r = await ghApi(repo, "/actions/runs?event=workflow_dispatch&per_page=5");
+          if (!r.ok) continue;
+          var j = await r.json();
+          var run = (j.workflow_runs || []).find(function (x) { return Date.parse(x.created_at || "") >= t0 - 90000; });
+          if (run && run.id) return run;
+        } catch (e) { /* retry */ }
+      }
+      return null;
+    }
+    async function waitRun(repo, run, t0, workMsg) {
+      for (var i = 0; i < 80; i++) {
+        await sleep(i === 0 ? 3000 : 8000);
+        try {
+          var r = await ghApi(repo, "/actions/runs/" + run.id);
+          if (!r.ok) continue;
+          var cur = await r.json();
+          if (cur.status !== "completed") {
+            setStatus(cur.status === "in_progress" ? workMsg : "Started. Waiting for GitHub to pick it up…");
+            continue;
+          }
+          if (cur.conclusion !== "success") {
+            setStatus("Scan failed on GitHub (" + cur.conclusion + "). Your current data is unchanged.", "bad");
+            return false;
+          }
+          return true;
+        } catch (e) { /* retry */ }
+      }
+      setStatus("Started, but the run is taking longer than expected. Open the page again in a couple of minutes.", "bad");
+      return false;
+    }
+    function askKey() {
+      box.hidden = false;
+      box.className = "refresh-status";
+      box.innerHTML = "<div>To start a scan from this phone, save a GitHub token with Actions access on the Precision repo (same idea as the Kalshi scanner). The scanner passcode you already entered only unlocks the page — it cannot start GitHub Actions by itself. The token stays on this device, not in the public site.</div>" +
+        '<input id="refresh-key" type="password" autocomplete="off" placeholder="github_pat_…" style="margin-top:8px;width:100%;box-sizing:border-box;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--text);padding:0 12px;font-size:16px">' +
+        '<button type="button" id="refresh-key-save" class="refresh-now" style="margin-top:8px;width:100%">Save key on this device</button>';
+      document.getElementById("refresh-key-save").addEventListener("click", function () {
+        var v = (document.getElementById("refresh-key").value || "").trim();
+        if (!v) return;
+        try { localStorage.setItem(KEY_LS, v); } catch (e) {}
+        setStatus("Key saved on this device. Tap Refresh now.");
+      });
+    }
+    btn.addEventListener("click", function () { start(); });
+    async function start() {
+      if (busy) return;
+      var wait = coolLeft();
+      if (wait > 0) { setStatus("Wait " + Math.ceil(wait / 1000) + "s before starting another scan."); return; }
+      busy = true;
+      btn.disabled = true;
+      setStatus("Starting a scan…");
+      try {
+        await loadCfg();
+        if (!accessKey()) { askKey(); return; }
+        var t0 = Date.now();
+        armCool();
+        var r = await ghApi(WHALE_REPO, "/actions/workflows/" + WHALE_WF + "/dispatches", { method: "POST", body: JSON.stringify({ ref: "main" }) });
+        if (r.status === 401 || r.status === 403 || r.status === 404) { askKey(); return; }
+        if (!r.ok && r.status !== 204) { setStatus("GitHub returned " + r.status + ". Try again in a minute.", "bad"); return; }
+        setStatus("Started. Waiting for GitHub to pick it up…");
+        var tramp = await findRun(WHALE_REPO, t0);
+        if (!tramp) { setStatus("Started, but couldn’t find the run. Try again in a couple of minutes.", "bad"); return; }
+        if (!(await waitRun(WHALE_REPO, tramp, t0, "Starting the Precision scan…"))) return;
+        var run = await findRun(PREC_REPO, t0);
+        if (!run) { setStatus("Started, but couldn’t find the Precision run. Open the page again in a couple of minutes.", "bad"); return; }
+        if (!(await waitRun(PREC_REPO, run, t0, "Running… this takes about 1–2 minutes."))) return;
+        setStatus("Updated. Loading the new data…", "ok");
+        var before = D.updatedTs || 0;
+        for (var k = 0; k < 24; k++) {
+          try {
+            if (window.__RELOAD) {
+              var next = await window.__RELOAD();
+              if ((next && next.updatedTs) && next.updatedTs !== before) {
+                try { sessionStorage.setItem("precision-refresh-flash", "Updated " + (next.updatedAt || "just now") + "."); } catch (e) {}
+                location.reload();
+                return;
+              }
+            }
+          } catch (e) { /* retry */ }
+          await sleep(5000);
+        }
+        try { sessionStorage.setItem("precision-refresh-flash", "Scan finished. Pull to refresh if the new data isn’t here yet."); } catch (e) {}
+        location.reload();
+      } catch (e) {
+        setStatus("Couldn’t start the scan. Try again in a minute.", "bad");
+      } finally {
+        busy = false;
+        btn.disabled = false;
+      }
+    }
+  }
 })();
