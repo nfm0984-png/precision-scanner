@@ -522,8 +522,58 @@
    "lastSeenTs": 1796234378,
    "status": "open",
    "result": ""
+  },
+  "2026-12-02|KXNBAGAME-26DEC02MEMDET-MEM|YES": {
+   "ticker": "KXNBAGAME-26DEC02MEMDET-MEM",
+   "side": "YES",
+   "label": "Memphis wins — YES · Memphis",
+   "game": "Detroit Pistons vs Memphis Grizzlies",
+   "league": "NBA",
+   "sport": "NBA",
+   "lane": "p-one",
+   "lanes": [
+    "p-one"
+   ],
+   "combo": false,
+   "legs": 0,
+   "price": 0.41,
+   "band": "40–54¢",
+   "agree": 1,
+   "verdict": "GOOD",
+   "tier": "proven",
+   "pro": "CAUTION",
+   "startTs": 1796256000,
+   "firstTs": 1796237928,
+   "lastSeenTs": 1796237928,
+   "status": "open",
+   "result": ""
+  },
+  "2026-12-02|KXNBASPREAD-26DEC02MEMDET-DET5|NO": {
+   "ticker": "KXNBASPREAD-26DEC02MEMDET-DET5",
+   "side": "NO",
+   "label": "Detroit wins by over 4.5 points — NO · Detroit wins by over 4.5 points",
+   "game": "Detroit Pistons vs Memphis Grizzlies",
+   "league": "NBA",
+   "sport": "NBA",
+   "lane": "p-one",
+   "lanes": [
+    "p-one"
+   ],
+   "combo": false,
+   "legs": 0,
+   "price": 0.54,
+   "band": "40–54¢",
+   "agree": 1,
+   "verdict": "STRONG",
+   "tier": "proven",
+   "pro": "OK",
+   "startTs": 1796256000,
+   "firstTs": 1796237928,
+   "lastSeenTs": 1796237928,
+   "status": "open",
+   "result": ""
   }
  },
- "updatedTs": 1796234378,
- "updatedAt": "Wed Dec 2 · 9:59 AM PT"
+ "updatedTs": 1796237928,
+ "updatedAt": "Wed Dec 2 · 10:58 AM PT"
 }

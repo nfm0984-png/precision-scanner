@@ -1,19 +1,32 @@
 {
  "source": "precision",
- "ts": 1796234378,
- "updatedAt": "Wed Dec 2 · 9:59 AM PT",
+ "ts": 1796237928,
+ "updatedAt": "Wed Dec 2 · 10:58 AM PT",
  "picks": [
   {
-   "ticker": "KXDOTA2GAME-26DEC021300YESNAVI-NAVI",
+   "ticker": "KXNBAGAME-26DEC02MEMDET-MEM",
    "yesNo": "Yes",
-   "side": "YES · Natus Vincere",
-   "game": "Natus Vincere vs Yellow Submarine",
-   "startTs": 1796234400,
-   "lane": "e-lead",
-   "verdict": "LEAN",
-   "price": 0.79,
-   "maxPay": 0.79,
-   "url": "https://kalshi.com/markets/kxdota2game/dota-2-game/kxdota2game-26dec021300yesnavi",
+   "side": "YES · Memphis",
+   "game": "Detroit Pistons vs Memphis Grizzlies",
+   "startTs": 1796256000,
+   "lane": "p-one",
+   "verdict": "GOOD",
+   "price": 0.41,
+   "maxPay": 0.45,
+   "url": "https://kalshi.com/markets/kxnbagame/nba-game/kxnbagame-26dec02memdet",
+   "combo": false
+  },
+  {
+   "ticker": "KXNBASPREAD-26DEC02MEMDET-DET5",
+   "yesNo": "No",
+   "side": "NO · Detroit wins by over 4.5 points",
+   "game": "Detroit Pistons vs Memphis Grizzlies",
+   "startTs": 1796256000,
+   "lane": "p-one",
+   "verdict": "STRONG",
+   "price": 0.54,
+   "maxPay": 0.57,
+   "url": "https://kalshi.com/markets/kxnbaspread/nba-spread/kxnbaspread-26dec02memdet",
    "combo": false
   }
  ]
