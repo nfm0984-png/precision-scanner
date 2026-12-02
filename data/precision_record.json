@@ -495,8 +495,9 @@
    "startTs": 1796234400,
    "firstTs": 1796226904,
    "lastSeenTs": 1796231837,
-   "status": "open",
-   "result": ""
+   "status": "win",
+   "result": "W",
+   "gradedTs": 1796241756
   },
   "2026-12-02|KXDOTA2GAME-26DEC021300YESNAVI-NAVI|YES": {
    "ticker": "KXDOTA2GAME-26DEC021300YESNAVI-NAVI",
@@ -544,7 +545,7 @@
    "pro": "CAUTION",
    "startTs": 1796256000,
    "firstTs": 1796237928,
-   "lastSeenTs": 1796237928,
+   "lastSeenTs": 1796241756,
    "status": "open",
    "result": ""
   },
@@ -569,11 +570,37 @@
    "pro": "OK",
    "startTs": 1796256000,
    "firstTs": 1796237928,
-   "lastSeenTs": 1796237928,
+   "lastSeenTs": 1796241756,
+   "status": "open",
+   "result": ""
+  },
+  "2026-12-02|KXEPLTOTAL-26DEC02BREARS-3|YES": {
+   "ticker": "KXEPLTOTAL-26DEC02BREARS-3",
+   "side": "YES",
+   "label": "Will over 2.5 goals be scored? — YES · Over 2.5 goals scored",
+   "game": "Brentford vs Arsenal",
+   "league": "EPL",
+   "sport": "Soccer",
+   "lane": "p-soccer",
+   "lanes": [
+    "p-soccer",
+    "p-one"
+   ],
+   "combo": false,
+   "legs": 0,
+   "price": 0.57,
+   "band": "55–69¢",
+   "agree": 1,
+   "verdict": "STRONG",
+   "tier": "proven",
+   "pro": "OK",
+   "startTs": 1796242500,
+   "firstTs": 1796241756,
+   "lastSeenTs": 1796241756,
    "status": "open",
    "result": ""
   }
  },
- "updatedTs": 1796237928,
- "updatedAt": "Wed Dec 2 · 10:58 AM PT"
+ "updatedTs": 1796241756,
+ "updatedAt": "Wed Dec 2 · 12:02 PM PT"
 }
