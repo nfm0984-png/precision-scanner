@@ -494,7 +494,7 @@
    "pro": "OK",
    "startTs": 1796234400,
    "firstTs": 1796226904,
-   "lastSeenTs": 1796226904,
+   "lastSeenTs": 1796229744,
    "status": "open",
    "result": ""
   },
@@ -519,11 +519,11 @@
    "pro": "OK",
    "startTs": 1796234400,
    "firstTs": 1796226904,
-   "lastSeenTs": 1796226904,
+   "lastSeenTs": 1796229744,
    "status": "open",
    "result": ""
   }
  },
- "updatedTs": 1796226904,
- "updatedAt": "Wed Dec 2 · 7:55 AM PT"
+ "updatedTs": 1796229744,
+ "updatedAt": "Wed Dec 2 · 8:42 AM PT"
 }
