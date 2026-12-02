@@ -1,21 +1,8 @@
 {
  "source": "precision",
- "ts": 1796231837,
- "updatedAt": "Wed Dec 2 · 9:17 AM PT",
+ "ts": 1796234378,
+ "updatedAt": "Wed Dec 2 · 9:59 AM PT",
  "picks": [
-  {
-   "ticker": "KXLALIGASPREAD-26DEC02RSORMA-RMA2",
-   "yesNo": "Yes",
-   "side": "YES · Real Madrid wins by more than 1.5 goals",
-   "game": "Real Sociedad de Fútbol vs Real Madrid CF - More Markets",
-   "startTs": 1796234400,
-   "lane": "p-soccer",
-   "verdict": "LEAN",
-   "price": 0.49,
-   "maxPay": 0.54,
-   "url": "https://kalshi.com/markets/kxlaligaspread/la-liga-spread/kxlaligaspread-26dec02rsorma",
-   "combo": false
-  },
   {
    "ticker": "KXDOTA2GAME-26DEC021300YESNAVI-NAVI",
    "yesNo": "Yes",
@@ -24,7 +11,7 @@
    "startTs": 1796234400,
    "lane": "e-lead",
    "verdict": "LEAN",
-   "price": 0.77,
+   "price": 0.79,
    "maxPay": 0.79,
    "url": "https://kalshi.com/markets/kxdota2game/dota-2-game/kxdota2game-26dec021300yesnavi",
    "combo": false
