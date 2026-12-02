@@ -444,10 +444,36 @@
    "startTs": 1796202000,
    "firstTs": 1796198129,
    "lastSeenTs": 1796198129,
+   "status": "loss",
+   "result": "L",
+   "gradedTs": 1796220535
+  },
+  "2026-12-02|KXBRASILEIROTOTAL-26DEC02VDGVIT-3|YES": {
+   "ticker": "KXBRASILEIROTOTAL-26DEC02VDGVIT-3",
+   "side": "YES",
+   "label": "Will over 2.5 goals be scored? — YES · Over 2.5 goals scored",
+   "game": "Vasco da Gama vs Vitória",
+   "league": "BRA",
+   "sport": "BRA",
+   "lane": "p-one",
+   "lanes": [
+    "p-one"
+   ],
+   "combo": false,
+   "legs": 0,
+   "price": 0.59,
+   "band": "55–69¢",
+   "agree": 1,
+   "verdict": "STRONG",
+   "tier": "proven",
+   "pro": "OK",
+   "startTs": 1796257800,
+   "firstTs": 1796220535,
+   "lastSeenTs": 1796220535,
    "status": "open",
    "result": ""
   }
  },
- "updatedTs": 1796198129,
- "updatedAt": "Tue Dec 1 · 11:55 PM PT"
+ "updatedTs": 1796220535,
+ "updatedAt": "Wed Dec 2 · 6:08 AM PT"
 }

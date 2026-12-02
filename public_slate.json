@@ -1,19 +1,19 @@
 {
  "source": "precision",
- "ts": 1796198129,
- "updatedAt": "Tue Dec 1 · 11:55 PM PT",
+ "ts": 1796220535,
+ "updatedAt": "Wed Dec 2 · 6:08 AM PT",
  "picks": [
   {
-   "ticker": "KXCS2GAME-26DEC020400ASTTS-AST",
+   "ticker": "KXBRASILEIROTOTAL-26DEC02VDGVIT-3",
    "yesNo": "Yes",
-   "side": "YES · Astralis",
-   "game": "Counter-Strike: Spirit vs Astralis",
-   "startTs": 1796202000,
-   "lane": "p-dog",
-   "verdict": "LEAN",
-   "price": 0.07,
-   "maxPay": 0.24,
-   "url": "https://kalshi.com/markets/kxcs2game/counter-strike-2-game/kxcs2game-26dec020400astts",
+   "side": "YES · Over 2.5 goals scored",
+   "game": "Vasco da Gama vs Vitória",
+   "startTs": 1796257800,
+   "lane": "p-one",
+   "verdict": "STRONG",
+   "price": 0.59,
+   "maxPay": 0.62,
+   "url": "https://kalshi.com/markets/kxbrasileirototal/brasileiro-total/kxbrasileirototal-26dec02vdgvit",
    "combo": false
   }
  ]
