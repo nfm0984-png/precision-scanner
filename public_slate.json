@@ -1,20 +1,6 @@
 {
  "source": "precision",
- "ts": 1796190718,
- "updatedAt": "Tue Dec 1 · 9:51 PM PT",
- "picks": [
-  {
-   "ticker": "KXCS2GAME-26DEC020400NEMIBB-NEMI",
-   "yesNo": "Yes",
-   "side": "YES · Nemiga",
-   "game": "Counter-Strike: BetBoom Team vs Nemiga",
-   "startTs": 1796202000,
-   "lane": "p-one",
-   "verdict": "LEAN",
-   "price": 0.44,
-   "maxPay": 0.51,
-   "url": "https://kalshi.com/markets/kxcs2game/counter-strike-2-game/kxcs2game-26dec020400nemibb",
-   "combo": false
-  }
- ]
+ "ts": 1796193315,
+ "updatedAt": "Tue Dec 1 · 10:35 PM PT",
+ "picks": []
 }
