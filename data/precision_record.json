@@ -464,16 +464,16 @@
    "price": 0.59,
    "band": "55–69¢",
    "agree": 1,
-   "verdict": "STRONG",
+   "verdict": "GOOD",
    "tier": "proven",
    "pro": "OK",
    "startTs": 1796257800,
    "firstTs": 1796220535,
-   "lastSeenTs": 1796220535,
+   "lastSeenTs": 1796223766,
    "status": "open",
    "result": ""
   }
  },
- "updatedTs": 1796220535,
- "updatedAt": "Wed Dec 2 · 6:08 AM PT"
+ "updatedTs": 1796223766,
+ "updatedAt": "Wed Dec 2 · 7:02 AM PT"
 }

@@ -1,7 +1,7 @@
 {
  "source": "precision",
- "ts": 1796220535,
- "updatedAt": "Wed Dec 2 · 6:08 AM PT",
+ "ts": 1796223766,
+ "updatedAt": "Wed Dec 2 · 7:02 AM PT",
  "picks": [
   {
    "ticker": "KXBRASILEIROTOTAL-26DEC02VDGVIT-3",
@@ -10,8 +10,8 @@
    "game": "Vasco da Gama vs Vitória",
    "startTs": 1796257800,
    "lane": "p-one",
-   "verdict": "STRONG",
-   "price": 0.59,
+   "verdict": "GOOD",
+   "price": 0.61,
    "maxPay": 0.62,
    "url": "https://kalshi.com/markets/kxbrasileirototal/brasileiro-total/kxbrasileirototal-26dec02vdgvit",
    "combo": false
