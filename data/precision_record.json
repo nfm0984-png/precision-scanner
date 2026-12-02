@@ -420,8 +420,34 @@
    "status": "win",
    "result": "W",
    "gradedTs": 1796195675
+  },
+  "2026-12-02|KXCS2GAME-26DEC020400ASTTS-AST|YES": {
+   "ticker": "KXCS2GAME-26DEC020400ASTTS-AST",
+   "side": "YES",
+   "label": "Astralis wins — YES · Astralis",
+   "game": "Counter-Strike: Spirit vs Astralis",
+   "league": "CS2",
+   "sport": "Esports",
+   "lane": "p-dog",
+   "lanes": [
+    "p-dog",
+    "p-one"
+   ],
+   "combo": false,
+   "legs": 0,
+   "price": 0.07,
+   "band": "<40¢",
+   "agree": 1,
+   "verdict": "LEAN",
+   "tier": "proven",
+   "pro": "OK",
+   "startTs": 1796202000,
+   "firstTs": 1796198129,
+   "lastSeenTs": 1796198129,
+   "status": "open",
+   "result": ""
   }
  },
- "updatedTs": 1796195675,
- "updatedAt": "Tue Dec 1 · 11:14 PM PT"
+ "updatedTs": 1796198129,
+ "updatedAt": "Tue Dec 1 · 11:55 PM PT"
 }

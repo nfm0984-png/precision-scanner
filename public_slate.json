@@ -1,6 +1,20 @@
 {
  "source": "precision",
- "ts": 1796195675,
- "updatedAt": "Tue Dec 1 · 11:14 PM PT",
- "picks": []
+ "ts": 1796198129,
+ "updatedAt": "Tue Dec 1 · 11:55 PM PT",
+ "picks": [
+  {
+   "ticker": "KXCS2GAME-26DEC020400ASTTS-AST",
+   "yesNo": "Yes",
+   "side": "YES · Astralis",
+   "game": "Counter-Strike: Spirit vs Astralis",
+   "startTs": 1796202000,
+   "lane": "p-dog",
+   "verdict": "LEAN",
+   "price": 0.07,
+   "maxPay": 0.24,
+   "url": "https://kalshi.com/markets/kxcs2game/counter-strike-2-game/kxcs2game-26dec020400astts",
+   "combo": false
+  }
+ ]
 }
