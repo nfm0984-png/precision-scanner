@@ -181,8 +181,9 @@
    "startTs": 1796169600,
    "firstTs": 1796097575,
    "lastSeenTs": 1796105820,
-   "status": "open",
-   "result": ""
+   "status": "win",
+   "result": "W",
+   "gradedTs": 1796182797
   },
   "2026-12-01|KXCS2GAME-26DEC010330FLY100T-FLY|YES": {
    "ticker": "KXCS2GAME-26DEC010330FLY100T-FLY",
@@ -312,8 +313,9 @@
    "startTs": 1796169600,
    "firstTs": 1796155083,
    "lastSeenTs": 1796168288,
-   "status": "open",
-   "result": ""
+   "status": "win",
+   "result": "W",
+   "gradedTs": 1796182797
   },
   "2026-12-01|KXNBASPREAD-26DEC01ATLMIA-MIA5|YES": {
    "ticker": "KXNBASPREAD-26DEC01ATLMIA-MIA5",
@@ -337,8 +339,9 @@
    "startTs": 1796171400,
    "firstTs": 1796168288,
    "lastSeenTs": 1796168288,
-   "status": "open",
-   "result": ""
+   "status": "win",
+   "result": "W",
+   "gradedTs": 1796182797
   },
   "2026-12-01|KXNBASPREAD-26DEC01INDCLE-CLE2|NO": {
    "ticker": "KXNBASPREAD-26DEC01INDCLE-CLE2",
@@ -362,8 +365,9 @@
    "startTs": 1796169600,
    "firstTs": 1796168288,
    "lastSeenTs": 1796168288,
-   "status": "open",
-   "result": ""
+   "status": "win",
+   "result": "W",
+   "gradedTs": 1796182797
   },
   "2026-12-01|KXNBASPREAD-26DEC01TORHOU-HOU6|NO": {
    "ticker": "KXNBASPREAD-26DEC01TORHOU-HOU6",
@@ -391,6 +395,6 @@
    "result": ""
   }
  },
- "updatedTs": 1796176869,
- "updatedAt": "Tue Dec 1 · 6:01 PM PT"
+ "updatedTs": 1796182797,
+ "updatedAt": "Tue Dec 1 · 7:39 PM PT"
 }
