@@ -472,8 +472,58 @@
    "lastSeenTs": 1796223766,
    "status": "open",
    "result": ""
+  },
+  "2026-12-02|KXLALIGASPREAD-26DEC02RSORMA-RMA2|YES": {
+   "ticker": "KXLALIGASPREAD-26DEC02RSORMA-RMA2",
+   "side": "YES",
+   "label": "Real Madrid wins by more than 1.5 goals? — YES · Real Madrid wins by more than 1.5 goals",
+   "game": "Real Sociedad de Fútbol vs Real Madrid CF - More Markets",
+   "league": "LAL",
+   "sport": "Soccer",
+   "lane": "p-soccer",
+   "lanes": [
+    "p-soccer"
+   ],
+   "combo": false,
+   "legs": 0,
+   "price": 0.46,
+   "band": "40–54¢",
+   "agree": 3,
+   "verdict": "LEAN",
+   "tier": "proven",
+   "pro": "OK",
+   "startTs": 1796234400,
+   "firstTs": 1796226904,
+   "lastSeenTs": 1796226904,
+   "status": "open",
+   "result": ""
+  },
+  "2026-12-02|KXDOTA2GAME-26DEC021300YESNAVI-NAVI|YES": {
+   "ticker": "KXDOTA2GAME-26DEC021300YESNAVI-NAVI",
+   "side": "YES",
+   "label": "Natus Vincere wins — YES · Natus Vincere",
+   "game": "Natus Vincere vs Yellow Submarine",
+   "league": "DOTA2",
+   "sport": "Esports",
+   "lane": "e-lead",
+   "lanes": [
+    "e-lead"
+   ],
+   "combo": false,
+   "legs": 0,
+   "price": 0.77,
+   "band": "70–79¢",
+   "agree": 1,
+   "verdict": "LEAN",
+   "tier": "proven",
+   "pro": "OK",
+   "startTs": 1796234400,
+   "firstTs": 1796226904,
+   "lastSeenTs": 1796226904,
+   "status": "open",
+   "result": ""
   }
  },
- "updatedTs": 1796223766,
- "updatedAt": "Wed Dec 2 · 7:02 AM PT"
+ "updatedTs": 1796226904,
+ "updatedAt": "Wed Dec 2 · 7:55 AM PT"
 }
