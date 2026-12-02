@@ -391,10 +391,36 @@
    "startTs": 1796175000,
    "firstTs": 1796174319,
    "lastSeenTs": 1796174319,
+   "status": "win",
+   "result": "W",
+   "gradedTs": 1796190718
+  },
+  "2026-12-02|KXCS2GAME-26DEC020400NEMIBB-NEMI|YES": {
+   "ticker": "KXCS2GAME-26DEC020400NEMIBB-NEMI",
+   "side": "YES",
+   "label": "Nemiga wins — YES · Nemiga",
+   "game": "Counter-Strike: BetBoom Team vs Nemiga",
+   "league": "CS2",
+   "sport": "Esports",
+   "lane": "p-one",
+   "lanes": [
+    "p-one"
+   ],
+   "combo": false,
+   "legs": 0,
+   "price": 0.44,
+   "band": "40–54¢",
+   "agree": 1,
+   "verdict": "LEAN",
+   "tier": "proven",
+   "pro": "OK",
+   "startTs": 1796202000,
+   "firstTs": 1796190718,
+   "lastSeenTs": 1796190718,
    "status": "open",
    "result": ""
   }
  },
- "updatedTs": 1796184188,
- "updatedAt": "Tue Dec 1 · 8:03 PM PT"
+ "updatedTs": 1796190718,
+ "updatedAt": "Tue Dec 1 · 9:51 PM PT"
 }
