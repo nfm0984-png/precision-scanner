@@ -546,7 +546,7 @@
    "pro": "CAUTION",
    "startTs": 1796256000,
    "firstTs": 1796237928,
-   "lastSeenTs": 1796249090,
+   "lastSeenTs": 1796251931,
    "status": "open",
    "result": ""
   },
@@ -623,7 +623,7 @@
    "pro": "OK",
    "startTs": 1796268600,
    "firstTs": 1796250946,
-   "lastSeenTs": 1796250946,
+   "lastSeenTs": 1796251931,
    "status": "open",
    "result": ""
   },
@@ -648,11 +648,11 @@
    "pro": "OK",
    "startTs": 1796268600,
    "firstTs": 1796250946,
-   "lastSeenTs": 1796250946,
+   "lastSeenTs": 1796251931,
    "status": "open",
    "result": ""
   }
  },
- "updatedTs": 1796250946,
- "updatedAt": "Wed Dec 2 · 2:35 PM PT"
+ "updatedTs": 1796251931,
+ "updatedAt": "Wed Dec 2 · 2:52 PM PT"
 }
