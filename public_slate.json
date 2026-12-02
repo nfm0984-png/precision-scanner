@@ -1,7 +1,7 @@
 {
  "source": "precision",
- "ts": 1796245498,
- "updatedAt": "Wed Dec 2 · 1:04 PM PT",
+ "ts": 1796249090,
+ "updatedAt": "Wed Dec 2 · 2:04 PM PT",
  "picks": [
   {
    "ticker": "KXNBASPREAD-26DEC02MEMDET-DET5",
@@ -24,7 +24,7 @@
    "startTs": 1796256000,
    "lane": "e-lead",
    "verdict": "LEAN",
-   "price": 0.41,
+   "price": 0.42,
    "maxPay": 0.46,
    "url": "https://kalshi.com/markets/kxnbagame/nba-game/kxnbagame-26dec02memdet",
    "combo": false
