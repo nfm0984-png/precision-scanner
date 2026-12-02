@@ -1,7 +1,7 @@
 {
  "source": "precision",
- "ts": 1796229744,
- "updatedAt": "Wed Dec 2 · 8:42 AM PT",
+ "ts": 1796231837,
+ "updatedAt": "Wed Dec 2 · 9:17 AM PT",
  "picks": [
   {
    "ticker": "KXLALIGASPREAD-26DEC02RSORMA-RMA2",
@@ -11,7 +11,7 @@
    "startTs": 1796234400,
    "lane": "p-soccer",
    "verdict": "LEAN",
-   "price": 0.46,
+   "price": 0.49,
    "maxPay": 0.54,
    "url": "https://kalshi.com/markets/kxlaligaspread/la-liga-spread/kxlaligaspread-26dec02rsorma",
    "combo": false
