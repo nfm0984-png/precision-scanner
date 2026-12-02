@@ -417,10 +417,11 @@
    "startTs": 1796202000,
    "firstTs": 1796190718,
    "lastSeenTs": 1796190718,
-   "status": "open",
-   "result": ""
+   "status": "win",
+   "result": "W",
+   "gradedTs": 1796195675
   }
  },
- "updatedTs": 1796193315,
- "updatedAt": "Tue Dec 1 · 10:35 PM PT"
+ "updatedTs": 1796195675,
+ "updatedAt": "Tue Dec 1 · 11:14 PM PT"
 }
