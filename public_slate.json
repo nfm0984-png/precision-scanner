@@ -1,20 +1,6 @@
 {
  "source": "precision",
- "ts": 1796174319,
- "updatedAt": "Tue Dec 1 · 5:18 PM PT",
- "picks": [
-  {
-   "ticker": "KXNBASPREAD-26DEC01TORHOU-HOU6",
-   "yesNo": "No",
-   "side": "NO · Houston wins by over 5.5 points",
-   "game": "Houston Rockets vs Toronto Raptors",
-   "startTs": 1796175000,
-   "lane": "p-one",
-   "verdict": "LEAN",
-   "price": 0.5,
-   "maxPay": 0.55,
-   "url": "https://kalshi.com/markets/kxnbaspread/nba-spread/kxnbaspread-26dec01torhou",
-   "combo": false
-  }
- ]
+ "ts": 1796176869,
+ "updatedAt": "Tue Dec 1 · 6:01 PM PT",
+ "picks": []
 }
