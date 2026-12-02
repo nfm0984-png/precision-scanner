@@ -1,32 +1,32 @@
 {
  "source": "precision",
- "ts": 1796243403,
- "updatedAt": "Wed Dec 2 · 12:30 PM PT",
+ "ts": 1796245498,
+ "updatedAt": "Wed Dec 2 · 1:04 PM PT",
  "picks": [
-  {
-   "ticker": "KXNBAGAME-26DEC02MEMDET-MEM",
-   "yesNo": "Yes",
-   "side": "YES · Memphis",
-   "game": "Detroit Pistons vs Memphis Grizzlies",
-   "startTs": 1796256000,
-   "lane": "p-one",
-   "verdict": "GOOD",
-   "price": 0.41,
-   "maxPay": 0.45,
-   "url": "https://kalshi.com/markets/kxnbagame/nba-game/kxnbagame-26dec02memdet",
-   "combo": false
-  },
   {
    "ticker": "KXNBASPREAD-26DEC02MEMDET-DET5",
    "yesNo": "No",
    "side": "NO · Detroit wins by over 4.5 points",
    "game": "Detroit Pistons vs Memphis Grizzlies",
    "startTs": 1796256000,
-   "lane": "p-one",
+   "lane": "e-lead",
    "verdict": "STRONG",
    "price": 0.54,
-   "maxPay": 0.57,
+   "maxPay": 0.58,
    "url": "https://kalshi.com/markets/kxnbaspread/nba-spread/kxnbaspread-26dec02memdet",
+   "combo": false
+  },
+  {
+   "ticker": "KXNBAGAME-26DEC02MEMDET-MEM",
+   "yesNo": "Yes",
+   "side": "YES · Memphis",
+   "game": "Detroit Pistons vs Memphis Grizzlies",
+   "startTs": 1796256000,
+   "lane": "e-lead",
+   "verdict": "LEAN",
+   "price": 0.41,
+   "maxPay": 0.46,
+   "url": "https://kalshi.com/markets/kxnbagame/nba-game/kxnbagame-26dec02memdet",
    "combo": false
   }
  ]

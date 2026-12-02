@@ -541,12 +541,12 @@
    "price": 0.41,
    "band": "40–54¢",
    "agree": 1,
-   "verdict": "GOOD",
+   "verdict": "LEAN",
    "tier": "proven",
    "pro": "CAUTION",
    "startTs": 1796256000,
    "firstTs": 1796237928,
-   "lastSeenTs": 1796243403,
+   "lastSeenTs": 1796245498,
    "status": "open",
    "result": ""
   },
@@ -571,7 +571,7 @@
    "pro": "OK",
    "startTs": 1796256000,
    "firstTs": 1796237928,
-   "lastSeenTs": 1796243403,
+   "lastSeenTs": 1796245498,
    "status": "open",
    "result": ""
   },
@@ -602,6 +602,6 @@
    "result": ""
   }
  },
- "updatedTs": 1796243403,
- "updatedAt": "Wed Dec 2 · 12:30 PM PT"
+ "updatedTs": 1796245498,
+ "updatedAt": "Wed Dec 2 · 1:04 PM PT"
 }
