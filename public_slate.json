@@ -1,7 +1,7 @@
 {
  "source": "precision",
- "ts": 1796315640,
- "updatedAt": "Thu Dec 3 · 8:34 AM PT",
+ "ts": 1796317153,
+ "updatedAt": "Thu Dec 3 · 8:59 AM PT",
  "picks": [
   {
    "ticker": "KXCOPADELREYTOTAL-26DEC03PASSEV-3",
@@ -11,7 +11,7 @@
    "startTs": 1796320800,
    "lane": "p-proven",
    "verdict": "STRONG",
-   "price": 0.7,
+   "price": 0.69,
    "maxPay": 0.71,
    "url": "https://kalshi.com/markets/kxcopadelreytotal/copa-del-rey-total/kxcopadelreytotal-26dec03passev",
    "combo": false

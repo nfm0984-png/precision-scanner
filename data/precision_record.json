@@ -679,7 +679,7 @@
    "pro": "OK",
    "startTs": 1796320800,
    "firstTs": 1796268225,
-   "lastSeenTs": 1796315640,
+   "lastSeenTs": 1796317153,
    "status": "open",
    "result": ""
   },
@@ -704,7 +704,7 @@
    "pro": "OK",
    "startTs": 1796322600,
    "firstTs": 1796268225,
-   "lastSeenTs": 1796315640,
+   "lastSeenTs": 1796317153,
    "status": "open",
    "result": ""
   },
@@ -730,8 +730,9 @@
    "startTs": 1796297400,
    "firstTs": 1796268225,
    "lastSeenTs": 1796283209,
-   "status": "open",
-   "result": ""
+   "status": "loss",
+   "result": "L",
+   "gradedTs": 1796317153
   },
   "2026-12-02|KXCS2GAME-26DEC030130LGCBB-LGC|YES": {
    "ticker": "KXCS2GAME-26DEC030130LGCBB-LGC",
@@ -780,11 +781,11 @@
    "pro": "OK",
    "startTs": 1796344200,
    "firstTs": 1796315640,
-   "lastSeenTs": 1796315640,
+   "lastSeenTs": 1796317153,
    "status": "open",
    "result": ""
   }
  },
- "updatedTs": 1796315640,
- "updatedAt": "Thu Dec 3 · 8:34 AM PT"
+ "updatedTs": 1796317153,
+ "updatedAt": "Thu Dec 3 · 8:59 AM PT"
 }
