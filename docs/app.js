@@ -270,7 +270,7 @@
   if (alias[start]) start = alias[start];
   var feeds = D.feeds || {};
   var html = '<header class="top"><div class="brand"><h1><i></i>Precision Scanner</h1><div class="brand-actions"><button type="button" class="refresh-now" id="refresh-now" data-refresh-now="1" aria-label="Refresh now — start a Precision scan">Refresh now</button><div class="upd">Updated ' + esc(D.updatedAt || "—") +
-    "<br>Kalshi " + esc(feeds.kalshi || "—") + " · Poly " + esc(feeds.poly || "—") + '<br>paper only</div></div></div><div class="refresh-status" id="refresh-status" hidden></div><nav class="tabs" role="tablist">' +
+    "<br>Poly " + esc(feeds.poly || "—") + '<br>paper only</div></div></div><div class="refresh-status" id="refresh-status" hidden></div><nav class="tabs" role="tablist">' +
     primaryTabs.map(function (t) { return '<button data-tab="' + t[0] + '" aria-selected="' + (t[0] === start) + '">' + esc(t[1]) + (t[2] != null ? '<span class="n">' + t[2] + "</span>" : "") + "</button>"; }).join("") +
     '</nav><nav class="tabs more" role="tablist">' +
     moreTabs.map(function (t) { return '<button data-tab="' + t[0] + '" aria-selected="' + (t[0] === start) + '">' + esc(t[1]) + (t[2] != null ? '<span class="n">' + t[2] + "</span>" : "") + "</button>"; }).join("") + '</nav></header><div class="wrap">';
@@ -279,7 +279,7 @@
   var whyBits = Object.keys(rejected).map(function (k) { return rejected[k] + " " + k; });
   var slateNote = (picks.length ? picks.length + " pick" + (picks.length === 1 ? "" : "s") + " today from elite cappers" : "No pick today passed every rule") +
     (deck.length ? " · " + deck.length + " later game" + (deck.length === 1 ? "" : "s") + " on deck" : "") +
-    " · " + (D.counts || {}).candidates + " candidates from the Kalshi and Polymarket scanners" +
+    " · " + (D.counts || {}).candidates + " candidates from the Polymarket scanner" +
     (whyBits.length ? ". Cut: " + whyBits.join("; ") + "." : ".");
 
   html += '<div class="summary"><div class="stat"><div class="l">Today</div><div class="v">' + picks.length + '</div></div><div class="stat"><div class="l">On deck</div><div class="v">' + deck.length + '</div></div><div class="stat"><div class="l">Record</div><div class="v">' + (all.w || 0) + "–" + (all.l || 0) + '</div></div><div class="stat"><div class="l">P&amp;L at $1</div><div class="v ' + cls(all.pnl) + '">' + signed(all.pnl || 0) + "</div></div></div>";
@@ -298,7 +298,7 @@
     (deck.filter(backed2).length ? '<h2 class="sec">On deck</h2>' + list(deck.filter(backed2), true, "") : "") + "</section>";
   html += '<section data-panel="soccer" hidden><h2 class="sec">Soccer</h2>' + (picks.filter(soccer).length ? list(picks.filter(soccer), false, "") : '<div class="empty">' + (deck.filter(soccer).length ? "No soccer pick in today's window — later games are on deck below." : "No soccer picks right now.") + "</div>") +
     (deck.filter(soccer).length ? '<h2 class="sec">On deck</h2>' + list(deck.filter(soccer), true, "") : "") + "</section>";
-  html += '<section data-panel="all" hidden><h2 class="sec">Every candidate this scan</h2><p class="note">Everything Precision read from the Kalshi and Polymarket scanners, with what it did and why. Started games are hidden. Nothing here changes the pick rules.</p>' +
+  html += '<section data-panel="all" hidden><h2 class="sec">Every candidate this scan</h2><p class="note">Everything Precision read from the Polymarket scanner, with what it did and why. Started games are hidden. Nothing here changes the pick rules.</p>' +
     decisions(function () { return true; }, "") + "</section>";
   html += '<section data-panel="alerts" hidden><h2 class="sec">Smart-money alerts · $1,000+ sports buys, last 12h</h2>' + ((D.alerts || []).length ? D.alerts.map(function (a) {
     return '<div class="card"><div class="mini"><div class="l"><b>' + esc(a.name || "whale") + "</b> " + (a.smart ? '<span class="b g">Smart</span>' : "") + ' <span class="b n">' + (a.wr != null ? a.wr.toFixed(0) + "% WR" : "") + '</span><div style="margin-top:4px">' + esc(a.question) + " — <b>" + esc(a.side) + "</b> at " + c100(a.price) + '</div><div class="note">' + a.ago + " min ago · now " + c100(a.now) + (a.kalshi ? ' · <a href="' + esc(a.kalshi.url) + '" target="_blank" rel="noopener">Kalshi ' + esc(a.kalshi.yesNo) + " ↗</a>" : " · no Kalshi match") + '</div></div><div class="r"><b style="color:var(--text)">' + usd(a.usd) + "</b></div></div></div>";
@@ -309,25 +309,24 @@
   var CO = D.cashout || {};
   html += '<section data-panel="cash" hidden><h2 class="sec">Cash-out helper · open Precision picks</h2><p class="note">' + esc(CO.rule || "") + "</p>" + ((CO.precision || []).length ? CO.precision.map(function (r) {
     return '<div class="card"><div class="mini"><div class="l"><span class="b ' + (r.sig === "Sell half" ? "a" : "n") + '">' + esc(r.sig) + '</span><div style="margin-top:6px;font-weight:650">' + esc(r.label) + '</div><div class="note">' + esc(r.why) + '</div></div><div class="r">' + r.mult + '×<br><a href="' + esc(r.url) + '" target="_blank" rel="noopener">Kalshi ↗</a></div></div></div>';
-  }).join("") : '<div class="empty">No open Precision picks to manage.</div>') +
-    '<h2 class="sec">Kalshi Scanner Hold / Sell hints</h2>' + ((CO.kalshiScanner || []).length ? CO.kalshiScanner.map(function (r) { return '<div class="card"><span class="b ' + (/sell/i.test(r.sig) ? "a" : "n") + '">' + esc(r.sig) + '</span> <b>' + esc(r.label) + '</b><div class="note">' + esc(r.why) + "</div></div>"; }).join("") : '<div class="empty">None.</div>') + "</section>";
+  }).join("") : '<div class="empty">No open Precision picks to manage.</div>') + "</section>";
   html += '<section data-panel="score" hidden><h2 class="sec">Scorecard · flat $1 at the first-shown Kalshi ask</h2><div class="card"><div class="mini"><div class="l">All Precision picks</div><div class="r"><b style="color:var(--text)">' + (all.w || 0) + "–" + (all.l || 0) + '</b> · <span class="' + cls(all.pnl) + '">' + signed(all.pnl || 0) + "</span> · " + (all.roi == null ? "—" : pct(all.roi)) + " · " + (all.pending || 0) + " open</div></div></div>" +
     recTable("Lane", R.byLane) + recTable("Sport", R.bySport) + recTable("Price band", R.byBand) + recTable("Verdict", R.byVerdict) +
     '<h2 class="sec">Recent</h2><div class="card tw"><table class="t"><tr><th>Pick</th><th>Price</th><th>Result</th></tr>' + (R.recent || []).map(function (r) { return "<tr><td>" + esc(r.label) + '<div class="note">' + esc(r.sport || "") + " · " + esc((LANES[r.lane] || {}).label || r.lane || "") + "</div></td><td>" + c100(r.price) + "</td><td>" + (r.result === "W" ? '<span class="pos">W</span>' : r.result === "L" ? '<span class="neg">L</span>' : esc(r.status)) + "</td></tr>"; }).join("") + "</table></div>" +
-    '<p class="note">The same ledger is graded on the <a href="https://nfm0984-png.github.io/scanner-paper-race/">Scanner Scoreboard</a> next to the Kalshi and Polymarket scanners.</p></section>';
+    '<p class="note">The same ledger is graded on the <a href="https://nfm0984-png.github.io/scanner-paper-race/">Scanner Scoreboard</a> next to the Polymarket scanner.</p></section>';
   var O = D.orca || {}, cnt = D.counts || {};
   html += '<section data-panel="how" hidden><h2 class="sec">Pick rules</h2><div class="card"><ul class="guard" style="font-size:13.5px;line-height:1.6">' +
     "<li><b>Only winning lanes:</b> " + Object.keys(LANES).filter(function (k) { return LANES[k].roi != null; }).map(function (k) { return esc(LANES[k].label) + " (+" + LANES[k].roi + "%, " + LANES[k].n + ")"; }).join(" · ") + ". Elite-led picks with no legacy lane still qualify (Dec 1 backtest: this improved the book in every window).</li>" +
     "<li><b>Cut:</b> NBA singles except elite-anchored 40–54¢ (all-price NBA failed the backtest), tennis, player props, Kalshi singles at 55–82¢, 5+ whale pileups, combos over 2 legs, regine/falcon999, even splits (the side with the clearly better elite capper is kept; otherwise both sides are hidden). A 5+ sport-sample rule was backtested and dropped because it made the book worse.</li>" +
     "<li><b>Elite capper model (Dec 1):</b> every pick needs an elite anchor — proven (30+ graded, positive ROI, 10+ in this sport with positive ROI; Kalshi cappers 50+ graded at 55%+) and hot (55%+ over the last 20), not a small bet (over 0.5x their usual). Other elite cappers on the same side boost it. Cold cappers (under .500 over the last 20 or a losing month) never anchor or boost and are shown only as notes. Two-sided markets go to the side with the better elite capper quality — never to more dollars or more cappers. Kalshi last-20 form is built from the scanner record, trial picks, and the Kalshi last-20 file; official profile W-L is not a bet sequence, so some followed cappers still have a short tape.</li>" +
-    "<li><b>Refresh now:</b> starts a Precision scan on GitHub Actions (~1–2 min) and reloads this page when it finishes. It rereads the latest Kalshi and Polymarket feeds. A 90-second cooldown stops repeat taps from stacking runs.</li>" +
+    "<li><b>Refresh now:</b> starts a Precision scan on GitHub Actions (~1–2 min) and reloads this page when it finishes. It rereads the latest Polymarket feed. A 90-second cooldown stops repeat taps from stacking runs.</li>" +
     "<li><b>Gates:</b> the lead capper bet $" + ((D.rules || {}).minStake || 1000).toLocaleString("en-US") + "+ of their own money (smaller backers are hidden), no market makers/bots (scanner flags + OrcaLayer), no one-off jackpot records, no flipped whales, Kalshi price ≤6¢ worse than the whale entry, 3–90¢ (1.10× payout floor), today only before 7 PM PT / today + tomorrow after, 30-day horizon, live Kalshi market with an ask.</li>" +
     "<li><b>Ranking:</b> proven records (30+ graded) always above small samples; then lane record + capper record (both shrunk for sample size) + OrcaLayer + pro-check. Picks whose evidence turns negative are cut, never used as filler.</li>" +
     "<li><b>Verdict & stake:</b> STRONG $4 ($5 for a proven 2-leg combo), GOOD $3, LEAN $2. Pay-up-to = whale entry + 6¢, capped at 90¢.</li></ul></div>" +
     '<h2 class="sec">This scan</h2><div class="card"><div class="note">' + (cnt.candidates || 0) + " candidates · " + (cnt.picks || 0) + " picks · " + (cnt.onDeck || 0) + " on deck</div>" + '<ul class="guard">' + Object.keys(cnt.rejected || {}).map(function (k) { return "<li>" + esc(k) + ": " + cnt.rejected[k] + "</li>"; }).join("") + "</ul></div>" +
     '<h2 class="sec">OrcaLayer this scan</h2><div class="card tw"><div class="note">' + (O.calls || 0) + " live calls · " + (O.cached || 0) + " from cache" + (O.smTrackSports != null ? " · smart-money lean has been right " + O.smTrackSports + "% in sports" : "") + '</div><table class="t"><tr><th>Endpoint</th><th>Live</th><th>Cached</th><th>Errors</th></tr>' +
     Object.keys(O.endpoints || {}).map(function (k) { var e = O.endpoints[k]; return "<tr><td>" + esc(k) + "</td><td>" + e.calls + "</td><td>" + e.cached + "</td><td>" + e.errors + "</td></tr>"; }).join("") + "</table></div>" +
-    '<p class="note">Feeds: Kalshi Scanner ' + esc((D.feeds || {}).kalshi || "—") + " · Polymarket Scanner " + esc((D.feeds || {}).poly || "—") + ". Paper/display only — nothing here places a bet.</p></section>";
+    '<p class="note">Feed: Polymarket Scanner ' + esc((D.feeds || {}).poly || "—") + ". Paper/display only — nothing here places a bet.</p></section>";
   html += "</div>";
   document.getElementById("root").innerHTML = html;
   function show(t) {
@@ -378,9 +377,7 @@
           document.head.appendChild(s);
         });
       }
-      return tag("https://nfm0984-png.github.io/kalshi-scanner/config.js?t=" + Date.now()).catch(function () {
-        return tag("https://nfm0984-png.github.io/whale-scanner-kexg2auz/config.js?t=" + Date.now());
-      }).catch(function () { return window.__CFG || {}; });
+      return tag("https://nfm0984-png.github.io/whale-scanner-kexg2auz/config.js?t=" + Date.now()).catch(function () { return window.__CFG || {}; });
     }
     function ghApi(repo, path, init) {
       init = init || {};
@@ -435,7 +432,7 @@
     function askKey() {
       box.hidden = false;
       box.className = "refresh-status";
-      box.innerHTML = "<div>To start a scan from this phone, save a GitHub token with Actions access on the Precision repo (same idea as the Kalshi scanner). The scanner passcode you already entered only unlocks the page — it cannot start GitHub Actions by itself. The token stays on this device, not in the public site.</div>" +
+      box.innerHTML = "<div>To start a scan from this phone, save a GitHub token with Actions access on the Precision repo (same idea as the Polymarket scanner). The scanner passcode you already entered only unlocks the page — it cannot start GitHub Actions by itself. The token stays on this device, not in the public site.</div>" +
         '<input id="refresh-key" type="password" autocomplete="off" placeholder="github_pat_…" style="margin-top:8px;width:100%;box-sizing:border-box;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--text);padding:0 12px;font-size:16px">' +
         '<button type="button" id="refresh-key-save" class="refresh-now" style="margin-top:8px;width:100%">Save key on this device</button>';
       document.getElementById("refresh-key-save").addEventListener("click", function () {

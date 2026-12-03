@@ -3,9 +3,9 @@
 
 PAPER / DISPLAY ONLY. Never places an order and never uses a Kalshi or Polymarket account.
 
-Inputs (read-only): the Kalshi Scanner's and Polymarket Scanner's encrypted data.json (decrypted in
+Inputs (read-only): the Polymarket Scanner's encrypted data.json (decrypted in
 memory with the KALSHI_SCANNER_PASSCODE secret), public Kalshi market data, OrcaLayer (ORCA_API_KEY
-secret) and free ESPN odds/injury data. The two live scanners are not changed in any way.
+secret) and free ESPN odds/injury data. The Polymarket scanner is not changed in any way.
 
 Outputs: docs/data.json (encrypted with the same passcode gate), public_slate.json (plain, no
 names), data/precision_record.json (plain, no names; the scoreboard grades it at flat $1).
@@ -27,7 +27,6 @@ PT = ZoneInfo("America/Los_Angeles")
 DOCS, DATA = os.path.join(ROOT, "docs"), os.path.join(ROOT, "data")
 RECORD_PATH = os.path.join(DATA, "precision_record.json")
 SOURCES = {
-    "kalshi": "nfm0984-png/kalshi-scanner",
     "poly": "nfm0984-png/whale-scanner-kexg2auz",
 }
 UA = {"User-Agent": "precision-scanner/1.0"}
@@ -574,28 +573,18 @@ def main():
         raise SystemExit("KALSHI_SCANNER_PASSCODE missing")
     gate = json.load(open(os.path.join(DOCS, "gate.json")))
     errors = []
-    try:
-        K = load_payload("kalshi", pw)
-    except Exception as e:  # noqa: BLE001
-        K, _ = {}, errors.append("Kalshi Scanner feed unreachable (%s)" % type(e).__name__)
+    K = {}  # Kalshi Scanner retired; Precision is Polymarket-only
     try:
         P = load_payload("poly", pw)
     except Exception as e:  # noqa: BLE001
         P, _ = {}, errors.append("Polymarket Scanner feed unreachable (%s)" % type(e).__name__)
 
-    try:
-        kd = {n: http_json(raw_url(SOURCES["kalshi"], "data/%s.json" % n), timeout=60) for n in ("scanner_record", "trial_picks", "bet_size_history")}
-    except Exception as e:  # noqa: BLE001
-        kd, _ = {}, errors.append("Kalshi capper history unreachable (%s)" % type(e).__name__)
-    try:
-        kd["last20"] = http_json(raw_url(SOURCES["kalshi"], "src/last20.json"), timeout=30)
-    except Exception:  # noqa: BLE001
-        kd.setdefault("last20", {})
-    capper_form = form.merge(form.poly_seq(P), form.kalshi_seq(kd.get("scanner_record"), kd.get("trial_picks"), extras=kd.get("last20")))
+    kd = {}
+    capper_form = form.merge(form.poly_seq(P), {})
     kmed = form.kalshi_medians(kd.get("bet_size_history"))
     kform = {(c.get("nickname") or "").lower(): c["form20"] for c in (K.get("cappers") or []) if (c.get("form20") or {}).get("dots")}
     print("feeds loaded", int(time.time()) - now, "s")
-    cands = kalshi_candidates(K) + poly_candidates(P)
+    cands = poly_candidates(P)
     # display-only: who is on the opposite side of each contract (real backers from either scanner)
     by_cid, by_tk = defaultdict(list), defaultdict(list)
     for c in cands:
@@ -952,7 +941,7 @@ def main():
         return d
     dash = {
         "updatedTs": now, "updatedAt": pt(now), "errors": errors,
-        "feeds": {"kalshi": K.get("scannedAt") or pt(K.get("ts")), "poly": P.get("refreshedAt") or P.get("scannedAt") or pt(P.get("ts"))},
+        "feeds": {"poly": P.get("refreshedAt") or P.get("scannedAt") or pt(P.get("ts"))},
         "picks": [view(c) for c in picks], "onDeck": [view(c) for c in deck][:30],
         "counts": {"candidates": len(cands), "picks": len(picks), "onDeck": len(deck), "rejected": dict(sorted(rejected.items(), key=lambda x: -x[1]))},
         "lanes": rules.LANES, "record": ledger_summary(rec),
