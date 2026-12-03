@@ -28,6 +28,13 @@ header.top{position:sticky;top:0;z-index:5;background:rgba(6,21,38,.94);backdrop
 .tabs.more button{min-height:36px;padding:0 12px;font-size:13px;background:rgba(255,255,255,.12)}
 .tabs.more button[aria-selected=true]{background:var(--brand-bright)}
 
+/* subtle divider after the top group on Ranked (display only) */
+.rank-break{display:flex;align-items:center;gap:10px;margin:6px 2px 16px}
+.rank-break:before,.rank-break:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--line),var(--brand2),transparent)}
+.rank-break span{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--brand);white-space:nowrap}
+#kalshi-big-money:empty{display:none}
+#kalshi-big-money{margin:0 0 16px}
+
 /* hero */
 .hero{position:relative;overflow:hidden;border-radius:24px;background:var(--navy);color:#fff;padding:20px 18px 18px;margin:14px 0 0;box-shadow:0 0 60px rgba(14,165,233,.22),0 14px 30px rgba(6,21,38,.28)}
 .hero:after{content:"";position:absolute;width:260px;height:260px;right:-70px;top:-90px;background:radial-gradient(circle,rgba(56,189,248,.5),transparent 70%);pointer-events:none}
@@ -143,7 +150,7 @@ table.t td{padding:8px;border-bottom:1px solid var(--line2);vertical-align:top}
 .role.anchor{background:#FEF3C7;color:#92400E}.role.eb{background:#DCFCE7;color:#166534}.role.oth{background:#fff;color:var(--dim);border:1px solid var(--line);font-weight:650}
 .coldnote{margin-top:6px;padding-top:6px;border-top:1px dashed var(--line);font-size:12px;color:var(--dim)}
 .slate{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:12px 14px;margin:12px 0;color:var(--muted);font-size:13.5px;line-height:1.5}
-@media(max-width:520px){.tabs{gap:5px}.tabs button{padding:0 10px;gap:5px;font-size:13px}.tabs button .n{padding:1px 6px;font-size:11px}.amt.lead{font-size:26px}}
+@media(max-width:520px){.tabs{gap:5px;flex-wrap:wrap;overflow:visible}.tabs button{padding:0 10px;gap:5px;font-size:13px}.tabs button .n{padding:1px 6px;font-size:11px}.amt.lead{font-size:26px}}
 
 /* Kalshi match row: live YES/NO prices + cheaper/pricier vs Polymarket; dimmed 'Not on Kalshi' cards */
 .kx{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0 2px}

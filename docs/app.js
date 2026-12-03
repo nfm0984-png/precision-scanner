@@ -180,6 +180,29 @@
           '<div class="meta">' + esc(r.game) + " · " + esc(r.start) + " · Polymarket " + c100(r.polyPrice) + " · whale money " + usd(r.usd) + "</div></article>";
       }).join("");
   }
+  function tapeAgo(ts) {
+    if (!ts) return "";
+    var m = Math.max(0, Math.round((Date.now() / 1000 - Number(ts)) / 60));
+    if (m < 60) return m + " min ago";
+    var h = Math.round(m / 60);
+    return h + "h ago";
+  }
+  function tapeBlock() {
+    var T = D.kalshiTape || {}, rows = T.rows || [];
+    if (!rows.length) return "";
+    var body = rows.map(function (r) {
+      return '<div class="card"><div class="mini"><div class="l"><b>' + usd(r.usd) + "</b> " +
+        (r.side || r.outcome ? '<span class="b n">' + esc(r.side || r.outcome) + "</span>" : "") +
+        '<div style="margin-top:4px;font-weight:650">' + esc(r.title || r.ticker || "Kalshi market") + "</div>" +
+        '<div class="note">' + esc(r.trader || "whale") + (r.kalshiRank ? " · Kalshi #" + r.kalshiRank : "") +
+        (r.ts ? " · " + tapeAgo(r.ts) : "") + (r.price != null ? " · " + c100(r.price) : "") +
+        (r.category ? " · " + esc(r.category) : "") + "</div></div></div></div>";
+    }).join("");
+    return '<h2 class="sec">Kalshi big money · $10k+ sports, last 24h · ' + rows.length + '</h2>' +
+      '<p class="note">Polywhaler tape of the largest Kalshi sports bets. Display only — it does not change which picks qualify.' +
+      (T.total ? " Total " + usd(T.total) + "." : "") +
+      (T.esportsDropped ? " " + T.esportsDropped + " esports fills hidden." : "") + "</p>" + body;
+  }
   function agreeChip(c) {
     var n = (c.people || []).filter(function (x) { return x.stake >= 1000; }).length || c.bigN || c.agree || 0;
     return n ? '<span class="agree" title="Cappers with $1,000+ on this same side">' + (n > 1 ? n + " agree" : "1 capper") + "</span>" : "";
@@ -213,14 +236,37 @@
       '<ul class="legs">' + d.legs.map(function (l) { return "<li>" + esc(l.copy) + '<div class="note">Now ' + c100(l.price) + " · pay up to " + c100(l.maxPay) + ' · <a href="' + esc(l.url) + '" target="_blank" rel="noopener">Open ↗</a></div></li>'; }).join("") + "</ul>" +
       '<p class="note" style="margin:8px 0 0">' + esc(d.note) + "</p></article>";
   }
-  function list(arr, deck, emptyMsg, ranks) {
+  function isTopPick(c) {
+    var v = String((c && c.verdict) || "").toUpperCase();
+    return v === "STRONG" || v === "GOOD" || !!c.double;
+  }
+  function isEliteBand(c) {
+    var lead = ((c && c.people) || [])[0] || {};
+    return lead.eliteTier === "elite" || c.tier === "proven" || isTopPick(c);
+  }
+  // Visual cut only: first existing quality break in the already-sorted list. Does not change order or gates.
+  function topCut(arr) {
+    var tests = [isTopPick, isEliteBand];
+    for (var t = 0; t < tests.length; t++) {
+      var n = 0;
+      while (n < arr.length && tests[t](arr[n])) n++;
+      if (n > 0 && n < arr.length) return n;
+    }
+    return 0;
+  }
+  function list(arr, deck, emptyMsg, ranks, opts) {
     if (!arr.length) return '<div class="empty">' + esc(emptyMsg) + "</div>";
+    opts = opts || {};
+    var cut = opts.cut || 0;
+    var breakLabel = opts.breakLabel || "Top group · GOOD and above";
     return arr.map(function (c, j) {
       var i = (D.picks || []).indexOf(c);
       var onDeck = false;
       if (i < 0) { i = (D.onDeck || []).indexOf(c); onDeck = true; }
       if (i < 0) i = j;
-      return card(c, i, deck || onDeck, ranks ? ranks[j] : null);
+      var html = card(c, i, deck || onDeck, ranks ? ranks[j] : null);
+      if (cut && j === cut - 1) html += '<div class="rank-break" data-rank-break="1"><span>' + esc(breakLabel) + "</span></div>";
+      return html;
     }).join("");
   }
   function qkey(c) {
@@ -280,11 +326,16 @@
     if (al !== bl) return al - bl;
     return (a.startTs || 9e15) - (b.startTs || 9e15);
   });
+  var bigMoney = qualifying.slice().sort(function (a, b) {
+    return (Number(b.usd) || 0) - (Number(a.usd) || 0) || cmpQ(a, b);
+  });
   var primaryTabs = [
-    ["picks", "Today", picks.length],
-    ["deck", "On deck", deck.length],
-    ["coming", "Coming Up", coming.length],
     ["ranked", "Ranked", ranked.length],
+    ["coming", "Starting Soon", coming.length],
+    ["money", "Big Money", bigMoney.length],
+    ["score", "Scorecard"],
+    ["picks", "Top picks", picks.length],
+    ["deck", "On deck", deck.length],
     ["backed", "Backed 2+", qualifying.filter(backed2).length],
     ["soccer", "Soccer", qualifying.filter(soccer).length],
     ["combos", "Combos", qualifying.filter(function (c) { return c.combo; }).length],
@@ -294,21 +345,20 @@
     ["alerts", "Alerts", (D.alerts || []).length],
     ["top", "Top 100", ((D.top100 || {}).rows || []).length],
     ["cash", "Cash-out", ((D.cashout || {}).precision || []).length],
-    ["score", "Scorecard"],
     ["how", "How it works"]
   ];
   var tabs = primaryTabs.concat(moreTabs);
-  var alias = { golden: "all", upcoming: "coming", kalshi: "all" };
-  var start = (location.hash || "#picks").slice(1);
+  var alias = { golden: "all", upcoming: "coming", starting: "coming", soon: "coming", kalshi: "all", big: "money", biggest: "money", "big-money": "money", scorecard: "score" };
+  var start = (location.hash || "#ranked").slice(1);
   if (alias[start]) start = alias[start];
   var feeds = D.feeds || {};
   var MORE_KEYS = {}; moreTabs.forEach(function (t) { MORE_KEYS[t[0]] = true; });
-  // Declutter: the main bar keeps Top picks, On deck, Ranked; every other tab lives under "More" (still one tap away).
-  var mainKeys = ["picks", "deck", "ranked"];
+  // Main bar: Ranked (default), Starting Soon, Big Money, Scorecard. Everything else stays one tap away under More.
+  var mainKeys = ["ranked", "coming", "money", "score"];
   var mainTabs = mainKeys.map(function (k) { return tabs.filter(function (t) { return t[0] === k; })[0]; });
   var restTabs = tabs.filter(function (t) { return mainKeys.indexOf(t[0]) < 0; });
   var moreOpen = restTabs.some(function (t) { return t[0] === start; });
-  function tabBtn(t) { return '<button data-tab="' + t[0] + '" aria-selected="' + (t[0] === start) + '">' + esc(t[0] === "picks" ? "Top picks" : t[1]) + (t[2] != null ? '<span class="n">' + t[2] + "</span>" : "") + "</button>"; }
+  function tabBtn(t) { return '<button data-tab="' + t[0] + '" aria-selected="' + (t[0] === start) + '">' + esc(t[1]) + (t[2] != null ? '<span class="n">' + t[2] + "</span>" : "") + "</button>"; }
   var html = '<header class="top"><nav class="tabs" role="tablist">' + mainTabs.map(tabBtn).join("") +
     '<button type="button" class="moretoggle" id="more-toggle" aria-expanded="' + moreOpen + '">More ▾</button></nav>' +
     '<nav class="tabs more" id="more-tabs" role="tablist"' + (moreOpen ? "" : " hidden") + ">" + restTabs.map(tabBtn).join("") + "</nav></header>" +
@@ -328,15 +378,20 @@
 
   html += '<div class="summary"><div class="stat"><div class="l">Today</div><div class="v">' + picks.length + '</div></div><div class="stat"><div class="l">On deck</div><div class="v">' + deck.length + '</div></div><div class="stat"><div class="l">Record</div><div class="v">' + (all.w || 0) + "–" + (all.l || 0) + '</div></div><div class="stat"><div class="l">P&amp;L at $1</div><div class="v ' + cls(all.pnl) + '">' + signed(all.pnl || 0) + "</div></div></div>";
   if ((D.errors || []).length) html += '<div class="flag">' + esc(D.errors.join(" · ")) + "</div>";
-  html += '<section data-panel="picks"><p class="slate">' + esc(slateNote) + "</p>" +
+  html += '<section data-panel="picks" hidden><p class="slate">' + esc(slateNote) + "</p>" +
     '<h2 class="sec">Top picks today</h2>' + list(picks, false, "No qualifying picks right now. Nothing passed every rule, so nothing is forced — check On deck for later games, or All candidates to see what was cut and why.") + nokBlock() +
     '<h2 class="sec">Kalshi Double</h2>' + doubleCard(D.double) + "</section>";
   html += '<section data-panel="deck" hidden><h2 class="sec">On deck · later this week (not in today\'s window, not graded yet)</h2><p class="note">These already have an elite capper and passed the same gates. They move into Today after 7 PM PT the evening before, or on the morning of the game.</p>' +
     list(deck, true, "Nothing on deck.") + "</section>";
-  html += '<section data-panel="coming" hidden><h2 class="sec">Coming Up · all qualifying picks, start-time order, live first</h2><p class="note">Today and On deck together, soonest games first. Rank badges are the same quality rank as the Ranked tab (#1 is the best pick, not the next tip-off).</p>' +
+  var rankedCut = topCut(ranked);
+  var rankedBreak = rankedCut && isTopPick(ranked[0]) ? "Top group · GOOD and above" : "Top group · elite / proven";
+  html += '<section data-panel="coming" hidden><h2 class="sec">Starting Soon · all qualifying picks, start-time order, live first</h2><p class="note">Today and On deck together, live games first, then soonest start. Rank badges are the same quality rank as the Ranked tab (#1 is the best pick, not the next tip-off).</p>' +
     list(coming, false, "No qualifying picks right now.", coming.map(function (c) { return c.qualityRank; })) + "</section>";
-  html += '<section data-panel="ranked" hidden><h2 class="sec">Ranked · all qualifying picks, best to worst</h2><p class="note">Today and On deck together, sorted by elite-capper quality. The same # carries over to Coming Up.</p>' +
-    list(ranked, false, "No qualifying picks right now.", ranked.map(function (c) { return c.qualityRank; })) + nokBlock() + "</section>";
+  html += '<section data-panel="ranked"><h2 class="sec">Ranked · all qualifying picks, best to worst</h2><p class="note">Today and On deck together, sorted by elite-capper quality, no cap. A line marks where the top group ends. The same # carries over to Starting Soon and Big Money.</p>' +
+    list(ranked, false, "No qualifying picks right now.", ranked.map(function (c) { return c.qualityRank; }), rankedCut ? { cut: rankedCut, breakLabel: rankedBreak } : null) + nokBlock() + "</section>";
+  html += '<section data-panel="money" hidden><h2 class="sec">Big Money · biggest capper money on today\'s slate</h2><p class="note">The same qualifying picks as Ranked, sorted by whale and capper dollars. Rank badges stay the quality rank. Display only — this does not change which picks qualify.</p>' +
+    '<div id="kalshi-big-money" data-kalshi-big-money="1">' + tapeBlock() + "</div>" +
+    list(bigMoney, false, "No qualifying picks right now.", bigMoney.map(function (c) { return c.qualityRank; })) + "</section>";
   html += '<section data-panel="combos" hidden><h2 class="sec">2-leg Kalshi combos</h2>' + list(picks.filter(function (c) { return c.combo; }).concat(deck.filter(function (c) { return c.combo; })), false, "No 2-leg combo from a proven capper passes right now.") + "</section>";
   html += '<section data-panel="backed" hidden><h2 class="sec">Backed by 2+ big cappers ($1,000+ each, same side)</h2>' + (picks.filter(backed2).length ? list(picks.filter(backed2), false, "") : '<div class="empty">' + (deck.filter(backed2).length ? "None in today's picks yet — see On deck below." : "No pick right now is backed by two or more $1,000+ cappers.") + "</div>") +
     (deck.filter(backed2).length ? '<h2 class="sec">On deck</h2>' + list(deck.filter(backed2), true, "") : "") + "</section>";
@@ -381,7 +436,7 @@
   }
   document.querySelectorAll(".tabs button[data-tab]").forEach(function (b) { b.addEventListener("click", function () { var t = b.getAttribute("data-tab"); history.replaceState(null, "", "#" + t); show(t); window.scrollTo(0, 0); }); });
   (function () { var mt = document.getElementById("more-toggle"), mp = document.getElementById("more-tabs"); if (mt && mp) mt.addEventListener("click", function () { mp.hidden = !mp.hidden; mt.setAttribute("aria-expanded", String(!mp.hidden)); }); })();
-  if (!document.querySelector('[data-panel="' + start + '"]')) start = "picks";
+  if (!document.querySelector('[data-panel="' + start + '"]')) start = "ranked";
   show(start);
   bindRefreshNow();
   bindFreshness();
