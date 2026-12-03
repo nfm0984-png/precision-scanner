@@ -1,7 +1,7 @@
 {
  "source": "precision",
- "ts": 1796334718,
- "updatedAt": "Thu Dec 3 · 1:51 PM PT",
+ "ts": 1796335631,
+ "updatedAt": "Thu Dec 3 · 2:07 PM PT",
  "picks": [
   {
    "ticker": "KXNFLTOTAL-26DEC03KCLAR-45",
@@ -17,28 +17,15 @@
    "combo": false
   },
   {
-   "ticker": "KXNBASPREAD-26DEC03WASMIA-MIA11",
-   "yesNo": "Yes",
-   "side": "YES · Miami wins by over 10.5 points",
-   "game": "Miami Heat vs Washington Wizards",
-   "startTs": 1796344200,
-   "lane": "p-one",
-   "verdict": "STRONG",
-   "price": 0.51,
-   "maxPay": 0.56,
-   "url": "https://kalshi.com/markets/kxnbaspread/nba-spread/kxnbaspread-26dec03wasmia",
-   "combo": false
-  },
-  {
-   "ticker": "KXNFLSPREAD-26DEC03KCLAR-KC2",
+   "ticker": "KXNFLSPREAD-26DEC03KCLAR-KC3",
    "yesNo": "No",
-   "side": "NO · Kansas City wins by over 1.5 points",
+   "side": "NO · Kansas City wins by over 2.5 points",
    "game": "Los Angeles Rams vs Kansas City Chiefs",
    "startTs": 1796346900,
    "lane": "e-lead",
-   "verdict": "LEAN",
-   "price": 0.53,
-   "maxPay": 0.57,
+   "verdict": "GOOD",
+   "price": 0.56,
+   "maxPay": 0.6,
    "url": "https://kalshi.com/markets/kxnflspread/pro-football-spread/kxnflspread-26dec03kclar",
    "combo": false
   },

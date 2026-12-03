@@ -834,7 +834,7 @@
    "pro": "OK",
    "startTs": 1796346900,
    "firstTs": 1796319173,
-   "lastSeenTs": 1796334718,
+   "lastSeenTs": 1796335631,
    "status": "open",
    "result": ""
   },
@@ -910,8 +910,9 @@
    "startTs": 1796328000,
    "firstTs": 1796326630,
    "lastSeenTs": 1796327525,
-   "status": "open",
-   "result": ""
+   "status": "loss",
+   "result": "L",
+   "gradedTs": 1796335631
   },
   "2026-12-03|KXNFLSPREAD-26DEC03KCLAR-KC2|NO": {
    "ticker": "KXNFLSPREAD-26DEC03KCLAR-KC2",
@@ -960,8 +961,9 @@
    "startTs": 1796328000,
    "firstTs": 1796326630,
    "lastSeenTs": 1796327525,
-   "status": "open",
-   "result": ""
+   "status": "win",
+   "result": "W",
+   "gradedTs": 1796335631
   },
   "2026-12-03|KXCS2GAME-26DEC040130LGCG2-G2|YES": {
    "ticker": "KXCS2GAME-26DEC040130LGCG2-G2",
@@ -984,11 +986,36 @@
    "pro": "OK",
    "startTs": 1796365800,
    "firstTs": 1796327525,
-   "lastSeenTs": 1796334718,
+   "lastSeenTs": 1796335631,
+   "status": "open",
+   "result": ""
+  },
+  "2026-12-03|KXNFLSPREAD-26DEC03KCLAR-KC3|NO": {
+   "ticker": "KXNFLSPREAD-26DEC03KCLAR-KC3",
+   "side": "NO",
+   "label": "Kansas City wins by over 2.5 points? — NO · Kansas City wins by over 2.5 points",
+   "game": "Los Angeles Rams vs Kansas City Chiefs",
+   "league": "NFL",
+   "sport": "NFL",
+   "lane": "e-lead",
+   "lanes": [
+    "e-lead"
+   ],
+   "combo": false,
+   "legs": 0,
+   "price": 0.56,
+   "band": "55–69¢",
+   "agree": 1,
+   "verdict": "GOOD",
+   "tier": "proven",
+   "pro": "OK",
+   "startTs": 1796346900,
+   "firstTs": 1796335631,
+   "lastSeenTs": 1796335631,
    "status": "open",
    "result": ""
   }
  },
- "updatedTs": 1796334718,
- "updatedAt": "Thu Dec 3 · 1:51 PM PT"
+ "updatedTs": 1796335631,
+ "updatedAt": "Thu Dec 3 · 2:07 PM PT"
 }
