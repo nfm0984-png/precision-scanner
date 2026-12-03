@@ -1,21 +1,8 @@
 {
  "source": "precision",
- "ts": 1796319548,
- "updatedAt": "Thu Dec 3 · 9:39 AM PT",
+ "ts": 1796321560,
+ "updatedAt": "Thu Dec 3 · 10:12 AM PT",
  "picks": [
-  {
-   "ticker": "KXDOTA2MAP-26DEC031300PLATTY-1-TY",
-   "yesNo": "Yes",
-   "side": "YES · Team Yandex",
-   "game": "Team Yandex vs PlayTime",
-   "startTs": 1796320800,
-   "lane": "p-one",
-   "verdict": "STRONG",
-   "price": 0.83,
-   "maxPay": 0.9,
-   "url": "https://kalshi.com/markets/kxdota2map/dota-2-map-winner/kxdota2map-26dec031300platty-1",
-   "combo": false
-  },
   {
    "ticker": "KXNFLTOTAL-26DEC03KCLAR-45",
    "yesNo": "No",
@@ -50,22 +37,9 @@
    "startTs": 1796322600,
    "lane": "e-lead",
    "verdict": "LEAN",
-   "price": 0.72,
+   "price": 0.7,
    "maxPay": 0.79,
    "url": "https://kalshi.com/markets/kxvalorantgame/valorant-game-winner/kxvalorantgame-26dec031330cgnmir",
-   "combo": false
-  },
-  {
-   "ticker": "KXCOPADELREYTOTAL-26DEC03PASSEV-3",
-   "yesNo": "Yes",
-   "side": "YES · Over 2.5 goals scored",
-   "game": "CD Atlético Paso vs Sevilla FC - More Markets",
-   "startTs": 1796320800,
-   "lane": "p-soccer",
-   "verdict": "LEAN",
-   "price": 0.68,
-   "maxPay": 0.71,
-   "url": "https://kalshi.com/markets/kxcopadelreytotal/copa-del-rey-total/kxcopadelreytotal-26dec03passev",
    "combo": false
   },
   {
