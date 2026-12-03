@@ -626,7 +626,7 @@
    "pro": "OK",
    "startTs": 1796268600,
    "firstTs": 1796250946,
-   "lastSeenTs": 1796266164,
+   "lastSeenTs": 1796268225,
    "status": "open",
    "result": ""
   },
@@ -651,11 +651,87 @@
    "pro": "OK",
    "startTs": 1796268600,
    "firstTs": 1796250946,
-   "lastSeenTs": 1796266164,
+   "lastSeenTs": 1796268225,
+   "status": "open",
+   "result": ""
+  },
+  "2026-12-03|KXCOPADELREYTOTAL-26DEC03PASSEV-3|YES": {
+   "ticker": "KXCOPADELREYTOTAL-26DEC03PASSEV-3",
+   "side": "YES",
+   "label": "Will over 2.5 goals be scored? — YES · Over 2.5 goals scored",
+   "game": "CD Atlético Paso vs Sevilla FC - More Markets",
+   "league": "CDR",
+   "sport": "Soccer",
+   "lane": "p-soccer",
+   "lanes": [
+    "p-soccer",
+    "p-one"
+   ],
+   "combo": false,
+   "legs": 0,
+   "price": 0.67,
+   "band": "55–69¢",
+   "agree": 1,
+   "verdict": "STRONG",
+   "tier": "proven",
+   "pro": "OK",
+   "startTs": 1796320800,
+   "firstTs": 1796268225,
+   "lastSeenTs": 1796268225,
+   "status": "open",
+   "result": ""
+  },
+  "2026-12-03|KXVALORANTGAME-26DEC031330CGNMIR-CGN|YES": {
+   "ticker": "KXVALORANTGAME-26DEC031330CGNMIR-CGN",
+   "side": "YES",
+   "label": "CGN Esports wins — YES · CGN Esports",
+   "game": "MIR vs CGN Esports",
+   "league": "VAL",
+   "sport": "Esports",
+   "lane": "e-lead",
+   "lanes": [
+    "e-lead"
+   ],
+   "combo": false,
+   "legs": 0,
+   "price": 0.72,
+   "band": "70–79¢",
+   "agree": 1,
+   "verdict": "GOOD",
+   "tier": "proven",
+   "pro": "OK",
+   "startTs": 1796322600,
+   "firstTs": 1796268225,
+   "lastSeenTs": 1796268225,
+   "status": "open",
+   "result": ""
+  },
+  "2026-12-03|KXCS2GAME-26DEC030630NIPAUR-AUR|YES": {
+   "ticker": "KXCS2GAME-26DEC030630NIPAUR-AUR",
+   "side": "YES",
+   "label": "Aurora Gaming wins — YES · Aurora Gaming",
+   "game": "Counter-Strike: Aurora Gaming vs NIP",
+   "league": "CS2",
+   "sport": "Esports",
+   "lane": "e-lead",
+   "lanes": [
+    "e-lead"
+   ],
+   "combo": false,
+   "legs": 0,
+   "price": 0.57,
+   "band": "55–69¢",
+   "agree": 2,
+   "verdict": "LEAN",
+   "tier": "proven",
+   "pro": "OK",
+   "startTs": 1796297400,
+   "firstTs": 1796268225,
+   "lastSeenTs": 1796268225,
    "status": "open",
    "result": ""
   }
  },
- "updatedTs": 1796266164,
- "updatedAt": "Wed Dec 2 · 6:49 PM PT"
+ "updatedTs": 1796268225,
+ "updatedAt": "Wed Dec 2 · 7:23 PM PT"
 }

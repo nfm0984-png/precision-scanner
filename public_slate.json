@@ -1,7 +1,7 @@
 {
  "source": "precision",
- "ts": 1796266164,
- "updatedAt": "Wed Dec 2 · 6:49 PM PT",
+ "ts": 1796268225,
+ "updatedAt": "Wed Dec 2 · 7:23 PM PT",
  "picks": [
   {
    "ticker": "KXNBATOTAL-26DEC02MINLAC-217",
@@ -11,9 +11,48 @@
    "startTs": 1796268600,
    "lane": "e-lead",
    "verdict": "STRONG",
-   "price": 0.41,
+   "price": 0.4,
    "maxPay": 0.58,
    "url": "https://kalshi.com/markets/kxnbatotal/nba-total/kxnbatotal-26dec02minlac",
+   "combo": false
+  },
+  {
+   "ticker": "KXCOPADELREYTOTAL-26DEC03PASSEV-3",
+   "yesNo": "Yes",
+   "side": "YES · Over 2.5 goals scored",
+   "game": "CD Atlético Paso vs Sevilla FC - More Markets",
+   "startTs": 1796320800,
+   "lane": "p-soccer",
+   "verdict": "STRONG",
+   "price": 0.67,
+   "maxPay": 0.71,
+   "url": "https://kalshi.com/markets/kxcopadelreytotal/copa-del-rey-total/kxcopadelreytotal-26dec03passev",
+   "combo": false
+  },
+  {
+   "ticker": "KXVALORANTGAME-26DEC031330CGNMIR-CGN",
+   "yesNo": "Yes",
+   "side": "YES · CGN Esports",
+   "game": "MIR vs CGN Esports",
+   "startTs": 1796322600,
+   "lane": "e-lead",
+   "verdict": "GOOD",
+   "price": 0.72,
+   "maxPay": 0.79,
+   "url": "https://kalshi.com/markets/kxvalorantgame/valorant-game-winner/kxvalorantgame-26dec031330cgnmir",
+   "combo": false
+  },
+  {
+   "ticker": "KXCS2GAME-26DEC030630NIPAUR-AUR",
+   "yesNo": "Yes",
+   "side": "YES · Aurora Gaming",
+   "game": "Counter-Strike: Aurora Gaming vs NIP",
+   "startTs": 1796297400,
+   "lane": "e-lead",
+   "verdict": "LEAN",
+   "price": 0.57,
+   "maxPay": 0.63,
+   "url": "https://kalshi.com/markets/kxcs2game/counter-strike-2-game/kxcs2game-26dec030630nipaur",
    "combo": false
   },
   {
