@@ -1,7 +1,7 @@
 {
  "source": "precision",
- "ts": 1796339379,
- "updatedAt": "Thu Dec 3 · 3:09 PM PT",
+ "ts": 1796342336,
+ "updatedAt": "Thu Dec 3 · 3:58 PM PT",
  "picks": [
   {
    "ticker": "KXNFLTOTAL-26DEC03KCLAR-45",
@@ -17,19 +17,6 @@
    "combo": false
   },
   {
-   "ticker": "KXNFLSPREAD-26DEC03KCLAR-KC2",
-   "yesNo": "No",
-   "side": "NO · Kansas City wins by over 1.5 points",
-   "game": "Los Angeles Rams vs Kansas City Chiefs",
-   "startTs": 1796346900,
-   "lane": "e-lead",
-   "verdict": "LEAN",
-   "price": 0.53,
-   "maxPay": 0.57,
-   "url": "https://kalshi.com/markets/kxnflspread/pro-football-spread/kxnflspread-26dec03kclar",
-   "combo": false
-  },
-  {
    "ticker": "KXCS2GAME-26DEC040130LGCG2-G2",
    "yesNo": "Yes",
    "side": "YES · G2",
@@ -37,7 +24,7 @@
    "startTs": 1796365800,
    "lane": "p-one",
    "verdict": "LEAN",
-   "price": 0.61,
+   "price": 0.6,
    "maxPay": 0.68,
    "url": "https://kalshi.com/markets/kxcs2game/counter-strike-2-game/kxcs2game-26dec040130lgcg2",
    "combo": false
