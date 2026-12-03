@@ -548,8 +548,9 @@
    "startTs": 1796256000,
    "firstTs": 1796237928,
    "lastSeenTs": 1796251931,
-   "status": "open",
-   "result": ""
+   "status": "loss",
+   "result": "L",
+   "gradedTs": 1796266164
   },
   "2026-12-02|KXNBASPREAD-26DEC02MEMDET-DET5|NO": {
    "ticker": "KXNBASPREAD-26DEC02MEMDET-DET5",
@@ -573,8 +574,9 @@
    "startTs": 1796256000,
    "firstTs": 1796237928,
    "lastSeenTs": 1796249090,
-   "status": "open",
-   "result": ""
+   "status": "loss",
+   "result": "L",
+   "gradedTs": 1796266164
   },
   "2026-12-02|KXEPLTOTAL-26DEC02BREARS-3|YES": {
    "ticker": "KXEPLTOTAL-26DEC02BREARS-3",
@@ -624,7 +626,7 @@
    "pro": "OK",
    "startTs": 1796268600,
    "firstTs": 1796250946,
-   "lastSeenTs": 1796265026,
+   "lastSeenTs": 1796266164,
    "status": "open",
    "result": ""
   },
@@ -649,11 +651,11 @@
    "pro": "OK",
    "startTs": 1796268600,
    "firstTs": 1796250946,
-   "lastSeenTs": 1796265026,
+   "lastSeenTs": 1796266164,
    "status": "open",
    "result": ""
   }
  },
- "updatedTs": 1796265026,
- "updatedAt": "Wed Dec 2 · 6:30 PM PT"
+ "updatedTs": 1796266164,
+ "updatedAt": "Wed Dec 2 · 6:49 PM PT"
 }
