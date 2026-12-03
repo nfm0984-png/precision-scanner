@@ -67,6 +67,8 @@ jobs:
         env:
           KALSHI_SCANNER_PASSCODE: ${{ secrets.KALSHI_SCANNER_PASSCODE }}
           ORCA_API_KEY: ${{ secrets.ORCA_API_KEY }}
+          # Display-only notes. Shared daily guard in lib/polywhaler.py (Noel: under 5,000/day across both scanners).
+          POLYWHALER_API_KEY: ${{ secrets.POLYWHALER_API_KEY }}
         run: |
           pip install -q cryptography
           python3 scan.py

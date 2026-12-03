@@ -21,7 +21,11 @@ from zoneinfo import ZoneInfo
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, ROOT)
+os.environ.setdefault("POLYWHALER_CACHE_DIR", os.path.join(ROOT, ".cache"))
+os.environ.setdefault("POLYWHALER_RUN_MAX", "16")
+os.environ.setdefault("POLYWHALER_DAILY_BUDGET", "300")
 from lib import rules, orca, procheck, kalshi, extras, form, elite  # noqa: E402
+from lib import notes as display_notes  # noqa: E402
 
 PT = ZoneInfo("America/Los_Angeles")
 DOCS, DATA = os.path.join(ROOT, "docs"), os.path.join(ROOT, "data")
@@ -906,6 +910,20 @@ def main():
     write_json(RECORD_PATH, rec)
     orca.save()
 
+    # display-only notes (Dec 3): Smart Money score, capper rings, screener finds, price check, Kalshi big money.
+    # Runs after ranking and the ledger, so it cannot change which picks show or their order.
+    tracked_w = {(x.get("wallet") or "").lower() for x in ((P.get("capperHistory") or {}).get("cappers") or [])}
+    tracked_w |= {(x.get("wallet") or "").lower() for x in ((P.get("topCappers") or {}).get("cappers") or [])}
+    tracked_w.discard("")
+    try:
+        page_notes = display_notes.annotate(picks + deck, tracked_w)
+    except Exception as e:  # noqa: BLE001  notes must never break a scan
+        import traceback
+        traceback.print_exc()
+        page_notes = {"notesError": type(e).__name__}
+    orca.save()
+    print("notes", json.dumps({k: v for k, v in page_notes.items() if k in ("notesStats", "polywhaler", "notesError")}),
+          "tape", len((page_notes.get("kalshiTape") or {}).get("rows") or []), "finds", len(page_notes.get("screenerFinds") or []))
     pmk = kalshi.markets([r["ticker"] for r in rec["picks"].values() if r.get("status") == "open"])
     tmap_cid = {(cid, side): (tk, yn) for (tk, yn), (cid, side) in tmap.items()}
     rank = 0
@@ -964,6 +982,8 @@ def main():
                  "errors": orca.STATS["errors"][:10], "endpoints": orca.STATS["endpoints"], "smTrackSports": sports_pct,
                  "smTrack": {"lean": track.get("lean"), "against": track.get("against_price")},
                  "alertSummary": {k: (feeds.get("alertSummary") or {}).get(k) for k in ("total_alerts", "total_volume")}},
+        "kalshiTape": page_notes.get("kalshiTape"), "screenerFinds": page_notes.get("screenerFinds"),
+        "notesStats": page_notes.get("notesStats"), "polywhaler": page_notes.get("polywhaler"),
         "rules": {"minStake": rules.MIN_STAKE_USD, "maxSlip": rules.MAX_SLIP, "maxPrice": rules.MAX_PRICE, "horizon": rules.HORIZON_DAYS},
     }
     write_json(os.path.join(DOCS, "data.json"), encrypt(dash, gate, pw), compact=True)
