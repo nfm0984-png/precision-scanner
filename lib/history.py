@@ -120,3 +120,15 @@ def apply(dash, name_wallet):
             stats["backfilled"] += 1
     stats["shortNames"] = stats["shortNames"][:30]
     return stats
+
+
+def probe(capper_rows):
+    """One-wallet self-check of the OrcaLayer field names: a tracked capper whose ledger strip is short. Not displayed."""
+    if not orca.available():
+        return None
+    for c in capper_rows:
+        have = len("".join(ch for ch in str((c.get("last20") or {}).get("dots") or "").upper() if ch in "WLP"))
+        if have < 20 and c.get("wallet"):
+            dots, pnl, total = fetch(c["wallet"])
+            return {"name": c.get("name"), "ledger": have, "orca": len(dots), "orcaSettledSports500": total}
+    return None

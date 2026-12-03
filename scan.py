@@ -1008,6 +1008,7 @@ def main():
                 if x.get("wallet") and x.get("name"):
                     nw[str(x["name"]).lower()] = x["wallet"]
         dash["last20Fill"] = history.apply(dash, nw)
+        dash["last20Fill"]["probe"] = history.probe(sorted(((P.get("capperHistory") or {}).get("cappers") or []), key=lambda c: -(c.get("n") or 0)))
         print("last20 fill", json.dumps({k: v for k, v in dash["last20Fill"].items() if k != "shortNames"}), dash["last20Fill"]["shortNames"][:12])
     except Exception as e:  # noqa: BLE001
         print("last20 fill error", type(e).__name__)
