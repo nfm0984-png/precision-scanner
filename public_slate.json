@@ -1,7 +1,7 @@
 {
  "source": "precision",
- "ts": 1796251931,
- "updatedAt": "Wed Dec 2 · 2:52 PM PT",
+ "ts": 1796256195,
+ "updatedAt": "Wed Dec 2 · 4:03 PM PT",
  "picks": [
   {
    "ticker": "KXNBATOTAL-26DEC02MINLAC-217",
@@ -11,7 +11,7 @@
    "startTs": 1796268600,
    "lane": "p-one",
    "verdict": "STRONG",
-   "price": 0.52,
+   "price": 0.51,
    "maxPay": 0.58,
    "url": "https://kalshi.com/markets/kxnbatotal/nba-total/kxnbatotal-26dec02minlac",
    "combo": false
@@ -24,22 +24,9 @@
    "startTs": 1796268600,
    "lane": "p-one",
    "verdict": "STRONG",
-   "price": 0.52,
+   "price": 0.51,
    "maxPay": 0.57,
    "url": "https://kalshi.com/markets/kxnbaspread/nba-spread/kxnbaspread-26dec02minlac",
-   "combo": false
-  },
-  {
-   "ticker": "KXNBAGAME-26DEC02MEMDET-MEM",
-   "yesNo": "Yes",
-   "side": "YES · Memphis",
-   "game": "Detroit Pistons vs Memphis Grizzlies",
-   "startTs": 1796256000,
-   "lane": "e-lead",
-   "verdict": "LEAN",
-   "price": 0.42,
-   "maxPay": 0.47,
-   "url": "https://kalshi.com/markets/kxnbagame/nba-game/kxnbagame-26dec02memdet",
    "combo": false
   }
  ]
