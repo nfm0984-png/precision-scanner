@@ -680,8 +680,9 @@
    "startTs": 1796320800,
    "firstTs": 1796268225,
    "lastSeenTs": 1796319548,
-   "status": "open",
-   "result": ""
+   "status": "win",
+   "result": "W",
+   "gradedTs": 1796323936
   },
   "2026-12-03|KXVALORANTGAME-26DEC031330CGNMIR-CGN|YES": {
    "ticker": "KXVALORANTGAME-26DEC031330CGNMIR-CGN",
@@ -781,7 +782,7 @@
    "pro": "OK",
    "startTs": 1796344200,
    "firstTs": 1796315640,
-   "lastSeenTs": 1796321560,
+   "lastSeenTs": 1796323936,
    "status": "open",
    "result": ""
   },
@@ -831,7 +832,7 @@
    "pro": "OK",
    "startTs": 1796346900,
    "firstTs": 1796319173,
-   "lastSeenTs": 1796321560,
+   "lastSeenTs": 1796323936,
    "status": "open",
    "result": ""
   },
@@ -856,11 +857,36 @@
    "pro": "CAUTION",
    "startTs": 1796346900,
    "firstTs": 1796319173,
-   "lastSeenTs": 1796321560,
+   "lastSeenTs": 1796323936,
+   "status": "open",
+   "result": ""
+  },
+  "2026-12-03|KXNHLSPREAD-26DEC03NJOTT-OTT2|NO": {
+   "ticker": "KXNHLSPREAD-26DEC03NJOTT-OTT2",
+   "side": "NO",
+   "label": "Ottawa wins by over 1.5 goals — NO · Ottawa wins by over 1.5 goals",
+   "game": "Devils vs. Senators",
+   "league": "NHL",
+   "sport": "NHL",
+   "lane": "e-lead",
+   "lanes": [
+    "e-lead"
+   ],
+   "combo": false,
+   "legs": 0,
+   "price": 0.66,
+   "band": "55–69¢",
+   "agree": 1,
+   "verdict": "LEAN",
+   "tier": "building",
+   "pro": "OK",
+   "startTs": 1796342400,
+   "firstTs": 1796323936,
+   "lastSeenTs": 1796323936,
    "status": "open",
    "result": ""
   }
  },
- "updatedTs": 1796321560,
- "updatedAt": "Thu Dec 3 · 10:12 AM PT"
+ "updatedTs": 1796323936,
+ "updatedAt": "Thu Dec 3 · 10:52 AM PT"
 }

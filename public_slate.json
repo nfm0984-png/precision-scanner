@@ -1,7 +1,7 @@
 {
  "source": "precision",
- "ts": 1796321560,
- "updatedAt": "Thu Dec 3 · 10:12 AM PT",
+ "ts": 1796323936,
+ "updatedAt": "Thu Dec 3 · 10:52 AM PT",
  "picks": [
   {
    "ticker": "KXNFLTOTAL-26DEC03KCLAR-45",
@@ -30,16 +30,16 @@
    "combo": false
   },
   {
-   "ticker": "KXVALORANTGAME-26DEC031330CGNMIR-CGN",
-   "yesNo": "Yes",
-   "side": "YES · CGN Esports",
-   "game": "MIR vs CGN Esports",
-   "startTs": 1796322600,
+   "ticker": "KXNHLSPREAD-26DEC03NJOTT-OTT2",
+   "yesNo": "No",
+   "side": "NO · Ottawa wins by over 1.5 goals",
+   "game": "Devils vs. Senators",
+   "startTs": 1796342400,
    "lane": "e-lead",
    "verdict": "LEAN",
-   "price": 0.7,
-   "maxPay": 0.79,
-   "url": "https://kalshi.com/markets/kxvalorantgame/valorant-game-winner/kxvalorantgame-26dec031330cgnmir",
+   "price": 0.66,
+   "maxPay": 0.72,
+   "url": "https://kalshi.com/markets/kxnhlspread/nhl-spread/kxnhlspread-26dec03njott",
    "combo": false
   },
   {
