@@ -1,7 +1,7 @@
 {
  "source": "precision",
- "ts": 1796283209,
- "updatedAt": "Wed Dec 2 · 11:33 PM PT",
+ "ts": 1796307080,
+ "updatedAt": "Thu Dec 3 · 6:11 AM PT",
  "picks": [
   {
    "ticker": "KXCOPADELREYTOTAL-26DEC03PASSEV-3",
@@ -11,7 +11,7 @@
    "startTs": 1796320800,
    "lane": "p-soccer",
    "verdict": "STRONG",
-   "price": 0.67,
+   "price": 0.68,
    "maxPay": 0.71,
    "url": "https://kalshi.com/markets/kxcopadelreytotal/copa-del-rey-total/kxcopadelreytotal-26dec03passev",
    "combo": false
@@ -27,19 +27,6 @@
    "price": 0.72,
    "maxPay": 0.79,
    "url": "https://kalshi.com/markets/kxvalorantgame/valorant-game-winner/kxvalorantgame-26dec031330cgnmir",
-   "combo": false
-  },
-  {
-   "ticker": "KXCS2GAME-26DEC030630NIPAUR-AUR",
-   "yesNo": "Yes",
-   "side": "YES · Aurora Gaming",
-   "game": "Counter-Strike: Aurora Gaming vs NIP",
-   "startTs": 1796297400,
-   "lane": "e-lead",
-   "verdict": "LEAN",
-   "price": 0.57,
-   "maxPay": 0.63,
-   "url": "https://kalshi.com/markets/kxcs2game/counter-strike-2-game/kxcs2game-26dec030630nipaur",
    "combo": false
   }
  ]

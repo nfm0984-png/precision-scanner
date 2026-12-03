@@ -679,7 +679,7 @@
    "pro": "OK",
    "startTs": 1796320800,
    "firstTs": 1796268225,
-   "lastSeenTs": 1796283209,
+   "lastSeenTs": 1796307080,
    "status": "open",
    "result": ""
   },
@@ -704,7 +704,7 @@
    "pro": "OK",
    "startTs": 1796322600,
    "firstTs": 1796268225,
-   "lastSeenTs": 1796283209,
+   "lastSeenTs": 1796307080,
    "status": "open",
    "result": ""
   },
@@ -755,10 +755,11 @@
    "startTs": 1796279400,
    "firstTs": 1796273049,
    "lastSeenTs": 1796278842,
-   "status": "open",
-   "result": ""
+   "status": "win",
+   "result": "W",
+   "gradedTs": 1796307080
   }
  },
- "updatedTs": 1796283209,
- "updatedAt": "Wed Dec 2 · 11:33 PM PT"
+ "updatedTs": 1796307080,
+ "updatedAt": "Thu Dec 3 · 6:11 AM PT"
 }
