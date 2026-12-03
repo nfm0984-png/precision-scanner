@@ -1,7 +1,7 @@
 {
  "source": "precision",
- "ts": 1796323936,
- "updatedAt": "Thu Dec 3 · 10:52 AM PT",
+ "ts": 1796324754,
+ "updatedAt": "Thu Dec 3 · 11:05 AM PT",
  "picks": [
   {
    "ticker": "KXNFLTOTAL-26DEC03KCLAR-45",
@@ -50,7 +50,7 @@
    "startTs": 1796346900,
    "lane": "e-lead",
    "verdict": "LEAN",
-   "price": 0.48,
+   "price": 0.49,
    "maxPay": 0.53,
    "url": "https://kalshi.com/markets/kxnflgame/nfl-game/kxnflgame-26dec03kclar",
    "combo": false
