@@ -679,7 +679,7 @@
    "pro": "OK",
    "startTs": 1796320800,
    "firstTs": 1796268225,
-   "lastSeenTs": 1796314255,
+   "lastSeenTs": 1796315640,
    "status": "open",
    "result": ""
   },
@@ -704,7 +704,7 @@
    "pro": "OK",
    "startTs": 1796322600,
    "firstTs": 1796268225,
-   "lastSeenTs": 1796314255,
+   "lastSeenTs": 1796315640,
    "status": "open",
    "result": ""
   },
@@ -758,8 +758,33 @@
    "status": "win",
    "result": "W",
    "gradedTs": 1796307080
+  },
+  "2026-12-03|KXNBASPREAD-26DEC03WASMIA-MIA11|YES": {
+   "ticker": "KXNBASPREAD-26DEC03WASMIA-MIA11",
+   "side": "YES",
+   "label": "Miami wins by over 10.5 points — YES · Miami wins by over 10.5 points",
+   "game": "Miami Heat vs Washington Wizards",
+   "league": "NBA",
+   "sport": "NBA",
+   "lane": "p-one",
+   "lanes": [
+    "p-one"
+   ],
+   "combo": false,
+   "legs": 0,
+   "price": 0.5,
+   "band": "40–54¢",
+   "agree": 1,
+   "verdict": "STRONG",
+   "tier": "proven",
+   "pro": "OK",
+   "startTs": 1796344200,
+   "firstTs": 1796315640,
+   "lastSeenTs": 1796315640,
+   "status": "open",
+   "result": ""
   }
  },
- "updatedTs": 1796314255,
- "updatedAt": "Thu Dec 3 · 8:10 AM PT"
+ "updatedTs": 1796315640,
+ "updatedAt": "Thu Dec 3 · 8:34 AM PT"
 }

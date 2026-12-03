@@ -1,19 +1,32 @@
 {
  "source": "precision",
- "ts": 1796314255,
- "updatedAt": "Thu Dec 3 · 8:10 AM PT",
+ "ts": 1796315640,
+ "updatedAt": "Thu Dec 3 · 8:34 AM PT",
  "picks": [
   {
    "ticker": "KXCOPADELREYTOTAL-26DEC03PASSEV-3",
    "yesNo": "Yes",
    "side": "YES · Over 2.5 goals scored",
-   "game": "CD Atlético Paso vs Sevilla FC - More Markets",
+   "game": "CD Atlético Paso vs. Sevilla FC - More Markets",
    "startTs": 1796320800,
    "lane": "p-proven",
    "verdict": "STRONG",
    "price": 0.7,
    "maxPay": 0.71,
    "url": "https://kalshi.com/markets/kxcopadelreytotal/copa-del-rey-total/kxcopadelreytotal-26dec03passev",
+   "combo": false
+  },
+  {
+   "ticker": "KXNBASPREAD-26DEC03WASMIA-MIA11",
+   "yesNo": "Yes",
+   "side": "YES · Miami wins by over 10.5 points",
+   "game": "Miami Heat vs Washington Wizards",
+   "startTs": 1796344200,
+   "lane": "p-one",
+   "verdict": "STRONG",
+   "price": 0.5,
+   "maxPay": 0.56,
+   "url": "https://kalshi.com/markets/kxnbaspread/nba-spread/kxnbaspread-26dec03wasmia",
    "combo": false
   },
   {
