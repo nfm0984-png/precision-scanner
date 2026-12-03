@@ -1,7 +1,7 @@
 {
  "source": "precision",
- "ts": 1796307080,
- "updatedAt": "Thu Dec 3 · 6:11 AM PT",
+ "ts": 1796312324,
+ "updatedAt": "Thu Dec 3 · 7:38 AM PT",
  "picks": [
   {
    "ticker": "KXCOPADELREYTOTAL-26DEC03PASSEV-3",
@@ -9,7 +9,7 @@
    "side": "YES · Over 2.5 goals scored",
    "game": "CD Atlético Paso vs Sevilla FC - More Markets",
    "startTs": 1796320800,
-   "lane": "p-soccer",
+   "lane": "p-proven",
    "verdict": "STRONG",
    "price": 0.68,
    "maxPay": 0.71,
