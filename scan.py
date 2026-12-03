@@ -593,6 +593,7 @@ def main():
         kd.setdefault("last20", {})
     capper_form = form.merge(form.poly_seq(P), form.kalshi_seq(kd.get("scanner_record"), kd.get("trial_picks"), extras=kd.get("last20")))
     kmed = form.kalshi_medians(kd.get("bet_size_history"))
+    kform = {(c.get("nickname") or "").lower(): c["form20"] for c in (K.get("cappers") or []) if (c.get("form20") or {}).get("dots")}
     print("feeds loaded", int(time.time()) - now, "s")
     cands = kalshi_candidates(K) + poly_candidates(P)
     # display-only: who is on the opposite side of each contract (real backers from either scanner)
@@ -635,6 +636,10 @@ def main():
         for x in c.get("people") or []:
             nm = (x.get("name") or "").lower()
             x["dots"] = capper_form.get(nm) or capper_form.get((x.get("wallet") or "").lower()) or x.get("dots") or ""
+            kf = kform.get(x.get("kname") or "")
+            if kf:  # Kalshi Scanner real last-20 settled bets (display only; elite inputs above are untouched)
+                x["dots"] = kf["dots"][-20:]
+                x["fpnl"], x["fset"] = kf.get("pnl"), kf.get("settled") or len(kf["dots"])
             if not x.get("med") and x.get("kname"):
                 x["med"] = kmed.get(x["kname"])
     tmap = poly_ticker_map(P)
@@ -739,7 +744,7 @@ def main():
                           "capRoi": c.get("capRoi"), "startTs": c.get("startTs"), "start": pt(c.get("startTs")), "golden": c.get("source") == "poly-proven",
                           "provenVerdict": c.get("provenVerdict"), "what": what, "why": why, "url": c.get("url"), "combo": bool(c.get("combo")),
                           "names": (c.get("cappers") or [])[:3],
-                          "who": [{k: x.get(k) for k in ("name", "stake", "med", "dots", "eliteTier", "q")} for x in ordered_people(c)[:8]],
+                          "who": [{k: x.get(k) for k in ("name", "stake", "med", "dots", "fpnl", "fset", "eliteTier", "q")} for x in ordered_people(c)[:8]],
                           "coldNotes": [{"name": x.get("name"), "why": x.get("eliteWhy")} for x in c.get("coldNotes") or []][:4],
                           "sportT": sport_of(c), "srcSport": c.get("sport"), "matchupFull": matchup_of(c)[0], "matchupSrc": matchup_of(c)[1]})
     for c in cands:

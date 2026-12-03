@@ -29,11 +29,16 @@
       return '<li><span class="i ' + k + '">' + s + "</span><span>" + esc(i.t) + "</span></li>";
     }).join("") + "</ul></details>";
   }
-  function dotsRow(d, none) {
-    d = String(d || "").replace(/[^WLP]/g, "").slice(-10);
+  function dotsRow(d, none, x) {
+    var real = x && x.fpnl != null && x.fset != null;  // Kalshi Scanner real last-20 settled bets
+    d = String(d || "").replace(/[^WLP]/g, "").slice(real ? -20 : -10);
     if (!d) return none ? '<div class="dots"><span class="dcap">No history yet</span></div>' : "";
     var w = (d.match(/W/g) || []).length, l = (d.match(/L/g) || []).length, cap = "Last " + d.length + ": " + w + "-" + l;
-    return '<div class="dots" title="' + cap + ' (oldest → newest)">' + d.split("").map(function (ch) { return '<i class="dot ' + (ch === "W" ? "w" : ch === "L" ? "l" : "p") + '"></i>'; }).join("") + '<span class="dcap">' + cap + "</span></div>";
+    if (real) {
+      var pn = x.fpnl, ab = Math.abs(pn), k = ab >= 1e6 ? (ab / 1e6).toFixed(2) + "M" : ab >= 1e4 ? (ab / 1e3).toFixed(1) + "k" : Math.round(ab).toLocaleString();
+      cap = (x.fset >= 20 ? "Last 20" : "Last " + x.fset + " of 20") + ": " + w + "W-" + l + "L · " + (pn >= 0 ? "+$" : "-$") + k;
+    }
+    return '<div class="dots" title="' + cap + ' (oldest → newest; newest ringed)">' + d.split("").map(function (ch, i) { return '<i class="dot ' + (ch === "W" ? "w" : ch === "L" ? "l" : "p") + (i === d.length - 1 ? " newest" : "") + '"></i>'; }).join("") + '<span class="dcap">' + cap + "</span></div>";
   }
   var EMO = [[/NBA|NCAAB|WNBA|Basketball/i, "🏀"], [/NFL|NCAAF|CFB|Football/i, "🏈"], [/NHL|Hockey/i, "🏒"], [/Soccer/i, "⚽"], [/MLB|Baseball/i, "⚾"],
     [/Tennis/i, "🎾"], [/UFC|MMA|Boxing/i, "🥊"], [/Esports/i, "🎮"], [/Golf|PGA/i, "⛳"]];
@@ -70,7 +75,7 @@
     return "";
   }
   function capRow(x, lead, i) {
-    return '<div class="frow' + (lead ? " leadrow" : "") + '"><div class="fline">' + amt(x, lead) + sizeTag(x) + '</div><div class="fname">' + esc(x.name) + roleChip(x, i || 0) + "</div>" + dotsRow(x.dots || formOf(x.name), true) + recLine(x) + "</div>";
+    return '<div class="frow' + (lead ? " leadrow" : "") + '"><div class="fline">' + amt(x, lead) + sizeTag(x) + '</div><div class="fname">' + esc(x.name) + roleChip(x, i || 0) + "</div>" + dotsRow(x.dots || formOf(x.name), true, x) + recLine(x) + "</div>";
   }
   function sumStake(p) { return p.reduce(function (a, x) { return a + (x.stake > 0 ? x.stake : 0); }, 0); }
   function coldLine(cold) {
@@ -90,7 +95,7 @@
     if (opp.length) {
       var ot = sumStake(opp);
       h += '<details class="opp"><summary>Other side: ' + opp.length + " capper" + (opp.length > 1 ? "s" : "") + (ot > 0 ? " · " + money(ot) : "") + "</summary>" +
-        opp.map(function (x) { return '<div class="orow"><div class="fline"><span class="fname">' + esc(x.name) + "</span> " + (x.stake > 0 ? "<b>" + money(x.stake) + "</b>" : '<span class="na">amount not public</span>') + sizeTag(x) + "</div>" + dotsRow(x.dots || formOf(x.name), true) + "</div>"; }).join("") + "</details>";
+        opp.map(function (x) { return '<div class="orow"><div class="fline"><span class="fname">' + esc(x.name) + "</span> " + (x.stake > 0 ? "<b>" + money(x.stake) + "</b>" : '<span class="na">amount not public</span>') + sizeTag(x) + "</div>" + dotsRow(x.dots || formOf(x.name), true, x) + "</div>"; }).join("") + "</details>";
     }
     return h + "</div>";
   }

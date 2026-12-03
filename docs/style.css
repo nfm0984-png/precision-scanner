@@ -80,6 +80,7 @@ table.t td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
 .dots{display:flex;align-items:center;flex-wrap:wrap;gap:3px;margin:2px 0}
 .dot{width:9px;height:9px;flex:none;border-radius:50%;display:inline-block;background:#6b7280}
 .dot.w{background:#2EE6A0}.dot.l{background:#FF5A5A}
+.dot.newest{outline:2px solid #e5e7eb;outline-offset:1px}
 .dcap{font-size:11px;color:var(--mut,#9ca3af);margin-left:6px;white-space:nowrap}
 .sz{display:inline-block;font-size:11px;font-weight:700;padding:1px 7px;border-radius:999px;margin-left:4px;vertical-align:1px}
 .sz.big{background:#FF5A5A;color:#fff}.sz.avg{background:#FFD43B;color:#3A2A00}.sz.fun{background:#3B9BFF;color:#fff}
