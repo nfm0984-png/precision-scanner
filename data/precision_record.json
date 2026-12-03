@@ -677,7 +677,7 @@
    "pro": "OK",
    "startTs": 1796320800,
    "firstTs": 1796268225,
-   "lastSeenTs": 1796269829,
+   "lastSeenTs": 1796273049,
    "status": "open",
    "result": ""
   },
@@ -697,12 +697,12 @@
    "price": 0.72,
    "band": "70–79¢",
    "agree": 1,
-   "verdict": "GOOD",
+   "verdict": "LEAN",
    "tier": "proven",
    "pro": "OK",
    "startTs": 1796322600,
    "firstTs": 1796268225,
-   "lastSeenTs": 1796269829,
+   "lastSeenTs": 1796273049,
    "status": "open",
    "result": ""
   },
@@ -730,8 +730,33 @@
    "lastSeenTs": 1796269829,
    "status": "open",
    "result": ""
+  },
+  "2026-12-02|KXCS2GAME-26DEC030130LGCBB-LGC|YES": {
+   "ticker": "KXCS2GAME-26DEC030130LGCBB-LGC",
+   "side": "YES",
+   "label": "Legacy wins — YES · Legacy",
+   "game": "Counter-Strike: BetBoom Team vs Legacy",
+   "league": "CS2",
+   "sport": "Esports",
+   "lane": "e-lead",
+   "lanes": [
+    "e-lead"
+   ],
+   "combo": false,
+   "legs": 0,
+   "price": 0.4,
+   "band": "40–54¢",
+   "agree": 2,
+   "verdict": "LEAN",
+   "tier": "proven",
+   "pro": "OK",
+   "startTs": 1796279400,
+   "firstTs": 1796273049,
+   "lastSeenTs": 1796273049,
+   "status": "open",
+   "result": ""
   }
  },
- "updatedTs": 1796269829,
- "updatedAt": "Wed Dec 2 · 7:50 PM PT"
+ "updatedTs": 1796273049,
+ "updatedAt": "Wed Dec 2 · 8:44 PM PT"
 }
