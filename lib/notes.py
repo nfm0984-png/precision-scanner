@@ -25,6 +25,121 @@ def f(x):
         return None
 
 
+# Usual-stake vs this bet (display only). Median of that wallet's other $10k+ Kalshi
+# sports fills already in the Polywhaler tape cache. No extra API calls.
+# 🔥 at 3x+ and 🎈 at 0.5x or less, same thresholds as the Polymarket scanner.
+USUAL_MIN_N = 3
+USUAL_HIGH_X = 3.0
+USUAL_FUN_X = 0.5
+
+
+def _median(xs):
+    if not xs:
+        return None
+    ys = sorted(xs)
+    n = len(ys)
+    mid = n // 2
+    return float(ys[mid]) if n % 2 else (float(ys[mid - 1]) + float(ys[mid])) / 2.0
+
+
+def trader_ids(r):
+    """Stable ids for a tape row: kalshiId first, then each displayed name."""
+    ids = []
+    kid = str(r.get("kalshiId") or "").strip().lower()
+    if kid:
+        ids.append(kid)
+    # Merged rows may list more than one name; keep each, skip empties.
+    for part in str(r.get("trader") or "").split(","):
+        n = part.strip().lower()
+        if n and n not in ids:
+            ids.append(n)
+    return ids
+
+
+def _bet_key(r, tid):
+    return (tid, r.get("ticker"), str(r.get("side") or "").upper(), str(r.get("outcome") or "").lower())
+
+
+def merge_usual_bets(fills):
+    """Sum fills on the same market+side+outcome per trader. Returns {tid: [(bet_key, usd), ...]}."""
+    acc = {}
+    owners = {}
+    for r in fills or []:
+        ids = trader_ids(r)
+        if not ids:
+            continue
+        try:
+            usd = float(r.get("usd") or 0)
+        except (TypeError, ValueError):
+            usd = 0.0
+        if usd <= 0:
+            continue
+        primary = ids[0]
+        k = _bet_key(r, primary)
+        acc[k] = acc.get(k, 0.0) + usd
+        owners.setdefault(k, set()).update(ids)
+    by = {}
+    for k, usd in acc.items():
+        item = (k, usd)
+        for tid in owners.get(k) or [k[0]]:
+            by.setdefault(tid, []).append(item)
+    return by
+
+
+def usual_for(row, by=None, fills=None):
+    """Compare this row's (merged) stake to the wallet's median other bet.
+
+    Needs USUAL_MIN_N other bets. Otherwise tag='new' (new wallet / not enough history).
+    Display only — never used to rank or hide a pick.
+    """
+    if by is None:
+        by = merge_usual_bets(fills or [])
+    ids = trader_ids(row)
+    # A merged row that mixes two wallets has no single usual stake.
+    if len([p for p in str(row.get("trader") or "").split(",") if p.strip()]) > 1:
+        return {"med": None, "medN": 0, "mult": None, "tag": "new"}
+    others, seen = [], set()
+    for tid in ids:
+        for k, usd in by.get(tid) or []:
+            same = (k[1] == row.get("ticker")
+                    and str(k[2] or "").upper() == str(row.get("side") or "").upper()
+                    and str(k[3] or "").lower() == str(row.get("outcome") or "").lower())
+            if same or k in seen:
+                seen.add(k)
+                continue
+            seen.add(k)
+            others.append(usd)
+    n = len(others)
+    try:
+        stake = float(row.get("usd") or 0)
+    except (TypeError, ValueError):
+        stake = 0.0
+    if n < USUAL_MIN_N or stake <= 0:
+        return {"med": None, "medN": n, "mult": None, "tag": "new"}
+    med = _median(others)
+    if not med or med <= 0:
+        return {"med": None, "medN": n, "mult": None, "tag": "new"}
+    if stake >= USUAL_HIGH_X * med - 1e-9:
+        tag = "high"
+    elif stake <= USUAL_FUN_X * med + 1e-9:
+        tag = "fun"
+    else:
+        tag = "normal"
+    return {"med": int(round(med)), "medN": n, "mult": round(stake / med, 1), "tag": tag}
+
+
+def attach_usual(rows, fills):
+    """Add med/medN/mult/tag to each displayed tape row. Mutates rows, returns them."""
+    by = merge_usual_bets(fills)
+    for r in rows or []:
+        info = usual_for(r, by=by)
+        r["med"] = info["med"]
+        r["medN"] = info["medN"]
+        r["mult"] = info["mult"]
+        r["tag"] = info["tag"]
+    return rows
+
+
 def screener_finds(tracked):
     """OrcaLayer screener (cached 24 h, 1 call a day): proven sports wallets not tracked yet."""
     d = orca.get("/api/v2/business/screener", SCREENER, ttl="copy") or {}
@@ -396,7 +511,9 @@ def annotate(cards, tracked):
         if pc:
             c["xv"] = pc
             hits["price"] += 1
-    tape = clean_tape(pw.kalshi_tape() if pw.available() else {"rows": [], "total": 0, "esportsDropped": 0})
+    raw = pw.kalshi_tape() if pw.available() else {"rows": [], "allFills": [], "total": 0, "esportsDropped": 0}
+    tape = clean_tape(raw)
+    attach_usual(tape.get("rows") or [], raw.get("allFills") or raw.get("rows") or [])
     pw.save()
     return {"kalshiTape": tape, "screenerFinds": finds[:40], "notesStats": dict(hits, walletLookups=lookups),
             "polywhaler": pw.stats()}

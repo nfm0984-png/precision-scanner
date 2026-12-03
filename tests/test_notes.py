@@ -87,5 +87,74 @@ class NotesTest(unittest.TestCase):
         self.assertEqual(rosters._abbr("NBA", "CHI"), "CHI")
 
 
+class UsualStakeTest(unittest.TestCase):
+    def _fills(self, name, bets):
+        # bets: list of (ticker, usd) on BUY/Yes unless a tuple is longer
+        out = []
+        for i, b in enumerate(bets):
+            ticker, usd = b[0], b[1]
+            side, outcome = (b[2], b[3]) if len(b) > 3 else ("BUY", "Yes")
+            out.append({"trader": name, "kalshiId": "id-" + name, "ticker": ticker,
+                        "side": side, "outcome": outcome, "usd": usd})
+        return out
+
+    def test_high_fun_normal_and_new(self):
+        # usual median of 10, 10, 10, 10, 10 = 10; current 30 -> 3.0x 🔥
+        hist = self._fills("hot", [("A", 10), ("B", 10), ("C", 10), ("D", 10), ("E", 10)])
+        row = {"trader": "hot", "kalshiId": "id-hot", "ticker": "F", "side": "BUY", "outcome": "Yes", "usd": 30}
+        info = notes.usual_for(row, fills=hist + [row])
+        self.assertEqual(info["tag"], "high")
+        self.assertEqual(info["mult"], 3.0)
+        self.assertEqual(info["med"], 10)
+        self.assertEqual(info["medN"], 5)
+
+        # 5 vs usual 10 -> 0.5x 🎈
+        row2 = dict(row, ticker="G", usd=5)
+        info = notes.usual_for(row2, fills=hist + [row2])
+        self.assertEqual(info["tag"], "fun")
+        self.assertEqual(info["mult"], 0.5)
+
+        # 15 vs usual 10 -> 1.5x normal
+        row3 = dict(row, ticker="H", usd=15)
+        info = notes.usual_for(row3, fills=hist + [row3])
+        self.assertEqual(info["tag"], "normal")
+        self.assertEqual(info["mult"], 1.5)
+
+        # only two other bets -> new wallet, no guessed multiple
+        thin = self._fills("newish", [("A", 10), ("B", 20)])
+        row4 = {"trader": "newish", "kalshiId": "id-newish", "ticker": "C", "side": "BUY", "outcome": "Yes", "usd": 60}
+        info = notes.usual_for(row4, fills=thin + [row4])
+        self.assertEqual(info["tag"], "new")
+        self.assertIsNone(info["mult"])
+        self.assertEqual(info["medN"], 2)
+
+        # no history at all
+        row5 = {"trader": "first", "ticker": "Z", "side": "BUY", "outcome": "Yes", "usd": 12000}
+        info = notes.usual_for(row5, fills=[row5])
+        self.assertEqual(info["tag"], "new")
+        self.assertEqual(info["medN"], 0)
+        self.assertIsNone(info["mult"])
+
+    def test_merges_fills_and_excludes_current(self):
+        # two fills on the same current market should not inflate usual
+        fills = self._fills("w", [("A", 10), ("B", 10), ("C", 10), ("CUR", 20), ("CUR", 40)])
+        row = {"trader": "w", "kalshiId": "id-w", "ticker": "CUR", "side": "BUY", "outcome": "Yes", "usd": 60}
+        info = notes.usual_for(row, fills=fills)
+        self.assertEqual(info["med"], 10)
+        self.assertEqual(info["medN"], 3)
+        self.assertEqual(info["mult"], 6.0)
+        self.assertEqual(info["tag"], "high")
+
+    def test_attach_usual_writes_fields(self):
+        fills = self._fills("w", [("A", 8), ("B", 10), ("C", 12)])
+        rows = [{"trader": "w", "kalshiId": "id-w", "ticker": "D", "side": "BUY", "outcome": "Yes", "usd": 30},
+                {"trader": "stranger", "ticker": "E", "side": "SELL", "outcome": "No", "usd": 11000}]
+        notes.attach_usual(rows, fills + rows)
+        self.assertEqual(rows[0]["tag"], "high")
+        self.assertEqual(rows[0]["mult"], 3.0)
+        self.assertEqual(rows[1]["tag"], "new")
+        self.assertIsNone(rows[1]["mult"])
+
+
 if __name__ == "__main__":
     unittest.main()

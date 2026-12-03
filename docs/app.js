@@ -240,6 +240,22 @@
     return "<li class=\"" + (done ? "done" : "") + "\">" + (lno ? "🔴" : "🟢") + " <b>" + (lno ? "NO · " : "") + esc(lab) + "</b>" +
       (done ? '<span class="note"> · ' + esc(l.resultLabel || "Finished") + "</span>" : "") + "</li>";
   }
+  function tapeStake(r) {
+    // Display only: size vs this wallet's usual $10k+ Kalshi sports bet (median of other cached fills).
+    var n = r.medN || 0, stake = r.usd || 0, med = r.med, tag = r.tag, mult = r.mult;
+    if (!(med > 0) || tag === "new" || n < 3 || !(stake > 0)) {
+      var why = n > 0 ? ("Only " + n + " other $10k+ bet" + (n === 1 ? "" : "s") + " on file — not enough to judge usual size") : "No other recent $10k+ bets on file for this wallet";
+      return { label: "new wallet", cls: "new", tip: why };
+    }
+    if (mult == null) mult = stake / med;
+    if (!tag) tag = mult >= 3 ? "high" : mult <= 0.5 ? "fun" : "normal";
+    var emo = tag === "high" ? "🔥 " : tag === "fun" ? "🎈 " : "";
+    return {
+      label: emo + Number(mult).toFixed(1) + "x usual bet",
+      cls: tag,
+      tip: money(stake) + " vs usual " + money(med) + " (median of " + n + " recent $10k+ Kalshi sports bets)"
+    };
+  }
   function tapeCard(r, i) {
     var parlay = /^KXMVE/.test(r.ticker || "") || (r.legs || []).length > 1;
     var legsL = parlay ? tapeLegs(r) : [];
@@ -292,7 +308,9 @@
       body = '<div class="mline">' + (r.emoji || sportEmoji(lg)) + " <b>" + esc(lg) + "</b>" + (when ? " · " + esc(when) : "") + "</div>" +
         '<div class="tapetitle">' + esc(mu) + "</div>";
     }
-    var bet = parlay ? "" : (r.bet || r.label || "");
+    var bet = parlay ? "Parlay" : (r.bet || r.label || "");
+    var st = tapeStake(r);
+    var sideBet = (sell ? "SELL " : "BUY ") + (no ? "NO" : "YES") + (bet ? " · " + esc(bet) : "");
     return '<article class="card pick tape" data-tape-row="1">' +
       '<div class="row1"><span class="rank">#' + (i + 1) + "</span>" +
       '<span class="b ' + (sell ? "r" : "g") + '">' + (sell ? "SELL" : "BUY") + "</span>" +
@@ -300,8 +318,7 @@
       (parlay ? '<span class="b v">Parlay · ' + legsL.length + " legs</span>" : "") +
       ((r.fills || 1) > 1 ? '<span class="b n">' + r.fills + " fills</span>" : "") + "</div>" +
       body +
-      '<div class="side ' + (sell ? "no" : "yes") + '">' + (sell ? "SOLD " : "BOUGHT ") + (no ? "NO" : "YES") +
-      (bet ? " · " + esc(bet) : "") + " at " + c100(r.price) + "</div>" +
+      '<div class="side ' + (sell ? "no" : "yes") + '" title="' + esc(st.tip) + '"><div class="stakemain">' + esc(st.label) + '</div><div class="sidesub">' + sideBet + "</div></div>" +
       '<div class="form"><div class="fhead">Kalshi bettor</div><div class="frow leadrow"><div class="fline"><b class="amt lead">' + money(r.usd || 0) + '</b></div><div class="fname">' + esc(r.trader || "Kalshi whale") + (r.kalshiRank ? ' <span class="role oth">Kalshi #' + esc(r.kalshiRank) + "</span>" : "") + "</div></div></div>" +
       '<div class="meta">' + esc(tapeAgo(r.ts)) + " · " + c100(r.price) + " · " + (1 / Math.max(r.price || 1, 0.01)).toFixed(2) + "× payout</div>" +
       '<div class="actions"><a class="btn k" href="' + esc(url) + '" target="_blank" rel="noopener">Open on Kalshi ↗</a></div></article>';

@@ -163,28 +163,46 @@ def is_esports(t):
 
 
 # ------------------------------------------------------------------ 1) Kalshi big money tape
-def kalshi_tape(min_usd=10000, limit=200, hours=24):
-    """Polywhaler Kalshi sports whale fills ($10k+), newest first, esports removed. One call per 25 min at most."""
+def normalize_fill(t):
+    """One Polywhaler Kalshi fill -> tape row. Display / history only."""
+    m = t.get("market") or {}
+    tr = t.get("trader") or {}
+    try:
+        ts = datetime.fromisoformat((t.get("tradedAt") or "").replace("Z", "+00:00")).timestamp()
+    except Exception:
+        ts = None
+    try:
+        usd = round(float(t.get("amountUsd") or 0))
+    except (TypeError, ValueError):
+        usd = 0
+    return {"title": m.get("title"), "ticker": m.get("ticker") or m.get("marketSlug"), "event": m.get("eventSlug"),
+            "side": t.get("side"), "outcome": t.get("outcome"), "usd": usd, "price": t.get("priceProbability"),
+            "ts": ts, "trader": tr.get("name"), "kalshiId": tr.get("kalshiId"),
+            "kalshiRank": tr.get("kalshiRank"), "category": m.get("category")}
+
+
+def kalshi_fills(min_usd=10000, limit=200):
+    """Cached Polywhaler Kalshi $10k+ sports fills, esports removed. Same /v2/trades call as kalshi_tape (no extra request)."""
     d = get("/v2/trades", {"venue": "kalshi", "sports": "only", "minAmount": min_usd, "limit": limit}, ttl="tape") or {}
     rows, dropped = [], 0
-    cutoff = time.time() - hours * 3600
     for t in d.get("data") or []:
         if is_esports(t):
             dropped += 1
             continue
-        m = t.get("market") or {}
-        try:
-            ts = datetime.fromisoformat((t.get("tradedAt") or "").replace("Z", "+00:00")).timestamp()
-        except Exception:
-            ts = None
-        if ts and ts < cutoff:
-            continue
-        rows.append({"title": m.get("title"), "ticker": m.get("ticker") or m.get("marketSlug"), "event": m.get("eventSlug"),
-                     "side": t.get("side"), "outcome": t.get("outcome"), "usd": round(float(t.get("amountUsd") or 0)),
-                     "price": t.get("priceProbability"), "ts": ts, "trader": (t.get("trader") or {}).get("name"),
-                     "kalshiRank": (t.get("trader") or {}).get("kalshiRank"), "category": m.get("category")})
+        rows.append(normalize_fill(t))
+    return rows, dropped
+
+
+def kalshi_tape(min_usd=10000, limit=200, hours=24):
+    """Polywhaler Kalshi sports whale fills ($10k+), newest first, esports removed. One call per 25 min at most.
+
+    allFills is the same cached window with no 24h cut, for usual-stake medians only — not written to the page.
+    """
+    fills, dropped = kalshi_fills(min_usd, limit)
+    cutoff = time.time() - hours * 3600
+    rows = [r for r in fills if not r.get("ts") or r["ts"] >= cutoff]
     rows.sort(key=lambda r: -(r["ts"] or 0))
-    return {"rows": rows, "esportsDropped": dropped, "total": round(sum(r["usd"] for r in rows))}
+    return {"rows": rows, "allFills": fills, "esportsDropped": dropped, "total": round(sum(r["usd"] for r in rows))}
 
 
 # ------------------------------------------------------------------ 4) Smart Money score (v4, sports=only)
