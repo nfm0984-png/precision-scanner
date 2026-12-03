@@ -725,6 +725,7 @@ def main():
     if nflip:
         rejected["coin-flip split / light side"] += nflip
     kept, ondeck = [], []
+    nok = []  # cut only because Kalshi has no live market/ask (display-only 'Not on Kalshi' list)
     decisions = []
 
     def ordered_people(c):
@@ -750,11 +751,13 @@ def main():
         m = mk.get(c["ticker"])
         if not m or not kalshi.is_open(m):
             rejected["no live Kalshi market"] += 1
+            nok.append((c, "no live Kalshi market"))
             decide(c, "cut", ["no live Kalshi market"])
             continue
         live = kalshi.ask(m, c["yesNo"])
         if live is None:
             rejected["no Kalshi ask"] += 1
+            nok.append((c, "no Kalshi ask"))
             decide(c, "cut", ["no Kalshi ask"])
             continue
         c["shownPrice"], c["price"] = c.get("price"), live
@@ -898,6 +901,15 @@ def main():
     final = collapsed
     picks = [c for c in final if not c["onDeck"]]
     deck = [c for c in final if c["onDeck"]]
+    # display only: Kalshi YES/NO price + cheaper/pricier vs Polymarket on every pick; 'Not on Kalshi' list (cannot add picks)
+    from lib import kmatch  # noqa: E402
+    try:
+        kmatch.annotate(picks + deck, mk, kmatch.poly_prices([c.get("cid") for c in picks + deck]))
+        nok_rows = kmatch.not_on_kalshi(nok, now, rules, elite, sport_of, matchup_of, pt)
+    except Exception as e:  # noqa: BLE001
+        nok_rows = []
+        print("kmatch error", type(e).__name__)
+    print("kalshi match", sum(1 for c in picks + deck if (c.get("kx") or {}).get("onKalshi")), "of", len(picks + deck), "· not on Kalshi", len(nok_rows))
 
     # ledger + grading (picks inside the window only)
     os.makedirs(DATA, exist_ok=True)
@@ -971,7 +983,9 @@ def main():
         "lanes": rules.LANES, "record": ledger_summary(rec),
         "decisions": sorted(decisions, key=lambda d: (d["what"] != "pick", d["what"] != "on deck", d.get("startTs") or 0))[:250],
         "double": extras.precision_double(picks), "alerts": extras.alerts(feeds, tmap_cid, now),
-        "capperForm": capper_form,
+        "capperForm": capper_form, "notOnKalshi": nok_rows,
+        "kxStats": {"picks": len(picks) + len(deck), "onKalshi": sum(1 for c in picks + deck if (c.get("kx") or {}).get("onKalshi")),
+                    "withPolyPrice": sum(1 for c in picks + deck if (c.get("kx") or {}).get("poly") is not None), "notOnKalshi": len(nok_rows)},
         "scanStats": scan_stats,
         "polyAlerts": ((P.get("alerts") or {}).get("alerts") or [])[:30], "top100": extras.top_cappers(P),
         "cashout": extras.cashout(rec, pmk, K, now),
