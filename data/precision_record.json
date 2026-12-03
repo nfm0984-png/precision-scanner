@@ -782,7 +782,7 @@
    "pro": "OK",
    "startTs": 1796344200,
    "firstTs": 1796315640,
-   "lastSeenTs": 1796325044,
+   "lastSeenTs": 1796326630,
    "status": "open",
    "result": ""
   },
@@ -808,8 +808,9 @@
    "startTs": 1796320800,
    "firstTs": 1796319173,
    "lastSeenTs": 1796319548,
-   "status": "open",
-   "result": ""
+   "status": "win",
+   "result": "W",
+   "gradedTs": 1796326630
   },
   "2026-12-03|KXNFLTOTAL-26DEC03KCLAR-45|NO": {
    "ticker": "KXNFLTOTAL-26DEC03KCLAR-45",
@@ -832,7 +833,7 @@
    "pro": "OK",
    "startTs": 1796346900,
    "firstTs": 1796319173,
-   "lastSeenTs": 1796325044,
+   "lastSeenTs": 1796326630,
    "status": "open",
    "result": ""
   },
@@ -882,11 +883,86 @@
    "pro": "OK",
    "startTs": 1796342400,
    "firstTs": 1796323936,
-   "lastSeenTs": 1796325044,
+   "lastSeenTs": 1796326630,
+   "status": "open",
+   "result": ""
+  },
+  "2026-12-03|KXEPLGAME-26DEC03TOTFUL-TOT|YES": {
+   "ticker": "KXEPLGAME-26DEC03TOTFUL-TOT",
+   "side": "YES",
+   "label": "Tottenham wins — YES · Tottenham",
+   "game": "Tottenham Hotspur vs Fulham",
+   "league": "EPL",
+   "sport": "Soccer",
+   "lane": "p-soccer",
+   "lanes": [
+    "p-soccer"
+   ],
+   "combo": false,
+   "legs": 0,
+   "price": 0.51,
+   "band": "40–54¢",
+   "agree": 2,
+   "verdict": "STRONG",
+   "tier": "proven",
+   "pro": "OK",
+   "startTs": 1796328000,
+   "firstTs": 1796326630,
+   "lastSeenTs": 1796326630,
+   "status": "open",
+   "result": ""
+  },
+  "2026-12-03|KXNFLSPREAD-26DEC03KCLAR-KC2|NO": {
+   "ticker": "KXNFLSPREAD-26DEC03KCLAR-KC2",
+   "side": "NO",
+   "label": "Kansas City wins by over 1.5 points? — NO · Kansas City wins by over 1.5 points",
+   "game": "Los Angeles Rams vs Kansas City Chiefs",
+   "league": "NFL",
+   "sport": "NFL",
+   "lane": "e-lead",
+   "lanes": [
+    "e-lead"
+   ],
+   "combo": false,
+   "legs": 0,
+   "price": 0.52,
+   "band": "40–54¢",
+   "agree": 1,
+   "verdict": "LEAN",
+   "tier": "proven",
+   "pro": "OK",
+   "startTs": 1796346900,
+   "firstTs": 1796326630,
+   "lastSeenTs": 1796326630,
+   "status": "open",
+   "result": ""
+  },
+  "2026-12-03|KXEPLTOTAL-26DEC03TOTFUL-5|NO": {
+   "ticker": "KXEPLTOTAL-26DEC03TOTFUL-5",
+   "side": "NO",
+   "label": "Will over 4.5 goals be scored? — NO · Over 4.5 goals scored",
+   "game": "Tottenham Hotspur vs Fulham",
+   "league": "EPL",
+   "sport": "Soccer",
+   "lane": "p-soccer",
+   "lanes": [
+    "p-soccer"
+   ],
+   "combo": false,
+   "legs": 0,
+   "price": 0.89,
+   "band": "80–89¢",
+   "agree": 1,
+   "verdict": "LEAN",
+   "tier": "building",
+   "pro": "OK",
+   "startTs": 1796328000,
+   "firstTs": 1796326630,
+   "lastSeenTs": 1796326630,
    "status": "open",
    "result": ""
   }
  },
- "updatedTs": 1796325044,
- "updatedAt": "Thu Dec 3 · 11:10 AM PT"
+ "updatedTs": 1796326630,
+ "updatedAt": "Thu Dec 3 · 11:37 AM PT"
 }
