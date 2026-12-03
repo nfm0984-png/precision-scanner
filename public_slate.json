@@ -1,7 +1,7 @@
 {
  "source": "precision",
- "ts": 1796278842,
- "updatedAt": "Wed Dec 2 · 10:20 PM PT",
+ "ts": 1796283209,
+ "updatedAt": "Wed Dec 2 · 11:33 PM PT",
  "picks": [
   {
    "ticker": "KXCOPADELREYTOTAL-26DEC03PASSEV-3",
@@ -24,22 +24,22 @@
    "startTs": 1796322600,
    "lane": "e-lead",
    "verdict": "LEAN",
-   "price": 0.71,
+   "price": 0.72,
    "maxPay": 0.79,
    "url": "https://kalshi.com/markets/kxvalorantgame/valorant-game-winner/kxvalorantgame-26dec031330cgnmir",
    "combo": false
   },
   {
-   "ticker": "KXCS2GAME-26DEC030130LGCBB-LGC",
+   "ticker": "KXCS2GAME-26DEC030630NIPAUR-AUR",
    "yesNo": "Yes",
-   "side": "YES · Legacy",
-   "game": "Counter-Strike: BetBoom Team vs Legacy",
-   "startTs": 1796279400,
+   "side": "YES · Aurora Gaming",
+   "game": "Counter-Strike: Aurora Gaming vs NIP",
+   "startTs": 1796297400,
    "lane": "e-lead",
    "verdict": "LEAN",
-   "price": 0.4,
-   "maxPay": 0.45,
-   "url": "https://kalshi.com/markets/kxcs2game/counter-strike-2-game/kxcs2game-26dec030130lgcbb",
+   "price": 0.57,
+   "maxPay": 0.63,
+   "url": "https://kalshi.com/markets/kxcs2game/counter-strike-2-game/kxcs2game-26dec030630nipaur",
    "combo": false
   }
  ]
