@@ -782,7 +782,7 @@
    "pro": "OK",
    "startTs": 1796344200,
    "firstTs": 1796315640,
-   "lastSeenTs": 1796326630,
+   "lastSeenTs": 1796327525,
    "status": "open",
    "result": ""
   },
@@ -833,7 +833,7 @@
    "pro": "OK",
    "startTs": 1796346900,
    "firstTs": 1796319173,
-   "lastSeenTs": 1796326630,
+   "lastSeenTs": 1796327525,
    "status": "open",
    "result": ""
   },
@@ -883,7 +883,7 @@
    "pro": "OK",
    "startTs": 1796342400,
    "firstTs": 1796323936,
-   "lastSeenTs": 1796326630,
+   "lastSeenTs": 1796327525,
    "status": "open",
    "result": ""
   },
@@ -908,7 +908,7 @@
    "pro": "OK",
    "startTs": 1796328000,
    "firstTs": 1796326630,
-   "lastSeenTs": 1796326630,
+   "lastSeenTs": 1796327525,
    "status": "open",
    "result": ""
   },
@@ -933,7 +933,7 @@
    "pro": "OK",
    "startTs": 1796346900,
    "firstTs": 1796326630,
-   "lastSeenTs": 1796326630,
+   "lastSeenTs": 1796327525,
    "status": "open",
    "result": ""
   },
@@ -958,11 +958,36 @@
    "pro": "OK",
    "startTs": 1796328000,
    "firstTs": 1796326630,
-   "lastSeenTs": 1796326630,
+   "lastSeenTs": 1796327525,
+   "status": "open",
+   "result": ""
+  },
+  "2026-12-03|KXCS2GAME-26DEC040130LGCG2-G2|YES": {
+   "ticker": "KXCS2GAME-26DEC040130LGCG2-G2",
+   "side": "YES",
+   "label": "G2 wins — YES · G2",
+   "game": "Counter-Strike: G2 vs Legacy",
+   "league": "CS2",
+   "sport": "Esports",
+   "lane": "p-one",
+   "lanes": [
+    "p-one"
+   ],
+   "combo": false,
+   "legs": 0,
+   "price": 0.62,
+   "band": "55–69¢",
+   "agree": 1,
+   "verdict": "LEAN",
+   "tier": "proven",
+   "pro": "OK",
+   "startTs": 1796365800,
+   "firstTs": 1796327525,
+   "lastSeenTs": 1796327525,
    "status": "open",
    "result": ""
   }
  },
- "updatedTs": 1796326630,
- "updatedAt": "Thu Dec 3 · 11:37 AM PT"
+ "updatedTs": 1796327525,
+ "updatedAt": "Thu Dec 3 · 11:52 AM PT"
 }

@@ -1,7 +1,7 @@
 {
  "source": "precision",
- "ts": 1796326630,
- "updatedAt": "Thu Dec 3 · 11:37 AM PT",
+ "ts": 1796327525,
+ "updatedAt": "Thu Dec 3 · 11:52 AM PT",
  "picks": [
   {
    "ticker": "KXEPLGAME-26DEC03TOTFUL-TOT",
@@ -66,6 +66,19 @@
    "price": 0.66,
    "maxPay": 0.72,
    "url": "https://kalshi.com/markets/kxnhlspread/nhl-spread/kxnhlspread-26dec03njott",
+   "combo": false
+  },
+  {
+   "ticker": "KXCS2GAME-26DEC040130LGCG2-G2",
+   "yesNo": "Yes",
+   "side": "YES · G2",
+   "game": "Counter-Strike: G2 vs Legacy",
+   "startTs": 1796365800,
+   "lane": "p-one",
+   "verdict": "LEAN",
+   "price": 0.62,
+   "maxPay": 0.68,
+   "url": "https://kalshi.com/markets/kxcs2game/counter-strike-2-game/kxcs2game-26dec040130lgcg2",
    "combo": false
   },
   {
