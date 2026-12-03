@@ -1,19 +1,32 @@
 {
  "source": "precision",
- "ts": 1796319092,
- "updatedAt": "Thu Dec 3 · 9:31 AM PT",
+ "ts": 1796319173,
+ "updatedAt": "Thu Dec 3 · 9:32 AM PT",
  "picks": [
   {
-   "ticker": "KXCOPADELREYTOTAL-26DEC03PASSEV-3",
+   "ticker": "KXDOTA2MAP-26DEC031300PLATTY-1-TY",
    "yesNo": "Yes",
-   "side": "YES · Over 2.5 goals scored",
-   "game": "CD Atlético Paso vs. Sevilla FC - More Markets",
+   "side": "YES · Team Yandex",
+   "game": "Team Yandex vs PlayTime",
    "startTs": 1796320800,
-   "lane": "p-proven",
+   "lane": "p-one",
    "verdict": "STRONG",
-   "price": 0.68,
-   "maxPay": 0.71,
-   "url": "https://kalshi.com/markets/kxcopadelreytotal/copa-del-rey-total/kxcopadelreytotal-26dec03passev",
+   "price": 0.83,
+   "maxPay": 0.9,
+   "url": "https://kalshi.com/markets/kxdota2map/dota-2-map-winner/kxdota2map-26dec031300platty-1",
+   "combo": false
+  },
+  {
+   "ticker": "KXNFLTOTAL-26DEC03KCLAR-45",
+   "yesNo": "No",
+   "side": "NO · Over 44.5 points",
+   "game": "Los Angeles Rams vs Kansas City Chiefs",
+   "startTs": 1796346900,
+   "lane": "e-lead",
+   "verdict": "STRONG",
+   "price": 0.56,
+   "maxPay": 0.62,
+   "url": "https://kalshi.com/markets/kxnfltotal/pro-football-total-points/kxnfltotal-26dec03kclar",
    "combo": false
   },
   {
@@ -40,6 +53,32 @@
    "price": 0.72,
    "maxPay": 0.79,
    "url": "https://kalshi.com/markets/kxvalorantgame/valorant-game-winner/kxvalorantgame-26dec031330cgnmir",
+   "combo": false
+  },
+  {
+   "ticker": "KXCOPADELREYTOTAL-26DEC03PASSEV-3",
+   "yesNo": "Yes",
+   "side": "YES · Over 2.5 goals scored",
+   "game": "CD Atlético Paso vs Sevilla FC - More Markets",
+   "startTs": 1796320800,
+   "lane": "p-soccer",
+   "verdict": "LEAN",
+   "price": 0.68,
+   "maxPay": 0.71,
+   "url": "https://kalshi.com/markets/kxcopadelreytotal/copa-del-rey-total/kxcopadelreytotal-26dec03passev",
+   "combo": false
+  },
+  {
+   "ticker": "KXNFLGAME-26DEC03KCLAR-LAR",
+   "yesNo": "Yes",
+   "side": "YES · Los Angeles R",
+   "game": "Los Angeles Rams vs Kansas City Chiefs",
+   "startTs": 1796346900,
+   "lane": "e-lead",
+   "verdict": "LEAN",
+   "price": 0.48,
+   "maxPay": 0.53,
+   "url": "https://kalshi.com/markets/kxnflgame/nfl-game/kxnflgame-26dec03kclar",
    "combo": false
   }
  ]

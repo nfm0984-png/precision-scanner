@@ -674,12 +674,12 @@
    "price": 0.67,
    "band": "55–69¢",
    "agree": 1,
-   "verdict": "STRONG",
+   "verdict": "LEAN",
    "tier": "proven",
    "pro": "OK",
    "startTs": 1796320800,
    "firstTs": 1796268225,
-   "lastSeenTs": 1796319092,
+   "lastSeenTs": 1796319173,
    "status": "open",
    "result": ""
   },
@@ -704,7 +704,7 @@
    "pro": "OK",
    "startTs": 1796322600,
    "firstTs": 1796268225,
-   "lastSeenTs": 1796319092,
+   "lastSeenTs": 1796319173,
    "status": "open",
    "result": ""
   },
@@ -781,11 +781,86 @@
    "pro": "OK",
    "startTs": 1796344200,
    "firstTs": 1796315640,
-   "lastSeenTs": 1796319092,
+   "lastSeenTs": 1796319173,
+   "status": "open",
+   "result": ""
+  },
+  "2026-12-03|KXDOTA2MAP-26DEC031300PLATTY-1-TY|YES": {
+   "ticker": "KXDOTA2MAP-26DEC031300PLATTY-1-TY",
+   "side": "YES",
+   "label": "Team Yandex wins map 1 — YES · Team Yandex",
+   "game": "Team Yandex vs PlayTime",
+   "league": "DOTA2",
+   "sport": "Esports",
+   "lane": "p-one",
+   "lanes": [
+    "p-one"
+   ],
+   "combo": false,
+   "legs": 0,
+   "price": 0.83,
+   "band": "80–89¢",
+   "agree": 1,
+   "verdict": "STRONG",
+   "tier": "proven",
+   "pro": "OK",
+   "startTs": 1796320800,
+   "firstTs": 1796319173,
+   "lastSeenTs": 1796319173,
+   "status": "open",
+   "result": ""
+  },
+  "2026-12-03|KXNFLTOTAL-26DEC03KCLAR-45|NO": {
+   "ticker": "KXNFLTOTAL-26DEC03KCLAR-45",
+   "side": "NO",
+   "label": "Full Game: over 44.5 points scored? — NO · Over 44.5 points",
+   "game": "Los Angeles Rams vs Kansas City Chiefs",
+   "league": "NFL",
+   "sport": "NFL",
+   "lane": "e-lead",
+   "lanes": [
+    "e-lead"
+   ],
+   "combo": false,
+   "legs": 0,
+   "price": 0.56,
+   "band": "55–69¢",
+   "agree": 1,
+   "verdict": "STRONG",
+   "tier": "proven",
+   "pro": "OK",
+   "startTs": 1796346900,
+   "firstTs": 1796319173,
+   "lastSeenTs": 1796319173,
+   "status": "open",
+   "result": ""
+  },
+  "2026-12-03|KXNFLGAME-26DEC03KCLAR-LAR|YES": {
+   "ticker": "KXNFLGAME-26DEC03KCLAR-LAR",
+   "side": "YES",
+   "label": "Los Angeles R wins — YES · Los Angeles R",
+   "game": "Los Angeles Rams vs Kansas City Chiefs",
+   "league": "NFL",
+   "sport": "NFL",
+   "lane": "e-lead",
+   "lanes": [
+    "e-lead"
+   ],
+   "combo": false,
+   "legs": 0,
+   "price": 0.48,
+   "band": "40–54¢",
+   "agree": 2,
+   "verdict": "LEAN",
+   "tier": "building",
+   "pro": "CAUTION",
+   "startTs": 1796346900,
+   "firstTs": 1796319173,
+   "lastSeenTs": 1796319173,
    "status": "open",
    "result": ""
   }
  },
- "updatedTs": 1796319092,
- "updatedAt": "Thu Dec 3 · 9:31 AM PT"
+ "updatedTs": 1796319173,
+ "updatedAt": "Thu Dec 3 · 9:32 AM PT"
 }
