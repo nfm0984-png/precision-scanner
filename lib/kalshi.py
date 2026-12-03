@@ -33,6 +33,23 @@ def markets(tickers):
     return out
 
 
+def events(tickers):
+    """Batch-fetch Kalshi events by ticker (public API)."""
+    out = {}
+    tickers = sorted({t for t in tickers if t})
+    for i in range(0, len(tickers), 20):
+        chunk = tickers[i:i + 20]
+        d = _json("%s/events?limit=200&tickers=%s" % (API, urllib.parse.quote(",".join(chunk)))) or {}
+        for e in d.get("events") or []:
+            if e.get("event_ticker"):
+                out[e["event_ticker"]] = e
+        for t in chunk:
+            if t not in out:
+                e = (_json("%s/events/%s" % (API, urllib.parse.quote(t))) or {}).get("event")
+                if e:
+                    out[t] = e
+    return out
+
 def f(x):
     try:
         return float(x)

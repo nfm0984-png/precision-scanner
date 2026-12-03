@@ -10,7 +10,7 @@ verdict, gates or which picks show. Every field is read by the page as a badge o
 """
 from __future__ import annotations
 
-from . import orca, polywhaler as pw, kalshi
+from . import orca, polywhaler as pw, kalshi, rosters
 
 WALLET_LOOKUPS_PER_RUN = 8   # Polywhaler single-wallet lookups for backers not on the board (cached 24 h)
 SCREENER = {"category": "SPORTS", "min_category_pct": 60, "active_days": 14, "min_resolved": 100, "min_win_rate": 55,
@@ -53,26 +53,203 @@ def price_check(c):
             "label": ("Kalshi %d¢ cheaper" % d) if d > 0 else ("Polymarket %d¢ cheaper" % -d)}
 
 
+
+def parse_ts(s):
+    if not s:
+        return None
+    if isinstance(s, (int, float)):
+        return int(s)
+    raw = str(s).strip()
+    if raw.endswith("Z"):
+        raw = raw[:-1] + "+00:00"
+    try:
+        from datetime import datetime
+        return int(datetime.fromisoformat(raw).timestamp())
+    except ValueError:
+        return None
+
+
+# Longest prefix first. League names come from the Kalshi series ticker, never invented.
+_LEAGUE_PREFIX = (
+    ("KXNCAAWB", "NCAAW"), ("KXNCAAMB", "NCAAB"), ("KXNCAAF", "NCAAF"), ("KXNCAAB", "NCAAB"),
+    ("KXDFBPOKAL", "DFB Pokal"), ("KXLALIGA", "La Liga"), ("KXBUNDESLIGA", "Bundesliga"),
+    ("KXLIGUE1", "Ligue 1"), ("KXSERIEA", "Serie A"), ("KXCOPADELREY", "Copa del Rey"),
+    ("KXUECL", "UECL"), ("KXUEL", "UEL"), ("KXUCL", "UCL"), ("KXEPL", "EPL"),
+    ("KXMLS", "MLS"), ("KXWNBA", "WNBA"), ("KXNFL", "NFL"), ("KXNBA", "NBA"),
+    ("KXNHL", "NHL"), ("KXMLB", "MLB"), ("KXUFC", "UFC"), ("KXATP", "ATP"),
+    ("KXWTA", "WTA"), ("KXITFW", "ITF"), ("KXITF", "ITF"), ("KXHEISMAN", "Heisman"),
+)
+_EMO = {
+    "NBA": "🏀", "NCAAB": "🏀", "NCAAW": "🏀", "WNBA": "🏀",
+    "NFL": "🏈", "NCAAF": "🏈", "Heisman": "🏈",
+    "NHL": "🏒", "MLB": "⚾",
+    "EPL": "⚽", "UCL": "⚽", "UEL": "⚽", "UECL": "⚽", "MLS": "⚽",
+    "La Liga": "⚽", "Serie A": "⚽", "Bundesliga": "⚽", "Ligue 1": "⚽",
+    "DFB Pokal": "⚽", "Copa del Rey": "⚽",
+    "ATP": "🎾", "WTA": "🎾", "ITF": "🎾", "UFC": "🥊",
+}
+_SETTLED = {"finalized", "settled", "determined", "closed"}
+
+
+def league_of(series_ticker):
+    t = (series_ticker or "").upper()
+    for pre, name in _LEAGUE_PREFIX:
+        if t.startswith(pre):
+            return name
+    return None
+
+
+def emoji_of(league):
+    return _EMO.get(league or "", "🎯")
+
+
+def matchup_from_event(ev):
+    """Full team names from the Kalshi event title ('Cleveland vs Chicago: Threes' →
+    'Cleveland vs Chicago'). Never uses abbreviated sub_titles like 'AVL vs EVE'.
+    Returns None when the event is not a game (caller may fall back to 'Game unknown')."""
+    import re
+    if not ev:
+        return None
+    title = (ev.get("title") or "").strip()
+    if re.search(r"\s(vs\.?|@)\s", title, re.I):
+        head = re.split(r"\s*[:–—]\s*", title, maxsplit=1)[0].strip()
+        if re.search(r"\s(vs\.?|@)\s", head, re.I):
+            return head
+    return None
+
+
 def leg_label(m, side):
-    """Readable label from a Kalshi market: props keep Kalshi's own stat name ('Buddy Hield: 2+ threes' ->
-    'Buddy Hield 2+ threes'); game markets use the side's team/line. Returns (label, context)."""
+    """Readable bet text from a Kalshi market. Props keep Kalshi's own stat name
+    ('Buddy Hield: 2+ threes' → 'Buddy Hield 2+ threes'). Never invents a stat."""
     import re
     title = (m.get("title") or "").strip().rstrip("?")
     mt = re.match(r"^(.+?):\s*(\d[\d.]*\+.*)$", title)
     if mt:
         return "%s %s" % (mt.group(1), mt.group(2)), None
     sub = m.get("yes_sub_title") if (side or "yes").lower() == "yes" else (m.get("no_sub_title") or m.get("yes_sub_title"))
-    sub = (sub or "").strip()
-    if sub and title.lower().startswith(sub.lower()) and len(title) - len(sub) <= 6:  # "Minnesota" / "Minnesota wins"
+    sub = (sub or "").strip().rstrip("?")
+    src = sub or title
+    rt = re.match(r"^Reg(?:ulation)?\s*Time:\s*(.+)$", src, re.I)
+    if rt:
+        lab = re.sub(r"\s+scored$", "", rt.group(1).strip(), flags=re.I)
+        return "%s (reg time)" % lab, None
+    ft = re.match(r"^Full Game:\s*(.+)$", sub or "", re.I)
+    if ft:
+        lab = re.sub(r"\s+scored$", "", ft.group(1).strip(), flags=re.I)
+        return lab[0].upper() + lab[1:] if lab else lab, None
+    # 'Will over 5.5 goals be scored?' + 'Over 5.5 goals scored' → 'Over 5.5 goals'
+    if re.match(r"^will over\b", title, re.I) and sub:
+        lab = re.sub(r"\s+scored$", "", sub, flags=re.I)
+        return lab, None
+    if re.match(r"^who will win\b", title, re.I) and sub:
+        return sub, title
+    if sub and title.lower().startswith(sub.lower()) and len(title) - len(sub) <= 6:
         return title, None
     if sub and sub.lower() != title.lower():
         return sub, title
     return title or sub, None
 
 
+def start_ts_of(m, ev=None):
+    """Game start from Kalshi occurrence_datetime (not close_time, which can fire early)."""
+    ts = parse_ts((m or {}).get("occurrence_datetime"))
+    if ts:
+        return ts
+    return parse_ts((ev or {}).get("occurrence_datetime"))
+
+
+def game_state(start_ts, status, now=None):
+    """upcoming / live / finished / settled. A game that started on a previous PT day
+    is finished even if Kalshi is slow to settle. Today's already-started games are Live
+    until the market settles."""
+    import time
+    from datetime import datetime
+    from zoneinfo import ZoneInfo
+    PT = ZoneInfo("America/Los_Angeles")
+    now = int(now if now is not None else time.time())
+    st = (status or "").lower()
+    if st in _SETTLED:
+        return "settled"
+    if start_ts and start_ts <= now:
+        if datetime.fromtimestamp(int(start_ts), PT).date() < datetime.fromtimestamp(now, PT).date():
+            return "finished"
+        return "live"
+    return "upcoming"
+
+
+def when_label(start_ts, state):
+    """'Thu Dec 3, 8:15 PM PT' or 'LIVE'. None if we have no confirmed start."""
+    if state == "live":
+        return "LIVE"
+    if not start_ts:
+        return None
+    from datetime import datetime
+    from zoneinfo import ZoneInfo
+    return datetime.fromtimestamp(int(start_ts), ZoneInfo("America/Los_Angeles")).strftime("%a %b %-d, %-I:%M %p PT")
+
+
+def result_label(result, side):
+    res = (result or "").lower()
+    if res not in ("yes", "no"):
+        return "Finished"
+    return "Hit" if res == (side or "yes").lower() else "Miss"
+
+
+def _enrich_market(m, ev, side):
+    series = (ev or {}).get("series_ticker") or ((m or {}).get("event_ticker") or "").split("-")[0]
+    league = league_of(series)
+    mu = matchup_from_event(ev)
+    # award / non-game events still have a real Kalshi title (e.g. Heisman Trophy Winner)
+    if not mu and ev:
+        title = (ev.get("title") or "").strip()
+        sub = (ev.get("sub_title") or "").strip()
+        if title and " vs " not in title.lower():
+            mu = ("%s (%s)" % (title, sub)) if sub else title
+    st = start_ts_of(m, ev)
+    status = (m or {}).get("status")
+    state = game_state(st, status)
+    bet, _ctx = leg_label(m or {}, side) if m else (None, None)
+    if bet:
+        bet = rosters.tag_bet(bet, league, matchup=mu or (ev or {}).get("title"), start_ts=st)
+    return {
+        "league": league, "emoji": emoji_of(league),
+        "matchup": mu or "Game unknown",
+        "startTs": st, "when": when_label(st, state),
+        "state": state, "status": status,
+        "result": (m or {}).get("result"),
+        "resultLabel": result_label((m or {}).get("result"), side) if state in ("settled", "finished") else None,
+        "bet": bet or None,
+        "eventTicker": (ev or {}).get("event_ticker") or (m or {}).get("event_ticker"),
+    }
+
+
+def _apply_earliest_kickoff(legs):
+    """When the same matchup on the same PT day has more than one occurrence_datetime
+    (a totals market sometimes lists a later time than the moneyline), use the earlier one."""
+    from datetime import datetime
+    from zoneinfo import ZoneInfo
+    PT = ZoneInfo("America/Los_Angeles")
+    groups = {}
+    for L in legs:
+        if not L.get("startTs") or L.get("matchup") in (None, "Game unknown"):
+            continue
+        day = datetime.fromtimestamp(int(L["startTs"]), PT).date().isoformat()
+        key = (L["matchup"], day)
+        groups.setdefault(key, []).append(L)
+    for grp in groups.values():
+        earliest = min(x["startTs"] for x in grp)
+        # only collapse small disagreements (≤ 2h), still from Kalshi times
+        if max(x["startTs"] for x in grp) - earliest <= 2 * 3600:
+            for x in grp:
+                if x["startTs"] != earliest and x["state"] in ("upcoming", "live", "finished"):
+                    x["startTs"] = earliest
+                    x["when"] = when_label(earliest, x["state"])
+
+
 def clean_tape(t):
-    """Readable Kalshi big-money rows: merge fills on the same market+side, hide near-settled prices
-    (>=95c or <=5c), biggest first, and add Kalshi's own yes/no names (free public API, no Polywhaler call)."""
+    """Readable Kalshi big-money rows: merge fills on the same market+side, hide near-settled
+    prices (≥95c or ≤5c) and finished/settled games, biggest first. Each row/leg gets league,
+    full matchup, and PT date+kickoff from Kalshi's public API (no Polywhaler call)."""
     merged = {}
     for r in t.get("rows") or []:
         k = (r.get("ticker"), r.get("side"), r.get("outcome"))
@@ -98,7 +275,6 @@ def clean_tape(t):
         mk = kalshi.markets([r["ticker"] for r in rows if r.get("ticker") and not str(r["ticker"]).startswith("KXMVE")][:60])
     except Exception:  # noqa: BLE001
         mk = {}
-    # parlays (KXMVE...): read each leg's real Kalshi market so props keep their real stat name
     mve = {}
     for r in rows[:30]:
         tk = str(r.get("ticker") or "")
@@ -107,50 +283,80 @@ def clean_tape(t):
                 mve[tk] = (kalshi._json("%s/markets/%s" % (kalshi.API, tk)) or {}).get("market") or {}
             except Exception:  # noqa: BLE001
                 mve[tk] = {}
+            if mve[tk]:
+                mk[tk] = mve[tk]
     leg_tks = [l.get("market_ticker") for m in mve.values() for l in (m.get("mve_selected_legs") or []) if l.get("market_ticker")]
     try:
         lmk = kalshi.markets(leg_tks[:200]) if leg_tks else {}
     except Exception:  # noqa: BLE001
         lmk = {}
-    ev_cache = {}
+    ev_tks = []
+    for m in list(mk.values()) + list(lmk.values()):
+        if m.get("event_ticker"):
+            ev_tks.append(m["event_ticker"])
+    for pm in mve.values():
+        for l in pm.get("mve_selected_legs") or []:
+            if l.get("event_ticker"):
+                ev_tks.append(l["event_ticker"])
+    try:
+        evs = kalshi.events(ev_tks) if ev_tks else {}
+    except Exception:  # noqa: BLE001
+        evs = {}
+
+    hidden_finished = 0
+    out = []
     for r in rows:
         tk = str(r.get("ticker") or "")
         m = mk.get(tk) or {}
         if m:
             r["yesSub"], r["noSub"], r["mTitle"] = m.get("yes_sub_title"), m.get("no_sub_title"), m.get("title")
             r["url"] = kalshi.event_url(tk, m.get("event_ticker"))
-            r["label"], r["ctx"] = leg_label(m, "yes" if (r.get("outcome") or "").lower() != "no" else "no")
-        elif tk.startswith("KXMVE"):
-            pm = mve.get(tk) or {}
+        if tk.startswith("KXMVE"):
+            pm = mve.get(tk) or m
+            r["url"] = r.get("url") or "https://kalshi.com/markets/kxmvecrosscategory"
             legs = []
-            for l in pm.get("mve_selected_legs") or []:
+            raw = pm.get("mve_selected_legs") or []
+            for l in raw:
                 lm = lmk.get(l.get("market_ticker")) or {}
-                lab, ctx = leg_label(lm, l.get("side")) if lm else (None, None)
-                legs.append({"label": lab or l.get("market_ticker"), "side": (l.get("side") or "").upper(), "ctx": ctx})
-            if not legs:  # fall back to Kalshi's own leg text, cleaned
+                ev = evs.get(l.get("event_ticker") or lm.get("event_ticker"))
+                info = _enrich_market(lm, ev, l.get("side"))
+                info["side"] = (l.get("side") or "yes").upper()
+                info["label"] = info.get("bet") or l.get("market_ticker")
+                info["ctx"] = None
+                legs.append(info)
+            if not legs:
                 for part in [x.strip() for x in str(r.get("title") or "").split(",") if x.strip()]:
                     sd, _, txt = part.partition(" ")
+                    side = sd.upper() if sd.lower() in ("yes", "no") else "YES"
                     legs.append({"label": txt.replace(": ", " ") if sd.lower() in ("yes", "no") else part,
-                                 "side": sd.upper() if sd.lower() in ("yes", "no") else "YES", "ctx": None})
-            # same label twice in one parlay (e.g. "Over 5.5 goals" in 8 games): add the game from the Kalshi event
-            seen_l = {}
-            for l, sl in zip(legs, pm.get("mve_selected_legs") or []):
-                seen_l.setdefault(l["label"], []).append((l, sl.get("event_ticker")))
-            for lab, grp in seen_l.items():
-                if len(grp) < 2:
-                    continue
-                for l, ev in grp:
-                    if ev and ev not in ev_cache and len(ev_cache) < 40:
-                        try:
-                            ev_cache[ev] = (kalshi._json("%s/events/%s" % (kalshi.API, ev)) or {}).get("event") or {}
-                        except Exception:  # noqa: BLE001
-                            ev_cache[ev] = {}
-                    e = ev_cache.get(ev) or {}
-                    l["ctx"] = e.get("sub_title") or e.get("title") or l.get("ctx")
+                                 "side": side, "ctx": None, "matchup": "Game unknown",
+                                 "league": None, "emoji": "🎯", "when": None, "state": "upcoming",
+                                 "bet": txt.replace(": ", " ") if sd.lower() in ("yes", "no") else part})
+            _apply_earliest_kickoff(legs)
+            finished = [x for x in legs if x.get("state") in ("settled", "finished")]
+            open_legs = [x for x in legs if x.get("state") not in ("settled", "finished")]
+            pstate = game_state(start_ts_of(pm), pm.get("status"))
             r["legs"] = legs
-            r["url"] = "https://kalshi.com/markets/kxmvecrosscategory"
-    return {"rows": rows, "total": round(sum(r.get("usd") or 0 for r in rows)), "esportsDropped": t.get("esportsDropped", 0),
-            "rawFills": len(t.get("rows") or []), "hiddenSettled": len(merged) - len(rows)}
+            r["openN"] = len(open_legs)
+            if pstate in ("settled", "finished") or (legs and not open_legs):
+                hidden_finished += 1
+                continue
+            out.append(r)
+            continue
+        ev = evs.get(m.get("event_ticker"))
+        side = "no" if (r.get("outcome") or "").lower() == "no" else "yes"
+        info = _enrich_market(m, ev, side)
+        r.update(info)
+        r["label"] = info.get("bet") or r.get("label")
+        r["ctx"] = None
+        if info.get("state") in ("settled", "finished"):
+            hidden_finished += 1
+            continue
+        out.append(r)
+    return {"rows": out, "total": round(sum(r.get("usd") or 0 for r in out)), "esportsDropped": t.get("esportsDropped", 0),
+            "rawFills": len(t.get("rows") or []), "hiddenSettled": len(merged) - len(rows),
+            "hiddenFinished": hidden_finished}
+
 
 
 def annotate(cards, tracked):

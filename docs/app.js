@@ -201,7 +201,8 @@
     var h = Math.round(m / 60);
     return h + "h ago";
   }
-  // Kalshi big money (Polywhaler tape): same card layout as the main picks. Display only.
+  // Combo Picks (Kalshi whale tape): same card layout as the main picks. Display only.
+  function tapeLegOpen(l) { return l && l.state !== "settled" && l.state !== "finished"; }
   function tapeRows() {
     var T = D.kalshiTape || {}, raw = T.rows || [], by = {}, out = [];
     raw.forEach(function (r) {  // merge fills on the same market + side (older data may not be merged yet)
@@ -211,48 +212,109 @@
       m.fills += r.fills || 1; m.usd = (m.usd || 0) + (r.usd || 0); m._px += (r.price || 0) * (r.usd || 0); m.ts = Math.max(m.ts || 0, r.ts || 0);
     });
     out.forEach(function (m) { if (m.usd) m.price = m._px / m.usd; });
-    return out.filter(function (m) { return m.price == null || (m.price < 0.95 && m.price > 0.05); }).sort(function (a, b) { return (b.usd || 0) - (a.usd || 0); });
+    return out.filter(function (m) {
+      if (m.price != null && (m.price >= 0.95 || m.price <= 0.05)) return false;
+      var parlay = /^KXMVE/.test(m.ticker || "") || (m.legs || []).length > 1;
+      if (parlay && (m.legs || []).length) return m.legs.some(tapeLegOpen);
+      return m.state !== "settled" && m.state !== "finished";
+    }).sort(function (a, b) { return (b.usd || 0) - (a.usd || 0); });
   }
   function tapeLegs(r) {
     if (r.legs && r.legs.length) return r.legs;
     return String(r.title || "").split(",").map(function (x) { return x.trim(); }).filter(Boolean).map(function (x) {
       var m = /^(yes|no)\s+(.*)$/i.exec(x);
-      return { label: (m ? m[2] : x).replace(/:\s*/, " "), side: m ? m[1].toUpperCase() : "YES" };
+      return { label: (m ? m[2] : x).replace(/:\s*/, " "), side: m ? m[1].toUpperCase() : "YES", matchup: "Game unknown" };
     });
+  }
+  function tapeGameLine(l) {
+    var lg = l.league || "Unknown", mu = l.matchup || "Game unknown", when = l.when || (l.startTs ? "" : "");
+    var emo = l.emoji || sportEmoji(lg);
+    var bits = [emo + " " + lg, mu];
+    if (when) bits.push(when);
+    return '<div class="mline tapegame"><span class="memo">' + emo + "</span><b>" + esc(lg) + "</b> · <span class=\"" + (mu === "Game unknown" ? "mu-unk" : "") + "\">" + esc(mu) + "</span>" + (when ? " · " + esc(when) : "") + "</div>";
+  }
+  function tapeLegItem(l) {
+    var lno = String(l.side || "").toUpperCase() === "NO";
+    var lab = l.bet || l.label || "Unknown bet";
+    var done = l.state === "settled" || l.state === "finished";
+    return "<li class=\"" + (done ? "done" : "") + "\">" + (lno ? "🔴" : "🟢") + " <b>" + (lno ? "NO · " : "") + esc(lab) + "</b>" +
+      (done ? '<span class="note"> · ' + esc(l.resultLabel || "Finished") + "</span>" : "") + "</li>";
   }
   function tapeCard(r, i) {
     var parlay = /^KXMVE/.test(r.ticker || "") || (r.legs || []).length > 1;
     var legsL = parlay ? tapeLegs(r) : [];
     var no = String(r.outcome || "").toLowerCase() === "no";
     var sell = String(r.side || "").toUpperCase() === "SELL";
-    var title = parlay ? "Parlay (" + legsL.length + " legs)" : (r.label || r.yesSub || r.title || r.ticker || "Kalshi market");
-    var ctx = !parlay && r.ctx && !/^will /i.test(r.ctx) ? r.ctx : "";
     var url = r.url || "https://kalshi.com/";
-    var legsHtml = parlay ? '<ul class="legs tapelegs">' + legsL.map(function (l) {
-      var lno = String(l.side || "").toUpperCase() === "NO";
-      return "<li>" + (lno ? "🔴" : "🟢") + " <b>" + (lno ? "NO · " : "") + esc(l.label) + "</b>" + (l.ctx && !/^will /i.test(l.ctx) ? '<span class="note"> · ' + esc(l.ctx) + "</span>" : "") + "</li>";
-    }).join("") + "</ul>" : "";
+    var body = "";
+    if (parlay) {
+      var openN = legsL.filter(tapeLegOpen).length, finN = legsL.length - openN;
+      // group by matchup + kickoff date/time so legs of the same game sit together
+      var groups = [], index = {};
+      legsL.forEach(function (l) {
+        var key = [l.matchup || l.eventTicker || "", l.when || "", l.league || ""].join("|");
+        if (index[key] == null) { index[key] = groups.length; groups.push([]); }
+        groups[index[key]].push(l);
+      });
+      var openG = groups.filter(function (g) { return g.some(tapeLegOpen); });
+      var finG = groups.filter(function (g) { return !g.some(tapeLegOpen); });
+      var openHtml = openG.map(function (g) {
+        return tapeGameLine(g[0]) + '<ul class="legs tapelegs">' + g.filter(tapeLegOpen).map(tapeLegItem).join("") + "</ul>";
+      }).join("");
+      var finHtml = "";
+      if (finN) {
+        var hits = 0, misses = 0, other = 0;
+        finG.forEach(function (g) { g.forEach(function (l) {
+          var lab = String(l.resultLabel || "");
+          if (lab === "Hit") hits++;
+          else if (lab === "Miss") misses++;
+          else other++;
+        }); });
+        var sum;
+        if (hits === finN && !misses && !other) sum = "+" + finN + " legs already hit ✓";
+        else if (misses === finN && !hits && !other) sum = "+" + finN + " legs already missed";
+        else {
+          var bits = [];
+          if (hits) bits.push(hits + " hit");
+          if (misses) bits.push(misses + " miss");
+          if (other) bits.push(other + " finished");
+          sum = "+" + finN + " finished legs · " + bits.join(" · ");
+        }
+        finHtml = '<details class="tapefinished"><summary>' + esc(sum) + "</summary>" +
+          finG.map(function (g) { return tapeGameLine(g[0]) + '<ul class="legs tapelegs">' + g.map(tapeLegItem).join("") + "</ul>"; }).join("") +
+          "</details>";
+      }
+      body = openHtml + finHtml;
+    } else {
+      var mu = r.matchup || "Game unknown";
+      var when = r.when || "";
+      var lg = r.league || "Unknown";
+      body = '<div class="mline">' + (r.emoji || sportEmoji(lg)) + " <b>" + esc(lg) + "</b>" + (when ? " · " + esc(when) : "") + "</div>" +
+        '<div class="tapetitle">' + esc(mu) + "</div>";
+    }
+    var bet = parlay ? "" : (r.bet || r.label || "");
     return '<article class="card pick tape" data-tape-row="1">' +
       '<div class="row1"><span class="rank">#' + (i + 1) + "</span>" +
       '<span class="b ' + (sell ? "r" : "g") + '">' + (sell ? "SELL" : "BUY") + "</span>" +
       '<span class="b ' + (no ? "r" : "bl") + '">' + (no ? "NO" : "YES") + "</span>" +
       (parlay ? '<span class="b v">Parlay · ' + legsL.length + " legs</span>" : "") +
       ((r.fills || 1) > 1 ? '<span class="b n">' + r.fills + " fills</span>" : "") + "</div>" +
-      (ctx ? '<div class="mtitle">' + esc(ctx) + "</div>" : "") +
-      '<div class="tapetitle">' + esc(title) + "</div>" + legsHtml +
-      '<div class="side ' + (sell ? "no" : "yes") + '">' + (sell ? "SOLD " : "BOUGHT ") + (no ? "NO" : "YES") + " at " + c100(r.price) + "</div>" +
+      body +
+      '<div class="side ' + (sell ? "no" : "yes") + '">' + (sell ? "SOLD " : "BOUGHT ") + (no ? "NO" : "YES") +
+      (bet ? " · " + esc(bet) : "") + " at " + c100(r.price) + "</div>" +
       '<div class="form"><div class="fhead">Kalshi bettor</div><div class="frow leadrow"><div class="fline"><b class="amt lead">' + money(r.usd || 0) + '</b></div><div class="fname">' + esc(r.trader || "Kalshi whale") + (r.kalshiRank ? ' <span class="role oth">Kalshi #' + esc(r.kalshiRank) + "</span>" : "") + "</div></div></div>" +
       '<div class="meta">' + esc(tapeAgo(r.ts)) + " · " + c100(r.price) + " · " + (1 / Math.max(r.price || 1, 0.01)).toFixed(2) + "× payout</div>" +
       '<div class="actions"><a class="btn k" href="' + esc(url) + '" target="_blank" rel="noopener">Open on Kalshi ↗</a></div></article>';
   }
   function tapeBlock() {
     var rows = tapeRows();
-    if (!rows.length) return "";
+    if (!rows.length) return '<div class="empty">No open Kalshi whale bets right now (finished and settled games are hidden).</div>';
     var tot = rows.reduce(function (a, r) { return a + (r.usd || 0); }, 0);
     var T = D.kalshiTape || {};
-    var tip = "From Polywhaler. Display only: never used to rank picks. Fills on the same market and side are merged; bets at 95¢+ or 5¢ or less are hidden" + (T.esportsDropped ? "; " + T.esportsDropped + " esports fills removed" : "") + ".";
+    var tip = "From Polywhaler, with game/league/time from Kalshi. Display only: never used to rank picks. Fills on the same market and side are merged; bets at 95¢+ or 5¢ or less, and finished or settled games, are hidden" + (T.esportsDropped ? "; " + T.esportsDropped + " esports fills removed" : "") +
+      (T.hiddenFinished ? "; " + T.hiddenFinished + " finished/settled bets hidden" : "") + ".";
     var top = rows.slice(0, 10), more = rows.slice(10);
-    return '<h2 class="sec">Kalshi big money</h2><p class="note tapeline" title="' + esc(tip) + '">Biggest Kalshi sports bets, last 24h · ' + rows.length + " bets · " + usd(tot) + "</p>" +
+    return '<p class="note tapeline" title="' + esc(tip) + '">Biggest Kalshi sports bets, last 24h · ' + rows.length + " bets · " + usd(tot) + "</p>" +
       top.map(tapeCard).join("") +
       (more.length ? '<details class="tapemore"><summary class="btn">Show more (' + more.length + ")</summary>" + more.map(function (r, j) { return tapeCard(r, j + 10); }).join("") + "</details>" : "");
   }
@@ -386,13 +448,13 @@
   var primaryTabs = [
     ["ranked", "Ranked", ranked.length],
     ["coming", "Starting Soon", coming.length],
-    ["money", "Big Money", bigMoney.length],
+    ["money", "Combo Picks", tapeRows().length],
     ["score", "Scorecard"],
     ["picks", "Top picks", picks.length],
     ["deck", "On deck", deck.length],
     ["backed", "Backed 2+", qualifying.filter(backed2).length],
     ["soccer", "Soccer", qualifying.filter(soccer).length],
-    ["combos", "Combos", qualifying.filter(function (c) { return c.combo; }).length],
+    ["combos", "Big Whale Combos", qualifying.filter(function (c) { return c.combo; }).length],
     ["all", "All candidates", (D.decisions || []).length]
   ];
   var moreTabs = [
@@ -403,13 +465,13 @@
     ["how", "How it works"]
   ];
   var tabs = primaryTabs.concat(moreTabs);
-  var alias = { golden: "all", upcoming: "coming", starting: "coming", soon: "coming", kalshi: "all", big: "money", biggest: "money", "big-money": "money", scorecard: "score" };
+  var alias = { golden: "all", upcoming: "coming", starting: "coming", soon: "coming", kalshi: "all", big: "money", biggest: "money", "big-money": "money", "combo-picks": "money", combopicks: "money", "whale-combos": "combos", "big-whale-combos": "combos", scorecard: "score" };
   var start = (location.hash || "#ranked").slice(1);
   if (alias[start]) start = alias[start];
   var feeds = D.feeds || {};
   var MORE_KEYS = {}; moreTabs.forEach(function (t) { MORE_KEYS[t[0]] = true; });
-  // Main bar: Ranked (default), Starting Soon, Big Money, Scorecard. Everything else stays one tap away under More.
-  var mainKeys = ["ranked", "coming", "money", "score"];
+  // Main bar: Ranked (default), Combo Picks, Starting Soon, Scorecard. Everything else stays one tap away under More.
+  var mainKeys = ["ranked", "money", "coming", "score"];
   var mainTabs = mainKeys.map(function (k) { return tabs.filter(function (t) { return t[0] === k; })[0]; });
   var restTabs = tabs.filter(function (t) { return mainKeys.indexOf(t[0]) < 0; });
   var moreOpen = restTabs.some(function (t) { return t[0] === start; });
@@ -442,12 +504,13 @@
   var rankedBreak = rankedCut && isTopPick(ranked[0]) ? "Top group · GOOD and above" : "Top group · elite / proven";
   html += '<section data-panel="coming" hidden><h2 class="sec">Starting Soon · all qualifying picks, start-time order, live first</h2><p class="note">Today and On deck together, live games first, then soonest start. Rank badges are the same quality rank as the Ranked tab (#1 is the best pick, not the next tip-off).</p>' +
     list(coming, false, "No qualifying picks right now.", coming.map(function (c) { return c.qualityRank; })) + "</section>";
-  html += '<section data-panel="ranked"><h2 class="sec">Ranked · all qualifying picks, best to worst</h2><p class="note">Today and On deck together, sorted by elite-capper quality, no cap. A line marks where the top group ends. The same # carries over to Starting Soon and Big Money.</p>' +
+  html += '<section data-panel="ranked"><h2 class="sec">Ranked · all qualifying picks, best to worst</h2><p class="note">Today and On deck together, sorted by elite-capper quality, no cap. A line marks where the top group ends. The same # carries over to Starting Soon and to the capper-money list under Combo Picks.</p>' +
     list(ranked, false, "No qualifying picks right now.", ranked.map(function (c) { return c.qualityRank; }), rankedCut ? { cut: rankedCut, breakLabel: rankedBreak } : null) + nokBlock() + "</section>";
-  html += '<section data-panel="money" hidden><h2 class="sec">Big Money · biggest capper money on today\'s slate</h2><p class="note">The same qualifying picks as Ranked, sorted by whale and capper dollars. Rank badges stay the quality rank. Display only — this does not change which picks qualify.</p>' +
+  html += '<section data-panel="money" hidden><h2 class="sec">Combo Picks · biggest Kalshi sports bets, last 24h</h2>' +
     '<div id="kalshi-big-money" data-kalshi-big-money="1">' + tapeBlock() + "</div>" +
+    '<h2 class="sec">Biggest capper money on today\'s slate</h2><p class="note">The same qualifying picks as Ranked, sorted by whale and capper dollars. Rank badges stay the quality rank. Display only — this does not change which picks qualify.</p>' +
     list(bigMoney, false, "No qualifying picks right now.", bigMoney.map(function (c) { return c.qualityRank; })) + "</section>";
-  html += '<section data-panel="combos" hidden><h2 class="sec">2-leg Kalshi combos</h2>' + list(picks.filter(function (c) { return c.combo; }).concat(deck.filter(function (c) { return c.combo; })), false, "No 2-leg combo from a proven capper passes right now.") + "</section>";
+  html += '<section data-panel="combos" hidden><h2 class="sec">Big Whale Combos · 2-leg Kalshi combos from proven cappers</h2>' + list(picks.filter(function (c) { return c.combo; }).concat(deck.filter(function (c) { return c.combo; })), false, "No 2-leg combo from a proven capper passes right now.") + "</section>";
   html += '<section data-panel="backed" hidden><h2 class="sec">Backed by 2+ big cappers ($1,000+ each, same side)</h2>' + (picks.filter(backed2).length ? list(picks.filter(backed2), false, "") : '<div class="empty">' + (deck.filter(backed2).length ? "None in today's picks yet — see On deck below." : "No pick right now is backed by two or more $1,000+ cappers.") + "</div>") +
     (deck.filter(backed2).length ? '<h2 class="sec">On deck</h2>' + list(deck.filter(backed2), true, "") : "") + "</section>";
   html += '<section data-panel="soccer" hidden><h2 class="sec">Soccer</h2>' + (picks.filter(soccer).length ? list(picks.filter(soccer), false, "") : '<div class="empty">' + (deck.filter(soccer).length ? "No soccer pick in today's window — later games are on deck below." : "No soccer picks right now.") + "</div>") +

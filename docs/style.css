@@ -174,3 +174,13 @@ table.t td{padding:8px;border-bottom:1px solid var(--line2);vertical-align:top}
 .tapeline{font-weight:700;color:var(--text)}
 details.tapemore{margin-top:4px}details.tapemore>summary{list-style:none;display:block;text-align:center;cursor:pointer;margin:4px 0 12px}
 details.tapemore>summary::-webkit-details-marker{display:none}
+
+/* Combo Picks (Kalshi whale tape): game line + finished-leg note */
+.card.tape .tapegame{margin:10px 0 4px}
+.card.tape .tapelegs li.done{opacity:.72}
+.card.tape .tapelegs li.done .note{font-weight:650}
+
+.card.tape details.tapefinished{margin:8px 0 2px;border:1px solid var(--line, #1F2937);border-radius:12px;background:var(--soft,#111827)}
+.card.tape details.tapefinished>summary{list-style:none;cursor:pointer;padding:8px 12px;font-size:13px;font-weight:750;color:var(--muted,#9CA3AF)}
+.card.tape details.tapefinished>summary::-webkit-details-marker{display:none}
+.card.tape details.tapefinished[open]>summary{border-bottom:1px solid var(--line, #1F2937)}
