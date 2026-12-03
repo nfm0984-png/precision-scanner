@@ -74,8 +74,22 @@
     if (x.eliteTier === "solid" || x.eliteTier === "weak") return '<span class="role oth">also on this side</span>';
     return "";
   }
+  // Dec 3 display-only notes (no effect on rank or which picks show)
+  function smChip(x) {
+    var s = x && x.sm; if (!s || s.score == null) return "";
+    var k = s.score >= 80 ? "g" : s.score >= 60 ? "bl" : s.score >= 40 ? "n" : "a";
+    return ' <span class="b ' + k + ' smc" data-sm="1" title="Polywhaler Smart Money score (v' + esc(s.v || 4) + ', sports board): 50 = no edge, 60+ smart, 80+ genius. Note only; does not change the pick.">SM ' + esc(s.score) + (s.tier ? " · " + esc(s.tier) : "") + "</span>";
+  }
+  function findChip(x) {
+    var f = x && x.screenerFind; if (!f) return "";
+    return ' <span class="b v smc" data-screener-find="1" title="OrcaLayer screener: ' + esc(f.resolved) + " resolved, " + esc(f.wr) + "% win rate, " + esc(f.roi) + '% ROI. Not tracked by the Polymarket scanner yet. Note only, not in the pick pool.">🔎 Screener find</span>';
+  }
+  function ringBadge(c) {
+    var r = c.ring; if (!r) return "";
+    return '<span class="b r" data-ring="1" title="Polywhaler sees ' + esc(r.names.join(", ")) + " trading as one coordinated group (" + esc(r.method || "cluster") + ", " + Math.round((r.conf || 0) * 100) + '% confidence). Warning only.">⚠ Capper ring</span>';
+  }
   function capRow(x, lead, i) {
-    return '<div class="frow' + (lead ? " leadrow" : "") + '"><div class="fline">' + amt(x, lead) + sizeTag(x) + '</div><div class="fname">' + esc(x.name) + roleChip(x, i || 0) + "</div>" + dotsRow(x.dots || formOf(x.name), true, x) + recLine(x) + "</div>";
+    return '<div class="frow' + (lead ? " leadrow" : "") + '"><div class="fline">' + amt(x, lead) + sizeTag(x) + '</div><div class="fname">' + esc(x.name) + roleChip(x, i || 0) + smChip(x) + findChip(x) + "</div>" + dotsRow(x.dots || formOf(x.name), true, x) + recLine(x) + "</div>";
   }
   function sumStake(p) { return p.reduce(function (a, x) { return a + (x.stake > 0 ? x.stake : 0); }, 0); }
   function coldLine(cold) {
@@ -226,6 +240,7 @@
       legs(c) + kxLine(c) +
       '<div class="actions"><a class="btn k" href="' + esc(c.url) + '" target="_blank" rel="noopener">Open on Kalshi ↗</a><button class="btn" onclick="__copy(' + i + "," + (deck ? 1 : 0) + ')">Copy bet</button></div>' +
       ((c.redFlags || []).length ? '<div class="flag">⚠ ' + esc(c.redFlags.join(" · ")) + "</div>" : "") +
+      (c.ring ? '<div class="flag ringnote" data-ring-note="1">' + ringBadge(c) + " " + esc(c.ring.names.join(" + ")) + " look like one trader (Polywhaler cluster, " + Math.round((c.ring.conf || 0) * 100) + "% confidence), so their agreement may count one trader twice. Warning only; the pick and its rank are unchanged.</div>" : "") +
       checklist(c) + orcaBlock(c) + proBlock(c.pro) + lad +
       '<div class="note" style="margin-top:8px">Score ' + esc(c.score) + " · whale money " + usd(c.usd) + (c.agree > 1 ? " · " + c.agree + " whales" : "") + "</div>" +
       "</article>";
@@ -343,6 +358,7 @@
   ];
   var moreTabs = [
     ["alerts", "Alerts", (D.alerts || []).length],
+    ["finds", "Screener finds", (D.screenerFinds || []).length],
     ["top", "Top 100", ((D.top100 || {}).rows || []).length],
     ["cash", "Cash-out", ((D.cashout || {}).precision || []).length],
     ["how", "How it works"]
@@ -399,6 +415,11 @@
     (deck.filter(soccer).length ? '<h2 class="sec">On deck</h2>' + list(deck.filter(soccer), true, "") : "") + "</section>";
   html += '<section data-panel="all" hidden><h2 class="sec">Every candidate this scan</h2><p class="note">Everything this page read from the Polymarket scanner, with what it did and why. Started games are hidden. Nothing here changes the pick rules.</p>' +
     decisions(function () { return true; }, "") + "</section>";
+  var SF = D.screenerFinds || [];
+  html += '<section data-panel="finds" hidden><h2 class="sec">Screener finds · proven sports wallets not tracked yet</h2><p class="note">OrcaLayer screener: sports 60%+ of trades, 100+ resolved, 55%+ win rate, 5%+ ROI, $50k+ profit, active in the last 14 days, no bots or farmers. Candidates only: they are <b>not</b> in the pick pool and change no pick unless Noel OKs it. A 🔎 badge marks them on a card if they back a pick.</p>' +
+    (SF.length ? '<div class="card tw"><table class="t"><tr><th>Wallet</th><th>Resolved</th><th>Win rate</th><th>ROI</th><th>Profit</th><th>Avg bet</th></tr>' + SF.map(function (x) {
+      return "<tr><td>" + (x.url ? '<a href="' + esc(x.url) + '" target="_blank" rel="noopener">' + esc(x.name) + "</a>" : esc(x.name)) + "</td><td>" + esc(x.resolved) + "</td><td>" + esc(x.wr) + "%</td><td>" + esc(x.roi) + "%</td><td>" + usd(x.pnl) + "</td><td>" + usd(x.avg) + "</td></tr>";
+    }).join("") + "</table></div>" : '<div class="empty">No new screener candidates this scan.</div>') + "</section>";
   html += '<section data-panel="alerts" hidden><h2 class="sec">Smart-money alerts · $1,000+ sports buys, last 12h</h2>' + ((D.alerts || []).length ? D.alerts.map(function (a) {
     return '<div class="card"><div class="mini"><div class="l"><b>' + esc(a.name || "whale") + "</b> " + (a.smart ? '<span class="b g">Smart</span>' : "") + ' <span class="b n">' + (a.wr != null ? a.wr.toFixed(0) + "% WR" : "") + '</span><div style="margin-top:4px">' + esc(a.question) + " — <b>" + esc(a.side) + "</b> at " + c100(a.price) + '</div><div class="note">' + a.ago + " min ago · now " + c100(a.now) + (a.kalshi ? ' · <a href="' + esc(a.kalshi.url) + '" target="_blank" rel="noopener">Kalshi ' + esc(a.kalshi.yesNo) + " ↗</a>" : " · no Kalshi match") + '</div></div><div class="r"><b style="color:var(--text)">' + usd(a.usd) + "</b></div></div></div>";
   }).join("") : '<div class="empty">No $1,000+ smart-money sports buys in the last 12 hours.</div>') + "</section>";
