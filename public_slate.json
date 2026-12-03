@@ -1,21 +1,8 @@
 {
  "source": "precision",
- "ts": 1796327525,
- "updatedAt": "Thu Dec 3 · 11:52 AM PT",
+ "ts": 1796328955,
+ "updatedAt": "Thu Dec 3 · 12:15 PM PT",
  "picks": [
-  {
-   "ticker": "KXEPLGAME-26DEC03TOTFUL-TOT",
-   "yesNo": "Yes",
-   "side": "YES · Tottenham",
-   "game": "Tottenham Hotspur vs Fulham",
-   "startTs": 1796328000,
-   "lane": "p-soccer",
-   "verdict": "STRONG",
-   "price": 0.51,
-   "maxPay": 0.54,
-   "url": "https://kalshi.com/markets/kxeplgame/english-premier-league-game/kxeplgame-26dec03totful",
-   "combo": false
-  },
   {
    "ticker": "KXNFLTOTAL-26DEC03KCLAR-45",
    "yesNo": "No",
@@ -79,19 +66,6 @@
    "price": 0.62,
    "maxPay": 0.68,
    "url": "https://kalshi.com/markets/kxcs2game/counter-strike-2-game/kxcs2game-26dec040130lgcg2",
-   "combo": false
-  },
-  {
-   "ticker": "KXEPLTOTAL-26DEC03TOTFUL-5",
-   "yesNo": "No",
-   "side": "NO · Over 4.5 goals scored",
-   "game": "Tottenham Hotspur vs Fulham",
-   "startTs": 1796328000,
-   "lane": "p-soccer",
-   "verdict": "LEAN",
-   "price": 0.89,
-   "maxPay": 0.91,
-   "url": "https://kalshi.com/markets/kxepltotal/english-premier-league-total-goals/kxepltotal-26dec03totful",
    "combo": false
   }
  ]
