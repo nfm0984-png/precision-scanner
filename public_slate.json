@@ -1,7 +1,7 @@
 {
  "source": "precision",
- "ts": 1796328955,
- "updatedAt": "Thu Dec 3 · 12:15 PM PT",
+ "ts": 1796331880,
+ "updatedAt": "Thu Dec 3 · 1:04 PM PT",
  "picks": [
   {
    "ticker": "KXNFLTOTAL-26DEC03KCLAR-45",
@@ -37,22 +37,9 @@
    "startTs": 1796346900,
    "lane": "e-lead",
    "verdict": "LEAN",
-   "price": 0.52,
+   "price": 0.53,
    "maxPay": 0.57,
    "url": "https://kalshi.com/markets/kxnflspread/pro-football-spread/kxnflspread-26dec03kclar",
-   "combo": false
-  },
-  {
-   "ticker": "KXNHLSPREAD-26DEC03NJOTT-OTT2",
-   "yesNo": "No",
-   "side": "NO · Ottawa wins by over 1.5 goals",
-   "game": "Devils vs. Senators",
-   "startTs": 1796342400,
-   "lane": "e-lead",
-   "verdict": "LEAN",
-   "price": 0.66,
-   "maxPay": 0.72,
-   "url": "https://kalshi.com/markets/kxnhlspread/nhl-spread/kxnhlspread-26dec03njott",
    "combo": false
   },
   {
@@ -63,7 +50,7 @@
    "startTs": 1796365800,
    "lane": "p-one",
    "verdict": "LEAN",
-   "price": 0.62,
+   "price": 0.63,
    "maxPay": 0.68,
    "url": "https://kalshi.com/markets/kxcs2game/counter-strike-2-game/kxcs2game-26dec040130lgcg2",
    "combo": false
