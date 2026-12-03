@@ -1000,6 +1000,18 @@ def main():
         "notesStats": page_notes.get("notesStats"), "polywhaler": page_notes.get("polywhaler"),
         "rules": {"minStake": rules.MIN_STAKE_USD, "maxSlip": rules.MAX_SLIP, "maxPrice": rules.MAX_PRICE, "horizon": rules.HORIZON_DAYS},
     }
+    try:  # display only: top every shown capper's last-20 strip up from their full settled history (never padded)
+        from lib import history  # noqa: E402
+        nw = {}
+        for c in cands:
+            for x in c.get("people") or []:
+                if x.get("wallet") and x.get("name"):
+                    nw[str(x["name"]).lower()] = x["wallet"]
+        dash["last20Fill"] = history.apply(dash, nw)
+        print("last20 fill", json.dumps({k: v for k, v in dash["last20Fill"].items() if k != "shortNames"}), dash["last20Fill"]["shortNames"][:12])
+    except Exception as e:  # noqa: BLE001
+        print("last20 fill error", type(e).__name__)
+    orca.save()
     write_json(os.path.join(DOCS, "data.json"), encrypt(dash, gate, pw), compact=True)
     slate = {"source": "precision", "ts": now, "updatedAt": pt(now), "picks": [
         {"ticker": c["ticker"], "yesNo": c["yesNo"], "side": c["sideText"], "game": c.get("game"), "startTs": c.get("startTs"),
