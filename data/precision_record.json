@@ -470,8 +470,9 @@
    "startTs": 1796257800,
    "firstTs": 1796220535,
    "lastSeenTs": 1796223766,
-   "status": "open",
-   "result": ""
+   "status": "win",
+   "result": "W",
+   "gradedTs": 1796265026
   },
   "2026-12-02|KXLALIGASPREAD-26DEC02RSORMA-RMA2|YES": {
    "ticker": "KXLALIGASPREAD-26DEC02RSORMA-RMA2",
@@ -623,7 +624,7 @@
    "pro": "OK",
    "startTs": 1796268600,
    "firstTs": 1796250946,
-   "lastSeenTs": 1796260347,
+   "lastSeenTs": 1796265026,
    "status": "open",
    "result": ""
   },
@@ -643,16 +644,16 @@
    "price": 0.52,
    "band": "40–54¢",
    "agree": 1,
-   "verdict": "STRONG",
+   "verdict": "LEAN",
    "tier": "proven",
    "pro": "OK",
    "startTs": 1796268600,
    "firstTs": 1796250946,
-   "lastSeenTs": 1796260347,
+   "lastSeenTs": 1796265026,
    "status": "open",
    "result": ""
   }
  },
- "updatedTs": 1796260347,
- "updatedAt": "Wed Dec 2 · 5:12 PM PT"
+ "updatedTs": 1796265026,
+ "updatedAt": "Wed Dec 2 · 6:30 PM PT"
 }
