@@ -76,7 +76,7 @@ def precision_double(picks):
             if best is None or sc > best[0]:
                 best = (sc, a, b)
     if not best:
-        return {"empty": True, "message": "No Precision Double right now (needs two STRONG/GOOD singles from different games within 6 hours)."}
+        return {"empty": True, "message": "No Kalshi Double right now (needs two STRONG/GOOD singles from different games within 6 hours)."}
     _, a, b = best
     price = round(a["price"] * b["price"], 3)
     return {"empty": False, "price": price, "payout": round(1 / price, 2) if price else None,

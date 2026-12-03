@@ -1,4 +1,4 @@
-# Precision Scanner
+# Kalshi Scanner (repo: precision-scanner)
 
 **Paper / display only. Never places a bet.** Live page: https://nfm0984-png.github.io/precision-scanner/ (same passcode as the Polymarket Scanner).
 
