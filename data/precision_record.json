@@ -706,8 +706,9 @@
    "startTs": 1796322600,
    "firstTs": 1796268225,
    "lastSeenTs": 1796321560,
-   "status": "open",
-   "result": ""
+   "status": "win",
+   "result": "W",
+   "gradedTs": 1796333820
   },
   "2026-12-03|KXCS2GAME-26DEC030630NIPAUR-AUR|YES": {
    "ticker": "KXCS2GAME-26DEC030630NIPAUR-AUR",
@@ -782,7 +783,7 @@
    "pro": "OK",
    "startTs": 1796344200,
    "firstTs": 1796315640,
-   "lastSeenTs": 1796331880,
+   "lastSeenTs": 1796333820,
    "status": "open",
    "result": ""
   },
@@ -833,7 +834,7 @@
    "pro": "OK",
    "startTs": 1796346900,
    "firstTs": 1796319173,
-   "lastSeenTs": 1796331880,
+   "lastSeenTs": 1796333820,
    "status": "open",
    "result": ""
   },
@@ -933,7 +934,7 @@
    "pro": "OK",
    "startTs": 1796346900,
    "firstTs": 1796326630,
-   "lastSeenTs": 1796331880,
+   "lastSeenTs": 1796333820,
    "status": "open",
    "result": ""
   },
@@ -983,11 +984,11 @@
    "pro": "OK",
    "startTs": 1796365800,
    "firstTs": 1796327525,
-   "lastSeenTs": 1796331880,
+   "lastSeenTs": 1796333820,
    "status": "open",
    "result": ""
   }
  },
- "updatedTs": 1796331880,
- "updatedAt": "Thu Dec 3 · 1:04 PM PT"
+ "updatedTs": 1796333820,
+ "updatedAt": "Thu Dec 3 · 1:37 PM PT"
 }

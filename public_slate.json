@@ -1,7 +1,7 @@
 {
  "source": "precision",
- "ts": 1796331880,
- "updatedAt": "Thu Dec 3 · 1:04 PM PT",
+ "ts": 1796333820,
+ "updatedAt": "Thu Dec 3 · 1:37 PM PT",
  "picks": [
   {
    "ticker": "KXNFLTOTAL-26DEC03KCLAR-45",
@@ -24,7 +24,7 @@
    "startTs": 1796344200,
    "lane": "p-one",
    "verdict": "STRONG",
-   "price": 0.5,
+   "price": 0.51,
    "maxPay": 0.56,
    "url": "https://kalshi.com/markets/kxnbaspread/nba-spread/kxnbaspread-26dec03wasmia",
    "combo": false
@@ -50,7 +50,7 @@
    "startTs": 1796365800,
    "lane": "p-one",
    "verdict": "LEAN",
-   "price": 0.63,
+   "price": 0.62,
    "maxPay": 0.68,
    "url": "https://kalshi.com/markets/kxcs2game/counter-strike-2-game/kxcs2game-26dec040130lgcg2",
    "combo": false
