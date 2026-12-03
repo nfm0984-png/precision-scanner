@@ -1,7 +1,7 @@
 {
  "source": "precision",
- "ts": 1796338003,
- "updatedAt": "Thu Dec 3 · 2:46 PM PT",
+ "ts": 1796339379,
+ "updatedAt": "Thu Dec 3 · 3:09 PM PT",
  "picks": [
   {
    "ticker": "KXNFLTOTAL-26DEC03KCLAR-45",
@@ -37,7 +37,7 @@
    "startTs": 1796365800,
    "lane": "p-one",
    "verdict": "LEAN",
-   "price": 0.62,
+   "price": 0.61,
    "maxPay": 0.68,
    "url": "https://kalshi.com/markets/kxcs2game/counter-strike-2-game/kxcs2game-26dec040130lgcg2",
    "combo": false
