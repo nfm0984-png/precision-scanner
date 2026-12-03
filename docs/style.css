@@ -167,3 +167,10 @@ table.t td{padding:8px;border-bottom:1px solid var(--line2);vertical-align:top}
 /* Dec 3 display-only note chips (Smart Money, Screener find, Capper ring) */
 .smc{font-size:10.5px;padding:2px 7px;margin-left:6px;vertical-align:2px}
 .flag.ringnote{background:#FEF2F2;color:#991B1B}
+/* Kalshi big money cards (same card as picks) */
+.card.tape .tapetitle{font-size:19px;font-weight:850;letter-spacing:-.01em;line-height:1.25;margin:2px 0 4px;overflow-wrap:anywhere}
+.card.tape .tapelegs li{padding:7px 10px;font-size:14px;line-height:1.35}
+.card.tape .side{font-size:16px;padding:9px 12px}
+.tapeline{font-weight:700;color:var(--text)}
+details.tapemore{margin-top:4px}details.tapemore>summary{list-style:none;display:block;text-align:center;cursor:pointer;margin:4px 0 12px}
+details.tapemore>summary::-webkit-details-marker{display:none}

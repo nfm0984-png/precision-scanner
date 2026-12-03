@@ -201,21 +201,60 @@
     var h = Math.round(m / 60);
     return h + "h ago";
   }
+  // Kalshi big money (Polywhaler tape): same card layout as the main picks. Display only.
+  function tapeRows() {
+    var T = D.kalshiTape || {}, raw = T.rows || [], by = {}, out = [];
+    raw.forEach(function (r) {  // merge fills on the same market + side (older data may not be merged yet)
+      var k = [r.ticker, r.side, r.outcome].join("|");
+      var m = by[k];
+      if (!m) { m = by[k] = Object.assign({}, r, { fills: r.fills || 1, _px: (r.price || 0) * (r.usd || 0) }); out.push(m); return; }
+      m.fills += r.fills || 1; m.usd = (m.usd || 0) + (r.usd || 0); m._px += (r.price || 0) * (r.usd || 0); m.ts = Math.max(m.ts || 0, r.ts || 0);
+    });
+    out.forEach(function (m) { if (m.usd) m.price = m._px / m.usd; });
+    return out.filter(function (m) { return m.price == null || (m.price < 0.95 && m.price > 0.05); }).sort(function (a, b) { return (b.usd || 0) - (a.usd || 0); });
+  }
+  function tapeLegs(r) {
+    if (r.legs && r.legs.length) return r.legs;
+    return String(r.title || "").split(",").map(function (x) { return x.trim(); }).filter(Boolean).map(function (x) {
+      var m = /^(yes|no)\s+(.*)$/i.exec(x);
+      return { label: (m ? m[2] : x).replace(/:\s*/, " "), side: m ? m[1].toUpperCase() : "YES" };
+    });
+  }
+  function tapeCard(r, i) {
+    var parlay = /^KXMVE/.test(r.ticker || "") || (r.legs || []).length > 1;
+    var legsL = parlay ? tapeLegs(r) : [];
+    var no = String(r.outcome || "").toLowerCase() === "no";
+    var sell = String(r.side || "").toUpperCase() === "SELL";
+    var title = parlay ? "Parlay (" + legsL.length + " legs)" : (r.label || r.yesSub || r.title || r.ticker || "Kalshi market");
+    var ctx = !parlay && r.ctx && !/^will /i.test(r.ctx) ? r.ctx : "";
+    var url = r.url || "https://kalshi.com/";
+    var legsHtml = parlay ? '<ul class="legs tapelegs">' + legsL.map(function (l) {
+      var lno = String(l.side || "").toUpperCase() === "NO";
+      return "<li>" + (lno ? "🔴" : "🟢") + " <b>" + (lno ? "NO · " : "") + esc(l.label) + "</b>" + (l.ctx && !/^will /i.test(l.ctx) ? '<span class="note"> · ' + esc(l.ctx) + "</span>" : "") + "</li>";
+    }).join("") + "</ul>" : "";
+    return '<article class="card pick tape" data-tape-row="1">' +
+      '<div class="row1"><span class="rank">#' + (i + 1) + "</span>" +
+      '<span class="b ' + (sell ? "r" : "g") + '">' + (sell ? "SELL" : "BUY") + "</span>" +
+      '<span class="b ' + (no ? "r" : "bl") + '">' + (no ? "NO" : "YES") + "</span>" +
+      (parlay ? '<span class="b v">Parlay · ' + legsL.length + " legs</span>" : "") +
+      ((r.fills || 1) > 1 ? '<span class="b n">' + r.fills + " fills</span>" : "") + "</div>" +
+      (ctx ? '<div class="mtitle">' + esc(ctx) + "</div>" : "") +
+      '<div class="tapetitle">' + esc(title) + "</div>" + legsHtml +
+      '<div class="side ' + (sell ? "no" : "yes") + '">' + (sell ? "SOLD " : "BOUGHT ") + (no ? "NO" : "YES") + " at " + c100(r.price) + "</div>" +
+      '<div class="form"><div class="fhead">Kalshi bettor</div><div class="frow leadrow"><div class="fline"><b class="amt lead">' + money(r.usd || 0) + '</b></div><div class="fname">' + esc(r.trader || "Kalshi whale") + (r.kalshiRank ? ' <span class="role oth">Kalshi #' + esc(r.kalshiRank) + "</span>" : "") + "</div></div></div>" +
+      '<div class="meta">' + esc(tapeAgo(r.ts)) + " · " + c100(r.price) + " · " + (1 / Math.max(r.price || 1, 0.01)).toFixed(2) + "× payout</div>" +
+      '<div class="actions"><a class="btn k" href="' + esc(url) + '" target="_blank" rel="noopener">Open on Kalshi ↗</a></div></article>';
+  }
   function tapeBlock() {
-    var T = D.kalshiTape || {}, rows = T.rows || [];
+    var rows = tapeRows();
     if (!rows.length) return "";
-    var body = rows.map(function (r) {
-      return '<div class="card"><div class="mini"><div class="l"><b>' + usd(r.usd) + "</b> " +
-        (r.side || r.outcome ? '<span class="b n">' + esc(r.side || r.outcome) + "</span>" : "") +
-        '<div style="margin-top:4px;font-weight:650">' + esc(r.title || r.ticker || "Kalshi market") + "</div>" +
-        '<div class="note">' + esc(r.trader || "whale") + (r.kalshiRank ? " · Kalshi #" + r.kalshiRank : "") +
-        (r.ts ? " · " + tapeAgo(r.ts) : "") + (r.price != null ? " · " + c100(r.price) : "") +
-        (r.category ? " · " + esc(r.category) : "") + "</div></div></div></div>";
-    }).join("");
-    return '<h2 class="sec">Kalshi big money · $10k+ sports, last 24h · ' + rows.length + '</h2>' +
-      '<p class="note">Polywhaler tape of the largest Kalshi sports bets. Display only — it does not change which picks qualify.' +
-      (T.total ? " Total " + usd(T.total) + "." : "") +
-      (T.esportsDropped ? " " + T.esportsDropped + " esports fills hidden." : "") + "</p>" + body;
+    var tot = rows.reduce(function (a, r) { return a + (r.usd || 0); }, 0);
+    var T = D.kalshiTape || {};
+    var tip = "From Polywhaler. Display only: never used to rank picks. Fills on the same market and side are merged; bets at 95¢+ or 5¢ or less are hidden" + (T.esportsDropped ? "; " + T.esportsDropped + " esports fills removed" : "") + ".";
+    var top = rows.slice(0, 10), more = rows.slice(10);
+    return '<h2 class="sec">Kalshi big money</h2><p class="note tapeline" title="' + esc(tip) + '">Biggest Kalshi sports bets, last 24h · ' + rows.length + " bets · " + usd(tot) + "</p>" +
+      top.map(tapeCard).join("") +
+      (more.length ? '<details class="tapemore"><summary class="btn">Show more (' + more.length + ")</summary>" + more.map(function (r, j) { return tapeCard(r, j + 10); }).join("") + "</details>" : "");
   }
   function agreeChip(c) {
     var n = (c.people || []).filter(function (x) { return x.stake >= 1000; }).length || c.bigN || c.agree || 0;
