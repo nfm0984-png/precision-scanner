@@ -250,4 +250,5 @@ def rings(wallets, by_wallet):
 
 
 def stats():
+    STATS["scannerToday"] = int(_usage_local().get("calls") or 0)
     return {k: STATS[k] for k in ("calls", "cached", "blocked", "accountUsedToday", "dailyLimit", "scannerToday", "guard")} | {"errors": STATS["errors"][:5]}
