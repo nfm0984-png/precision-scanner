@@ -1,21 +1,8 @@
 {
  "source": "precision",
- "ts": 1796268225,
- "updatedAt": "Wed Dec 2 · 7:23 PM PT",
+ "ts": 1796269829,
+ "updatedAt": "Wed Dec 2 · 7:50 PM PT",
  "picks": [
-  {
-   "ticker": "KXNBATOTAL-26DEC02MINLAC-217",
-   "yesNo": "No",
-   "side": "NO · Over 216.5 points",
-   "game": "LA Clippers vs Minnesota Timberwolves",
-   "startTs": 1796268600,
-   "lane": "e-lead",
-   "verdict": "STRONG",
-   "price": 0.4,
-   "maxPay": 0.58,
-   "url": "https://kalshi.com/markets/kxnbatotal/nba-total/kxnbatotal-26dec02minlac",
-   "combo": false
-  },
   {
    "ticker": "KXCOPADELREYTOTAL-26DEC03PASSEV-3",
    "yesNo": "Yes",
@@ -53,19 +40,6 @@
    "price": 0.57,
    "maxPay": 0.63,
    "url": "https://kalshi.com/markets/kxcs2game/counter-strike-2-game/kxcs2game-26dec030630nipaur",
-   "combo": false
-  },
-  {
-   "ticker": "KXNBASPREAD-26DEC02MINLAC-MIN5",
-   "yesNo": "Yes",
-   "side": "YES · Minnesota wins by over 4.5 points",
-   "game": "LA Clippers vs Minnesota Timberwolves",
-   "startTs": 1796268600,
-   "lane": "p-one",
-   "verdict": "LEAN",
-   "price": 0.48,
-   "maxPay": 0.57,
-   "url": "https://kalshi.com/markets/kxnbaspread/nba-spread/kxnbaspread-26dec02minlac",
    "combo": false
   }
  ]
