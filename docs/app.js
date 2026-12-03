@@ -30,15 +30,15 @@
     }).join("") + "</ul></details>";
   }
   function dotsRow(d, none, x) {
-    var real = x && x.fpnl != null && x.fset != null;  // Kalshi Scanner real last-20 settled bets
-    d = String(d || "").replace(/[^WLP]/g, "").slice(real ? -20 : -10);
-    if (!d) return none ? '<div class="dots"><span class="dcap">No history yet</span></div>' : "";
-    var w = (d.match(/W/g) || []).length, l = (d.match(/L/g) || []).length, cap = "Last " + d.length + ": " + w + "-" + l;
-    if (real) {
-      var pn = x.fpnl, ab = Math.abs(pn), k = ab >= 1e6 ? (ab / 1e6).toFixed(2) + "M" : ab >= 1e4 ? (ab / 1e3).toFixed(1) + "k" : Math.round(ab).toLocaleString();
-      cap = (x.fset >= 20 ? "Last 20" : "Last " + x.fset + " of 20") + ": " + w + "W-" + l + "L · " + (pn >= 0 ? "+$" : "-$") + k;
-    }
-    return '<div class="dots" title="' + cap + ' (oldest → newest; newest ringed)">' + d.split("").map(function (ch, i) { return '<i class="dot ' + (ch === "W" ? "w" : ch === "L" ? "l" : "p") + (i === d.length - 1 ? " newest" : "") + '"></i>'; }).join("") + '<span class="dcap">' + cap + "</span></div>";
+    // Last-20 strip (same look as the Polymarket scanner): 20 slots, oldest left, newest ringed, "N of 20", W-L and P&L.
+    d = String(d || "").replace(/[^WLP]/g, "").slice(-20);
+    if (!d) return none ? '<div class="dots"><span class="dcap">No settled history yet</span></div>' : "";
+    var w = (d.match(/W/g) || []).length, l = (d.match(/L/g) || []).length, pn = x && x.fpnl != null ? Number(x.fpnl) : null;
+    var cap = (d.length >= 20 ? "Last 20 settled" : "Last " + d.length + " of 20 settled") + ": " + w + "W-" + l + "L";
+    if (pn != null && !isNaN(pn)) { var ab = Math.abs(pn), k = ab >= 1e6 ? (ab / 1e6).toFixed(2) + "M" : ab >= 1e4 ? (ab / 1e3).toFixed(1) + "k" : Math.round(ab).toLocaleString(); cap += " · " + (pn >= 0 ? "+$" : "-$") + k; }
+    var empty = ""; for (var e = d.length; e < 20; e++) empty += '<i class="dot e" title="No settled bet yet"></i>';
+    return '<div class="dots" data-last20="' + d.length + '" title="Oldest left, newest right (ringed)"><div class="dgrid">' + empty + d.split("").map(function (ch, i) { return '<i class="dot ' + (ch === "W" ? "w" : ch === "L" ? "l" : "p") + (i === d.length - 1 ? " newest" : "") + '" title="' + (ch === "W" ? "Win" : ch === "L" ? "Loss" : "Push") + (i === d.length - 1 ? " (newest)" : "") + '"></i>'; }).join("") +
+      '</div><div class="dends"><span>◂ oldest</span><span>newest ▸</span></div><span class="dcap ' + (pn == null ? "" : pn >= 0 ? "pos" : "neg") + '">' + esc(cap) + "</span></div>";
   }
   var EMO = [[/NBA|NCAAB|WNBA|Basketball/i, "🏀"], [/NFL|NCAAF|CFB|Football/i, "🏈"], [/NHL|Hockey/i, "🏒"], [/Soccer/i, "⚽"], [/MLB|Baseball/i, "⚾"],
     [/Tennis/i, "🎾"], [/UFC|MMA|Boxing/i, "🥊"], [/Esports/i, "🎮"], [/Golf|PGA/i, "⛳"]];
@@ -62,11 +62,11 @@
   }
   function sizeBadge(x) { var t = sizeTag(x); return t ? " " + t : ""; }
   function recLine(x) {
-    var r = x.rec || [], sr = x.sportRec || {}, bits = [];
-    if (r[0] != null) bits.push(r[0] + "-" + r[1] + " overall");
-    if (x.roi != null) bits.push(pct(x.roi) + " ROI");
-    if (sr.n) bits.push((sr.sport || "Sport") + " " + sr.w + "-" + sr.l + (sr.roi != null ? " (" + pct(sr.roi) + ")" : ""));
-    return bits.length ? '<div class="frec">' + esc(bits.join(" · ")) + "</div>" : "";
+    var r = x.rec || [], sr = x.sportRec || {}, chips = [];
+    if (r[0] != null) chips.push('<span class="chip" title="All-time graded record">All-time<b>' + r[0] + "–" + r[1] + "</b></span>");
+    if (x.roi != null) chips.push('<span class="chip ' + (x.roi >= 0 ? "pos" : "neg") + '">ROI<b>' + pct(x.roi) + "</b></span>");
+    if (sr.n) chips.push('<span class="chip ' + (sr.roi != null && sr.roi < 0 ? "neg" : "") + '">' + esc(sr.sport || "Sport") + "<b>" + sr.w + "–" + sr.l + "</b>" + (sr.roi != null ? " (" + pct(sr.roi) + ")" : "") + "</span>");
+    return chips.length ? '<div class="chips">' + chips.join("") + "</div>" : "";
   }
   function amt(x, lead) { return x.stake > 0 ? '<b class="amt' + (lead ? " lead" : "") + '">' + money(x.stake) + "</b>" : '<span class="amt na">amount not public</span>'; }
   function roleChip(x, i) {
@@ -152,6 +152,11 @@
       return "<li>" + (no ? "🔴" : "🟢") + " <b>" + esc(l.title || l.label) + " — " + esc((l.yesNo || "").toUpperCase()) + '</b><div class="note">' + esc(l.game || "") + (l.ask != null ? " · leg " + c100(l.ask) : "") + (l.pro ? " · pro-check " + esc(l.pro.verdict) : "") + ' · <a href="' + esc(l.url) + '" target="_blank" rel="noopener">Open leg ↗</a></div></li>';
     }).join("") + "</ul>";
   }
+  function agreeChip(c) {
+    var n = (c.people || []).filter(function (x) { return x.stake >= 1000; }).length || c.bigN || c.agree || 0;
+    return n ? '<span class="agree" title="Cappers with $1,000+ on this same side">' + (n > 1 ? n + " agree" : "1 capper") + "</span>" : "";
+  }
+  function todayLong() { try { return new Date().toLocaleDateString("en-US", { timeZone: "America/Los_Angeles", weekday: "long", month: "long", day: "numeric" }); } catch (e) { return ""; } }
   function card(c, i, deck, rank) {
     var yes = (c.yesNo || "") === "Yes";
     var mk = c.market || {};
@@ -160,7 +165,7 @@
     var lad = (c.ladder || []).length ? '<details><summary>Other lines on this game (' + c.ladder.length + ")</summary>" + c.ladder.map(function (l) { return '<div class="note" style="padding:3px 0">' + esc(l.copyLine) + " · " + c100(l.price) + ' · <a href="' + esc(l.url) + '" target="_blank" rel="noopener">open</a></div>'; }).join("") + "</details>" : "";
     var where = live ? '<span class="b a">Live</span>' : (c.onDeck || deck ? '<span class="b bl">On deck</span>' : "");
     return '<article class="card pick">' +
-      '<div class="row1"><span class="rank">#' + (rank != null ? rank : (i + 1)) + "</span>" + vBadge(c.verdict) + where + (c.double ? '<span class="b g">★ Double</span>' : "") + laneChip(c.lane) +
+      '<div class="row1"><span class="rank">#' + (rank != null ? rank : (i + 1)) + "</span>" + vBadge(c.verdict) + agreeChip(c) + where + (c.double ? '<span class="b g">★ Double</span>' : "") + laneChip(c.lane) +
       '<span class="b n">' + esc(c.sport) + '</span><span class="b n">' + esc(c.band) + "</span>" + '<span class="b ' + (c.tier === "proven" ? "bl" : "a") + '">' + (c.tier === "proven" ? "Proven record" : "Small sample") + "</span>" + proBadge(c.pro) + "</div>" +
       matchLine(c.sportT || c.sport, c.matchupFull || c.matchup) +
       formStrip(c) +
@@ -269,11 +274,22 @@
   var start = (location.hash || "#picks").slice(1);
   if (alias[start]) start = alias[start];
   var feeds = D.feeds || {};
-  var html = '<header class="top"><div class="brand"><h1><i></i>Precision Scanner</h1><div class="brand-actions"><button type="button" class="refresh-now" id="refresh-now" data-refresh-now="1" aria-label="Refresh now — start a Precision scan">Refresh now</button><div class="upd">Updated ' + esc(D.updatedAt || "—") +
-    "<br>Poly " + esc(feeds.poly || "—") + '<br>paper only</div></div></div><div class="refresh-status" id="refresh-status" hidden></div><nav class="tabs" role="tablist">' +
-    primaryTabs.map(function (t) { return '<button data-tab="' + t[0] + '" aria-selected="' + (t[0] === start) + '">' + esc(t[1]) + (t[2] != null ? '<span class="n">' + t[2] + "</span>" : "") + "</button>"; }).join("") +
-    '</nav><nav class="tabs more" role="tablist">' +
-    moreTabs.map(function (t) { return '<button data-tab="' + t[0] + '" aria-selected="' + (t[0] === start) + '">' + esc(t[1]) + (t[2] != null ? '<span class="n">' + t[2] + "</span>" : "") + "</button>"; }).join("") + '</nav></header><div class="wrap">';
+  var MORE_KEYS = {}; moreTabs.forEach(function (t) { MORE_KEYS[t[0]] = true; });
+  // Declutter: the main bar keeps Top picks, On deck, Ranked; every other tab lives under "More" (still one tap away).
+  var mainKeys = ["picks", "deck", "ranked"];
+  var mainTabs = mainKeys.map(function (k) { return tabs.filter(function (t) { return t[0] === k; })[0]; });
+  var restTabs = tabs.filter(function (t) { return mainKeys.indexOf(t[0]) < 0; });
+  var moreOpen = restTabs.some(function (t) { return t[0] === start; });
+  function tabBtn(t) { return '<button data-tab="' + t[0] + '" aria-selected="' + (t[0] === start) + '">' + esc(t[0] === "picks" ? "Top picks" : t[1]) + (t[2] != null ? '<span class="n">' + t[2] + "</span>" : "") + "</button>"; }
+  var html = '<header class="top"><nav class="tabs" role="tablist">' + mainTabs.map(tabBtn).join("") +
+    '<button type="button" class="moretoggle" id="more-toggle" aria-expanded="' + moreOpen + '">More ▾</button></nav>' +
+    '<nav class="tabs more" id="more-tabs" role="tablist"' + (moreOpen ? "" : " hidden") + ">" + restTabs.map(tabBtn).join("") + "</nav></header>" +
+    '<div class="wrap"><section class="hero"><div class="date">📅 ' + esc(todayLong()) + "</div><h1>Precision Scanner</h1>" +
+    '<div class="sub">The short list: the best Polymarket whale picks, best first.</div>' +
+    '<div class="fresh" id="fresh" data-freshness="1"></div>' +
+    '<div class="herobtns"><button type="button" class="refresh-now" id="refresh-now" data-refresh-now="1" aria-label="Refresh now — start a Precision scan">↻ Refresh now</button></div>' +
+    '<div class="feeds"><span class="lbl">Full feeds</span><a href="https://nfm0984-png.github.io/whale-scanner-kexg2auz/" target="_blank" rel="noopener">Polymarket Scanner ↗</a><a href="https://nfm0984-png.github.io/scanner-paper-race/" target="_blank" rel="noopener">Scoreboard ↗</a></div></section>' +
+    '<div class="refresh-status" id="refresh-status" hidden></div>';
 
   var rejected = (D.counts || {}).rejected || {};
   var whyBits = Object.keys(rejected).map(function (k) { return rejected[k] + " " + k; });
@@ -285,7 +301,7 @@
   html += '<div class="summary"><div class="stat"><div class="l">Today</div><div class="v">' + picks.length + '</div></div><div class="stat"><div class="l">On deck</div><div class="v">' + deck.length + '</div></div><div class="stat"><div class="l">Record</div><div class="v">' + (all.w || 0) + "–" + (all.l || 0) + '</div></div><div class="stat"><div class="l">P&amp;L at $1</div><div class="v ' + cls(all.pnl) + '">' + signed(all.pnl || 0) + "</div></div></div>";
   if ((D.errors || []).length) html += '<div class="flag">' + esc(D.errors.join(" · ")) + "</div>";
   html += '<section data-panel="picks"><p class="slate">' + esc(slateNote) + "</p>" +
-    '<h2 class="sec">Today\'s precision picks</h2>' + list(picks, false, "No qualifying picks right now. Nothing passed every rule, so nothing is forced — check On deck for later games, or All candidates to see what was cut and why.") +
+    '<h2 class="sec">Top picks today</h2>' + list(picks, false, "No qualifying picks right now. Nothing passed every rule, so nothing is forced — check On deck for later games, or All candidates to see what was cut and why.") +
     '<h2 class="sec">Precision Double</h2>' + doubleCard(D.double) + "</section>";
   html += '<section data-panel="deck" hidden><h2 class="sec">On deck · later this week (not in today\'s window, not graded yet)</h2><p class="note">These already have an elite capper and passed the same gates. They move into Today after 7 PM PT the evening before, or on the morning of the game.</p>' +
     list(deck, true, "Nothing on deck.") + "</section>";
@@ -330,13 +346,55 @@
   html += "</div>";
   document.getElementById("root").innerHTML = html;
   function show(t) {
-    document.querySelectorAll(".tabs button").forEach(function (b) { b.setAttribute("aria-selected", String(b.getAttribute("data-tab") === t)); });
+    document.querySelectorAll(".tabs button[data-tab]").forEach(function (b) { b.setAttribute("aria-selected", String(b.getAttribute("data-tab") === t)); });
     document.querySelectorAll("[data-panel]").forEach(function (p) { p.hidden = p.getAttribute("data-panel") !== t; });
+    var mt = document.getElementById("more-toggle"), mp = document.getElementById("more-tabs");
+    if (mt && mp && restTabs.some(function (r) { return r[0] === t; })) { mp.hidden = false; mt.setAttribute("aria-expanded", "true"); }
   }
-  document.querySelectorAll(".tabs button").forEach(function (b) { b.addEventListener("click", function () { var t = b.getAttribute("data-tab"); history.replaceState(null, "", "#" + t); show(t); window.scrollTo(0, 0); }); });
+  document.querySelectorAll(".tabs button[data-tab]").forEach(function (b) { b.addEventListener("click", function () { var t = b.getAttribute("data-tab"); history.replaceState(null, "", "#" + t); show(t); window.scrollTo(0, 0); }); });
+  (function () { var mt = document.getElementById("more-toggle"), mp = document.getElementById("more-tabs"); if (mt && mp) mt.addEventListener("click", function () { mp.hidden = !mp.hidden; mt.setAttribute("aria-expanded", String(!mp.hidden)); }); })();
   if (!document.querySelector('[data-panel="' + start + '"]')) start = "picks";
   show(start);
   bindRefreshNow();
+  bindFreshness();
+
+  // Freshness (display only): "Updated X min ago", amber warning past 45 min, refetch on tab focus and every 3 min.
+  function bindFreshness() {
+    var box = document.getElementById("fresh");
+    if (!box) return;
+    var STALE_MIN = 45, base = Number(D.updatedTs) || 0, latest = 0, hiddenAt = 0;
+    function ago(m) { if (m < 1) return "just now"; if (m < 60) return m + " min ago"; var h = Math.floor(m / 60), r = m % 60; return h + " h" + (r ? " " + r + " min" : "") + " ago"; }
+    function render() {
+      var mins = base ? Math.max(0, Math.floor((Date.now() / 1000 - base) / 60)) : 0, stale = !!base && mins >= STALE_MIN, newer = latest > base + 30;
+      var t = base ? new Date(base * 1000).toLocaleTimeString("en-US", { timeZone: "America/Los_Angeles", hour: "numeric", minute: "2-digit" }) + " PT" : "";
+      box.className = "fresh" + (stale ? " stale" : "");
+      box.innerHTML = '<span data-updated-ago="1">' + (stale ? "⚠ " : "● ") + "Updated " + (base ? ago(mins) + " · " + esc(t) : esc(D.updatedAt || "—")) + "</span>" +
+        (newer ? '<button type="button" class="newdata" data-new-data="1">New picks ready · reload</button>' : "") +
+        (stale ? '<span class="warn" data-stale-warning="1">Data is ' + ago(mins).replace(" ago", "") + " old (over " + STALE_MIN + " min). " + (newer ? "A newer scan is ready, tap reload." : "Tap Refresh now to run a scan.") + "</span>" : "");
+      var nb = box.querySelector(".newdata"); if (nb) nb.addEventListener("click", function () { location.reload(); });
+    }
+    function check(auto) {
+      if (!window.__RELOAD) return;
+      window.__RELOAD().then(function (next) {
+        var ts = next && Number(next.updatedTs) || 0;
+        if (ts) latest = ts;
+        render();
+        if (auto && ts > base + 30) {
+          var last = 0; try { last = Number(sessionStorage.getItem("prec-auto-reload") || "0") || 0; sessionStorage.setItem("prec-auto-reload", String(Date.now())); } catch (e) {}
+          if (Date.now() - last > 600000) location.reload();
+        }
+      }).catch(function () {});
+    }
+    document.addEventListener("visibilitychange", function () {
+      if (document.visibilityState === "hidden") { hiddenAt = Date.now(); return; }
+      var away = hiddenAt ? Date.now() - hiddenAt : 0; hiddenAt = 0; check(away >= 120000);
+    });
+    window.addEventListener("focus", function () { check(false); });
+    setInterval(function () { if (document.visibilityState !== "hidden") check(false); }, 180000);
+    setInterval(render, 30000);
+    render();
+    check(false);
+  }
 
   function bindRefreshNow() {
     var btn = document.getElementById("refresh-now");

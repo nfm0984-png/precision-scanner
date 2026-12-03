@@ -629,6 +629,12 @@ def main():
             if kf:  # Kalshi Scanner real last-20 settled bets (display only; elite inputs above are untouched)
                 x["dots"] = kf["dots"][-20:]
                 x["fpnl"], x["fset"] = kf.get("pnl"), kf.get("settled") or len(kf["dots"])
+            d20 = x.get("dots20") or ""  # display only: full last-20 strip + last-20 P&L from the Polymarket ledger (elite inputs read dots20 first, unchanged)
+            if d20:
+                x["dots"] = d20[-20:]
+                x["fset"] = len(x["dots"])
+                if x.get("pnl20") is not None:
+                    x["fpnl"] = x["pnl20"]
             if not x.get("med") and x.get("kname"):
                 x["med"] = kmed.get(x["kname"])
     tmap = poly_ticker_map(P)
