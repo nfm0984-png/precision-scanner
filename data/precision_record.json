@@ -627,8 +627,9 @@
    "startTs": 1796268600,
    "firstTs": 1796250946,
    "lastSeenTs": 1796268225,
-   "status": "open",
-   "result": ""
+   "status": "loss",
+   "result": "L",
+   "gradedTs": 1796278842
   },
   "2026-12-02|KXNBASPREAD-26DEC02MINLAC-MIN5|YES": {
    "ticker": "KXNBASPREAD-26DEC02MINLAC-MIN5",
@@ -652,8 +653,9 @@
    "startTs": 1796268600,
    "firstTs": 1796250946,
    "lastSeenTs": 1796268225,
-   "status": "open",
-   "result": ""
+   "status": "loss",
+   "result": "L",
+   "gradedTs": 1796278842
   },
   "2026-12-03|KXCOPADELREYTOTAL-26DEC03PASSEV-3|YES": {
    "ticker": "KXCOPADELREYTOTAL-26DEC03PASSEV-3",
@@ -677,7 +679,7 @@
    "pro": "OK",
    "startTs": 1796320800,
    "firstTs": 1796268225,
-   "lastSeenTs": 1796276907,
+   "lastSeenTs": 1796278842,
    "status": "open",
    "result": ""
   },
@@ -702,7 +704,7 @@
    "pro": "OK",
    "startTs": 1796322600,
    "firstTs": 1796268225,
-   "lastSeenTs": 1796276907,
+   "lastSeenTs": 1796278842,
    "status": "open",
    "result": ""
   },
@@ -752,11 +754,11 @@
    "pro": "OK",
    "startTs": 1796279400,
    "firstTs": 1796273049,
-   "lastSeenTs": 1796276907,
+   "lastSeenTs": 1796278842,
    "status": "open",
    "result": ""
   }
  },
- "updatedTs": 1796276907,
- "updatedAt": "Wed Dec 2 · 9:48 PM PT"
+ "updatedTs": 1796278842,
+ "updatedAt": "Wed Dec 2 · 10:20 PM PT"
 }
