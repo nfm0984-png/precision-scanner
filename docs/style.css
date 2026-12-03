@@ -144,3 +144,16 @@ table.t td{padding:8px;border-bottom:1px solid var(--line2);vertical-align:top}
 .coldnote{margin-top:6px;padding-top:6px;border-top:1px dashed var(--line);font-size:12px;color:var(--dim)}
 .slate{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:12px 14px;margin:12px 0;color:var(--muted);font-size:13.5px;line-height:1.5}
 @media(max-width:520px){.tabs{gap:5px}.tabs button{padding:0 10px;gap:5px;font-size:13px}.tabs button .n{padding:1px 6px;font-size:11px}.amt.lead{font-size:26px}}
+
+/* Kalshi match row: live YES/NO prices + cheaper/pricier vs Polymarket; dimmed 'Not on Kalshi' cards */
+.kx{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0 2px}
+.kxl{font-size:10px;font-weight:850;letter-spacing:.08em;text-transform:uppercase;color:var(--brand)}
+.kxp{font:700 13px var(--mono);padding:3px 9px;border-radius:999px;background:var(--soft);color:var(--muted);border:1px solid var(--line2)}
+.kxp.on{background:#E0F2FE;color:#075985;border-color:#7DD3FC;font-weight:850}
+.kxchip{font-size:12px;font-weight:800;padding:3px 9px;border-radius:999px;border:1px solid var(--line)}
+.kxchip.cheaper{background:#DCFCE7;color:#166534;border-color:#86EFAC}
+.kxchip.pricier{background:#FEF3C7;color:#92400E;border-color:#FCD34D}
+.kxchip.same{background:var(--soft);color:var(--muted)}
+.kxsub{font-size:12px;color:var(--dim)}
+.card.nok{opacity:.55;filter:grayscale(.35)}
+.card.nok .side{opacity:.9}
