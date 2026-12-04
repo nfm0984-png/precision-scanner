@@ -885,8 +885,9 @@
    "startTs": 1796342400,
    "firstTs": 1796323936,
    "lastSeenTs": 1796328955,
-   "status": "open",
-   "result": ""
+   "status": "win",
+   "result": "W",
+   "gradedTs": 1796351937
   },
   "2026-12-03|KXEPLGAME-26DEC03TOTFUL-TOT|YES": {
    "ticker": "KXEPLGAME-26DEC03TOTFUL-TOT",
@@ -986,7 +987,7 @@
    "pro": "OK",
    "startTs": 1796365800,
    "firstTs": 1796327525,
-   "lastSeenTs": 1796350473,
+   "lastSeenTs": 1796351937,
    "status": "open",
    "result": ""
   },
@@ -1016,6 +1017,6 @@
    "result": ""
   }
  },
- "updatedTs": 1796350473,
- "updatedAt": "Thu Dec 3 · 6:14 PM PT"
+ "updatedTs": 1796351937,
+ "updatedAt": "Thu Dec 3 · 6:38 PM PT"
 }
