@@ -1,7 +1,7 @@
 {
  "source": "precision",
- "ts": 1796420182,
- "updatedAt": "Fri Dec 4 · 1:36 PM PT",
+ "ts": 1796421071,
+ "updatedAt": "Fri Dec 4 · 1:51 PM PT",
  "picks": [
   {
    "ticker": "KXNCAAFGAME-26DEC04UTAHTTU-TTU",
@@ -27,19 +27,6 @@
    "price": 0.48,
    "maxPay": 0.57,
    "url": "https://kalshi.com/markets/kxncaaftotal/college-football-total-points/kxncaaftotal-26dec04utahttu",
-   "combo": false
-  },
-  {
-   "ticker": "KXCS2GAME-26DEC050100VITNIP-VIT",
-   "yesNo": "Yes",
-   "side": "YES · Vitality",
-   "game": "Counter-Strike: NIP vs Vitality",
-   "startTs": 1796450400,
-   "lane": "e-lead",
-   "verdict": "GOOD",
-   "price": 0.8,
-   "maxPay": 0.85,
-   "url": "https://kalshi.com/markets/kxcs2game/counter-strike-2-game/kxcs2game-26dec050100vitnip",
    "combo": false
   },
   {
@@ -92,6 +79,19 @@
    "price": 0.54,
    "maxPay": 0.58,
    "url": "https://kalshi.com/markets/kxcs2game/counter-strike-2-game/kxcs2game-26dec041700shinbar",
+   "combo": false
+  },
+  {
+   "ticker": "KXCS2GAME-26DEC050100VITNIP-VIT",
+   "yesNo": "Yes",
+   "side": "YES · Vitality",
+   "game": "Counter-Strike: NIP vs Vitality",
+   "startTs": 1796450400,
+   "lane": "e-lead",
+   "verdict": "LEAN",
+   "price": 0.8,
+   "maxPay": 0.84,
+   "url": "https://kalshi.com/markets/kxcs2game/counter-strike-2-game/kxcs2game-26dec050100vitnip",
    "combo": false
   }
  ]
