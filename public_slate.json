@@ -1,7 +1,7 @@
 {
  "source": "precision",
- "ts": 1796402003,
- "updatedAt": "Fri Dec 4 · 8:33 AM PT",
+ "ts": 1796403184,
+ "updatedAt": "Fri Dec 4 · 8:53 AM PT",
  "picks": [
   {
    "ticker": "KXNCAAFTOTAL-26DEC04UTAHTTU-62",
@@ -24,7 +24,7 @@
    "startTs": 1796432400,
    "lane": "p-one",
    "verdict": "GOOD",
-   "price": 0.45,
+   "price": 0.46,
    "maxPay": 0.49,
    "url": "https://kalshi.com/markets/kxncaafgame/college-football-game/kxncaafgame-26dec04utahttu",
    "combo": false
@@ -36,23 +36,10 @@
    "game": "Liberty Flames vs Jacksonville State Gamecocks",
    "startTs": 1796425200,
    "lane": "e-lead",
-   "verdict": "GOOD",
+   "verdict": "LEAN",
    "price": 0.53,
    "maxPay": 0.58,
    "url": "https://kalshi.com/markets/kxncaafspread/college-football-spread/kxncaafspread-26dec04jvstlib",
-   "combo": false
-  },
-  {
-   "ticker": "KXNBATOTAL-26DEC04PHIATL-227",
-   "yesNo": "No",
-   "side": "NO · Over 226.5 points",
-   "game": "Atlanta Hawks vs Philadelphia 76ers",
-   "startTs": 1796428800,
-   "lane": "e-lead",
-   "verdict": "GOOD",
-   "price": 0.5,
-   "maxPay": 0.56,
-   "url": "https://kalshi.com/markets/kxnbatotal/nba-total/kxnbatotal-26dec04phiatl",
    "combo": false
   },
   {
