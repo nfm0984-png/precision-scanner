@@ -1,7 +1,7 @@
 {
  "source": "precision",
- "ts": 1796359416,
- "updatedAt": "Thu Dec 3 · 8:43 PM PT",
+ "ts": 1796361888,
+ "updatedAt": "Thu Dec 3 · 9:24 PM PT",
  "picks": [
   {
    "ticker": "KXNCAAFTOTAL-26DEC04UTAHTTU-62",
@@ -11,7 +11,7 @@
    "startTs": 1796432400,
    "lane": "p-one",
    "verdict": "STRONG",
-   "price": 0.51,
+   "price": 0.5,
    "maxPay": 0.58,
    "url": "https://kalshi.com/markets/kxncaaftotal/college-football-total-points/kxncaaftotal-26dec04utahttu",
    "combo": false
@@ -56,29 +56,16 @@
    "combo": false
   },
   {
-   "ticker": "KXCS2MAP-26DEC040130LGCG2-1-G2",
+   "ticker": "KXCS2GAME-26DEC040130LGCG2-G2",
    "yesNo": "Yes",
    "side": "YES · G2",
    "game": "Counter-Strike: G2 vs Legacy",
    "startTs": 1796365800,
    "lane": "p-dog",
    "verdict": "LEAN",
-   "price": 0.32,
-   "maxPay": 0.58,
-   "url": "https://kalshi.com/markets/kxcs2map/counter-strike-2-map-winner/kxcs2map-26dec040130lgcg2-1",
-   "combo": false
-  },
-  {
-   "ticker": "KXCS2MAP-26DEC040400NEMIMOUZ-1-NEMI",
-   "yesNo": "Yes",
-   "side": "YES · Nemiga",
-   "game": "Counter-Strike: MOUZ vs Nemiga",
-   "startTs": 1796374800,
-   "lane": "p-one",
-   "verdict": "LEAN",
-   "price": 0.42,
-   "maxPay": 0.44,
-   "url": "https://kalshi.com/markets/kxcs2map/counter-strike-2-map-winner/kxcs2map-26dec040400nemimouz-1",
+   "price": 0.26,
+   "maxPay": 0.68,
+   "url": "https://kalshi.com/markets/kxcs2game/counter-strike-2-game/kxcs2game-26dec040130lgcg2",
    "combo": false
   }
  ]

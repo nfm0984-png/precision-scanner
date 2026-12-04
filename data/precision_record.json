@@ -991,7 +991,7 @@
    "pro": "OK",
    "startTs": 1796365800,
    "firstTs": 1796327525,
-   "lastSeenTs": 1796356643,
+   "lastSeenTs": 1796361888,
    "status": "open",
    "result": ""
   },
@@ -1042,7 +1042,7 @@
    "pro": "OK",
    "startTs": 1796432400,
    "firstTs": 1796354436,
-   "lastSeenTs": 1796359416,
+   "lastSeenTs": 1796361888,
    "status": "open",
    "result": ""
   },
@@ -1067,7 +1067,7 @@
    "pro": "CAUTION",
    "startTs": 1796432400,
    "firstTs": 1796354436,
-   "lastSeenTs": 1796359416,
+   "lastSeenTs": 1796361888,
    "status": "open",
    "result": ""
   },
@@ -1092,7 +1092,7 @@
    "pro": "OK",
    "startTs": 1796425200,
    "firstTs": 1796354436,
-   "lastSeenTs": 1796359416,
+   "lastSeenTs": 1796361888,
    "status": "open",
    "result": ""
   },
@@ -1117,7 +1117,7 @@
    "pro": "OK",
    "startTs": 1796428800,
    "firstTs": 1796354436,
-   "lastSeenTs": 1796359416,
+   "lastSeenTs": 1796361888,
    "status": "open",
    "result": ""
   },
@@ -1143,8 +1143,9 @@
    "startTs": 1796365800,
    "firstTs": 1796359416,
    "lastSeenTs": 1796359416,
-   "status": "open",
-   "result": ""
+   "status": "loss",
+   "result": "L",
+   "gradedTs": 1796361888
   },
   "2026-12-04|KXCS2MAP-26DEC040400NEMIMOUZ-1-NEMI|YES": {
    "ticker": "KXCS2MAP-26DEC040400NEMIMOUZ-1-NEMI",
@@ -1168,10 +1169,11 @@
    "startTs": 1796374800,
    "firstTs": 1796359416,
    "lastSeenTs": 1796359416,
-   "status": "open",
-   "result": ""
+   "status": "loss",
+   "result": "L",
+   "gradedTs": 1796361888
   }
  },
- "updatedTs": 1796359416,
- "updatedAt": "Thu Dec 3 · 8:43 PM PT"
+ "updatedTs": 1796361888,
+ "updatedAt": "Thu Dec 3 · 9:24 PM PT"
 }
