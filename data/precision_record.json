@@ -836,8 +836,9 @@
    "startTs": 1796346900,
    "firstTs": 1796319173,
    "lastSeenTs": 1796343738,
-   "status": "open",
-   "result": ""
+   "status": "win",
+   "result": "W",
+   "gradedTs": 1796359416
   },
   "2026-12-03|KXNFLGAME-26DEC03KCLAR-LAR|YES": {
    "ticker": "KXNFLGAME-26DEC03KCLAR-LAR",
@@ -861,8 +862,9 @@
    "startTs": 1796346900,
    "firstTs": 1796319173,
    "lastSeenTs": 1796325044,
-   "status": "open",
-   "result": ""
+   "status": "loss",
+   "result": "L",
+   "gradedTs": 1796359416
   },
   "2026-12-03|KXNHLSPREAD-26DEC03NJOTT-OTT2|NO": {
    "ticker": "KXNHLSPREAD-26DEC03NJOTT-OTT2",
@@ -938,8 +940,9 @@
    "startTs": 1796346900,
    "firstTs": 1796326630,
    "lastSeenTs": 1796339379,
-   "status": "open",
-   "result": ""
+   "status": "loss",
+   "result": "L",
+   "gradedTs": 1796359416
   },
   "2026-12-03|KXEPLTOTAL-26DEC03TOTFUL-5|NO": {
    "ticker": "KXEPLTOTAL-26DEC03TOTFUL-5",
@@ -1014,8 +1017,9 @@
    "startTs": 1796346900,
    "firstTs": 1796335631,
    "lastSeenTs": 1796337043,
-   "status": "open",
-   "result": ""
+   "status": "loss",
+   "result": "L",
+   "gradedTs": 1796359416
   },
   "2026-12-04|KXNCAAFTOTAL-26DEC04UTAHTTU-62|NO": {
    "ticker": "KXNCAAFTOTAL-26DEC04UTAHTTU-62",
@@ -1038,7 +1042,7 @@
    "pro": "OK",
    "startTs": 1796432400,
    "firstTs": 1796354436,
-   "lastSeenTs": 1796356643,
+   "lastSeenTs": 1796359416,
    "status": "open",
    "result": ""
   },
@@ -1063,7 +1067,7 @@
    "pro": "CAUTION",
    "startTs": 1796432400,
    "firstTs": 1796354436,
-   "lastSeenTs": 1796356643,
+   "lastSeenTs": 1796359416,
    "status": "open",
    "result": ""
   },
@@ -1088,7 +1092,7 @@
    "pro": "OK",
    "startTs": 1796425200,
    "firstTs": 1796354436,
-   "lastSeenTs": 1796356643,
+   "lastSeenTs": 1796359416,
    "status": "open",
    "result": ""
   },
@@ -1113,11 +1117,61 @@
    "pro": "OK",
    "startTs": 1796428800,
    "firstTs": 1796354436,
-   "lastSeenTs": 1796356643,
+   "lastSeenTs": 1796359416,
+   "status": "open",
+   "result": ""
+  },
+  "2026-12-03|KXCS2MAP-26DEC040130LGCG2-1-G2|YES": {
+   "ticker": "KXCS2MAP-26DEC040130LGCG2-1-G2",
+   "side": "YES",
+   "label": "G2 wins map 1 — YES · G2",
+   "game": "Counter-Strike: G2 vs Legacy",
+   "league": "CS2",
+   "sport": "Esports",
+   "lane": "p-dog",
+   "lanes": [
+    "p-dog"
+   ],
+   "combo": false,
+   "legs": 0,
+   "price": 0.32,
+   "band": "<40¢",
+   "agree": 2,
+   "verdict": "LEAN",
+   "tier": "proven",
+   "pro": "OK",
+   "startTs": 1796365800,
+   "firstTs": 1796359416,
+   "lastSeenTs": 1796359416,
+   "status": "open",
+   "result": ""
+  },
+  "2026-12-04|KXCS2MAP-26DEC040400NEMIMOUZ-1-NEMI|YES": {
+   "ticker": "KXCS2MAP-26DEC040400NEMIMOUZ-1-NEMI",
+   "side": "YES",
+   "label": "Nemiga wins map 1 — YES · Nemiga",
+   "game": "Counter-Strike: MOUZ vs Nemiga",
+   "league": "CS2",
+   "sport": "Esports",
+   "lane": "p-one",
+   "lanes": [
+    "p-one"
+   ],
+   "combo": false,
+   "legs": 0,
+   "price": 0.42,
+   "band": "40–54¢",
+   "agree": 1,
+   "verdict": "LEAN",
+   "tier": "proven",
+   "pro": "OK",
+   "startTs": 1796374800,
+   "firstTs": 1796359416,
+   "lastSeenTs": 1796359416,
    "status": "open",
    "result": ""
   }
  },
- "updatedTs": 1796356643,
- "updatedAt": "Thu Dec 3 · 7:57 PM PT"
+ "updatedTs": 1796359416,
+ "updatedAt": "Thu Dec 3 · 8:43 PM PT"
 }
