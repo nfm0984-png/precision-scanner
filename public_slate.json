@@ -1,21 +1,8 @@
 {
  "source": "precision",
- "ts": 1796343738,
- "updatedAt": "Thu Dec 3 · 4:22 PM PT",
+ "ts": 1796347026,
+ "updatedAt": "Thu Dec 3 · 5:17 PM PT",
  "picks": [
-  {
-   "ticker": "KXNFLTOTAL-26DEC03KCLAR-45",
-   "yesNo": "No",
-   "side": "NO · Over 44.5 points",
-   "game": "Los Angeles Rams vs Kansas City Chiefs",
-   "startTs": 1796346900,
-   "lane": "e-lead",
-   "verdict": "STRONG",
-   "price": 0.56,
-   "maxPay": 0.62,
-   "url": "https://kalshi.com/markets/kxnfltotal/pro-football-total-points/kxnfltotal-26dec03kclar",
-   "combo": false
-  },
   {
    "ticker": "KXCS2GAME-26DEC040130LGCG2-G2",
    "yesNo": "Yes",
