@@ -1,7 +1,7 @@
 {
  "source": "precision",
- "ts": 1796366692,
- "updatedAt": "Thu Dec 3 · 10:44 PM PT",
+ "ts": 1796368806,
+ "updatedAt": "Thu Dec 3 · 11:20 PM PT",
  "picks": [
   {
    "ticker": "KXNCAAFTOTAL-26DEC04UTAHTTU-62",
@@ -63,7 +63,7 @@
    "startTs": 1796383800,
    "lane": "p-one",
    "verdict": "LEAN",
-   "price": 0.4,
+   "price": 0.42,
    "maxPay": 0.46,
    "url": "https://kalshi.com/markets/kxcs2game/counter-strike-2-game/kxcs2game-26dec040630bbast",
    "combo": false

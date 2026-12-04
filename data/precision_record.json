@@ -1042,7 +1042,7 @@
    "pro": "OK",
    "startTs": 1796432400,
    "firstTs": 1796354436,
-   "lastSeenTs": 1796366692,
+   "lastSeenTs": 1796368806,
    "status": "open",
    "result": ""
   },
@@ -1067,7 +1067,7 @@
    "pro": "CAUTION",
    "startTs": 1796432400,
    "firstTs": 1796354436,
-   "lastSeenTs": 1796366692,
+   "lastSeenTs": 1796368806,
    "status": "open",
    "result": ""
   },
@@ -1092,7 +1092,7 @@
    "pro": "OK",
    "startTs": 1796425200,
    "firstTs": 1796354436,
-   "lastSeenTs": 1796366692,
+   "lastSeenTs": 1796368806,
    "status": "open",
    "result": ""
   },
@@ -1117,7 +1117,7 @@
    "pro": "OK",
    "startTs": 1796428800,
    "firstTs": 1796354436,
-   "lastSeenTs": 1796366692,
+   "lastSeenTs": 1796368806,
    "status": "open",
    "result": ""
   },
@@ -1195,8 +1195,9 @@
    "startTs": 1796374800,
    "firstTs": 1796363444,
    "lastSeenTs": 1796363444,
-   "status": "open",
-   "result": ""
+   "status": "win",
+   "result": "W",
+   "gradedTs": 1796368806
   },
   "2026-12-04|KXCS2GAME-26DEC040630BBAST-AST|YES": {
    "ticker": "KXCS2GAME-26DEC040630BBAST-AST",
@@ -1219,11 +1220,11 @@
    "pro": "OK",
    "startTs": 1796383800,
    "firstTs": 1796366692,
-   "lastSeenTs": 1796366692,
+   "lastSeenTs": 1796368806,
    "status": "open",
    "result": ""
   }
  },
- "updatedTs": 1796366692,
- "updatedAt": "Thu Dec 3 · 10:44 PM PT"
+ "updatedTs": 1796368806,
+ "updatedAt": "Thu Dec 3 · 11:20 PM PT"
 }
