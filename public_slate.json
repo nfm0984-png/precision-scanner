@@ -1,7 +1,7 @@
 {
  "source": "precision",
- "ts": 1796425624,
- "updatedAt": "Fri Dec 4 · 3:07 PM PT",
+ "ts": 1796426573,
+ "updatedAt": "Fri Dec 4 · 3:22 PM PT",
  "picks": [
   {
    "ticker": "KXNCAAFGAME-26DEC04UTAHTTU-TTU",
@@ -10,7 +10,7 @@
    "game": "Utah Utes vs Texas Tech Red Raiders",
    "startTs": 1796432400,
    "lane": "p-one",
-   "verdict": "GOOD",
+   "verdict": "STRONG",
    "price": 0.49,
    "maxPay": 0.51,
    "url": "https://kalshi.com/markets/kxncaafgame/college-football-game/kxncaafgame-26dec04utahttu",
@@ -53,19 +53,6 @@
    "price": 0.49,
    "maxPay": 0.53,
    "url": "https://kalshi.com/markets/kxnbagame/nba-game/kxnbagame-26dec04phiatl",
-   "combo": false
-  },
-  {
-   "ticker": "KXNBATOTAL-26DEC04PHIATL-227",
-   "yesNo": "No",
-   "side": "NO · Over 226.5 points",
-   "game": "Atlanta Hawks vs Philadelphia 76ers",
-   "startTs": 1796428800,
-   "lane": "e-lead",
-   "verdict": "GOOD",
-   "price": 0.52,
-   "maxPay": 0.56,
-   "url": "https://kalshi.com/markets/kxnbatotal/nba-total/kxnbatotal-26dec04phiatl",
    "combo": false
   },
   {
