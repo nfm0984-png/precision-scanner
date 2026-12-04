@@ -1,7 +1,7 @@
 {
  "source": "precision",
- "ts": 1796398784,
- "updatedAt": "Fri Dec 4 · 7:39 AM PT",
+ "ts": 1796399874,
+ "updatedAt": "Fri Dec 4 · 7:57 AM PT",
  "picks": [
   {
    "ticker": "KXNCAAFTOTAL-26DEC04UTAHTTU-62",
@@ -11,7 +11,7 @@
    "startTs": 1796432400,
    "lane": "p-one",
    "verdict": "STRONG",
-   "price": 0.51,
+   "price": 0.5,
    "maxPay": 0.58,
    "url": "https://kalshi.com/markets/kxncaaftotal/college-football-total-points/kxncaaftotal-26dec04utahttu",
    "combo": false
