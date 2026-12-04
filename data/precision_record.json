@@ -1043,7 +1043,7 @@
    "pro": "OK",
    "startTs": 1796432400,
    "firstTs": 1796354436,
-   "lastSeenTs": 1796415253,
+   "lastSeenTs": 1796417930,
    "status": "open",
    "result": ""
   },
@@ -1068,7 +1068,7 @@
    "pro": "CAUTION",
    "startTs": 1796432400,
    "firstTs": 1796354436,
-   "lastSeenTs": 1796415253,
+   "lastSeenTs": 1796417930,
    "status": "open",
    "result": ""
   },
@@ -1088,12 +1088,12 @@
    "price": 0.52,
    "band": "40–54¢",
    "agree": 1,
-   "verdict": "LEAN",
+   "verdict": "GOOD",
    "tier": "proven",
    "pro": "OK",
    "startTs": 1796425200,
    "firstTs": 1796354436,
-   "lastSeenTs": 1796415253,
+   "lastSeenTs": 1796417930,
    "status": "open",
    "result": ""
   },
@@ -1118,7 +1118,7 @@
    "pro": "OK",
    "startTs": 1796428800,
    "firstTs": 1796354436,
-   "lastSeenTs": 1796415253,
+   "lastSeenTs": 1796417930,
    "status": "open",
    "result": ""
   },
@@ -1298,7 +1298,7 @@
    "pro": "OK",
    "startTs": 1796428800,
    "firstTs": 1796406321,
-   "lastSeenTs": 1796415253,
+   "lastSeenTs": 1796417930,
    "status": "open",
    "result": ""
   },
@@ -1323,7 +1323,7 @@
    "pro": "OK",
    "startTs": 1796450400,
    "firstTs": 1796409791,
-   "lastSeenTs": 1796415253,
+   "lastSeenTs": 1796417930,
    "status": "open",
    "result": ""
   },
@@ -1348,7 +1348,7 @@
    "pro": "OK",
    "startTs": 1796421600,
    "firstTs": 1796409791,
-   "lastSeenTs": 1796415253,
+   "lastSeenTs": 1796417930,
    "status": "open",
    "result": ""
   },
@@ -1379,6 +1379,6 @@
    "result": ""
   }
  },
- "updatedTs": 1796415253,
- "updatedAt": "Fri Dec 4 · 12:14 PM PT"
+ "updatedTs": 1796417930,
+ "updatedAt": "Fri Dec 4 · 12:58 PM PT"
 }

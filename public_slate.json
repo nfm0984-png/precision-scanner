@@ -1,7 +1,7 @@
 {
  "source": "precision",
- "ts": 1796415253,
- "updatedAt": "Fri Dec 4 · 12:14 PM PT",
+ "ts": 1796417930,
+ "updatedAt": "Fri Dec 4 · 12:58 PM PT",
  "picks": [
   {
    "ticker": "KXNCAAFGAME-26DEC04UTAHTTU-TTU",
@@ -24,7 +24,7 @@
    "startTs": 1796432400,
    "lane": "p-one",
    "verdict": "STRONG",
-   "price": 0.49,
+   "price": 0.48,
    "maxPay": 0.57,
    "url": "https://kalshi.com/markets/kxncaaftotal/college-football-total-points/kxncaaftotal-26dec04utahttu",
    "combo": false
@@ -49,7 +49,7 @@
    "game": "Liberty Flames vs Jacksonville State Gamecocks",
    "startTs": 1796425200,
    "lane": "e-lead",
-   "verdict": "LEAN",
+   "verdict": "GOOD",
    "price": 0.54,
    "maxPay": 0.58,
    "url": "https://kalshi.com/markets/kxncaafspread/college-football-spread/kxncaafspread-26dec04jvstlib",
