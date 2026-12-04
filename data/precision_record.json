@@ -1043,7 +1043,7 @@
    "pro": "OK",
    "startTs": 1796432400,
    "firstTs": 1796354436,
-   "lastSeenTs": 1796424535,
+   "lastSeenTs": 1796425624,
    "status": "open",
    "result": ""
   },
@@ -1068,7 +1068,7 @@
    "pro": "CAUTION",
    "startTs": 1796432400,
    "firstTs": 1796354436,
-   "lastSeenTs": 1796424535,
+   "lastSeenTs": 1796425624,
    "status": "open",
    "result": ""
   },
@@ -1118,7 +1118,7 @@
    "pro": "OK",
    "startTs": 1796428800,
    "firstTs": 1796354436,
-   "lastSeenTs": 1796424535,
+   "lastSeenTs": 1796425624,
    "status": "open",
    "result": ""
   },
@@ -1247,7 +1247,7 @@
    "pro": "OK",
    "startTs": 1796428800,
    "firstTs": 1796394015,
-   "lastSeenTs": 1796424535,
+   "lastSeenTs": 1796425624,
    "status": "open",
    "result": ""
   },
@@ -1298,7 +1298,7 @@
    "pro": "OK",
    "startTs": 1796428800,
    "firstTs": 1796406321,
-   "lastSeenTs": 1796424535,
+   "lastSeenTs": 1796425624,
    "status": "open",
    "result": ""
   },
@@ -1400,11 +1400,36 @@
    "pro": "OK",
    "startTs": 1796428800,
    "firstTs": 1796421974,
-   "lastSeenTs": 1796424535,
+   "lastSeenTs": 1796425624,
+   "status": "open",
+   "result": ""
+  },
+  "2026-12-04|KXCS2GAME-26DEC050100LGCNEMI-LGC|YES": {
+   "ticker": "KXCS2GAME-26DEC050100LGCNEMI-LGC",
+   "side": "YES",
+   "label": "Legacy wins — YES · Legacy",
+   "game": "Counter-Strike: Nemiga vs Legacy",
+   "league": "CS2",
+   "sport": "Esports",
+   "lane": "p-one",
+   "lanes": [
+    "p-one"
+   ],
+   "combo": false,
+   "legs": 0,
+   "price": 0.42,
+   "band": "40–54¢",
+   "agree": 1,
+   "verdict": "GOOD",
+   "tier": "proven",
+   "pro": "OK",
+   "startTs": 1796450400,
+   "firstTs": 1796425624,
+   "lastSeenTs": 1796425624,
    "status": "open",
    "result": ""
   }
  },
- "updatedTs": 1796424535,
- "updatedAt": "Fri Dec 4 · 2:48 PM PT"
+ "updatedTs": 1796425624,
+ "updatedAt": "Fri Dec 4 · 3:07 PM PT"
 }
