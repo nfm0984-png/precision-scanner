@@ -992,8 +992,9 @@
    "startTs": 1796365800,
    "firstTs": 1796327525,
    "lastSeenTs": 1796363444,
-   "status": "open",
-   "result": ""
+   "status": "win",
+   "result": "W",
+   "gradedTs": 1796394015
   },
   "2026-12-03|KXNFLSPREAD-26DEC03KCLAR-KC3|NO": {
    "ticker": "KXNFLSPREAD-26DEC03KCLAR-KC3",
@@ -1042,7 +1043,7 @@
    "pro": "OK",
    "startTs": 1796432400,
    "firstTs": 1796354436,
-   "lastSeenTs": 1796368806,
+   "lastSeenTs": 1796394015,
    "status": "open",
    "result": ""
   },
@@ -1067,7 +1068,7 @@
    "pro": "CAUTION",
    "startTs": 1796432400,
    "firstTs": 1796354436,
-   "lastSeenTs": 1796368806,
+   "lastSeenTs": 1796394015,
    "status": "open",
    "result": ""
   },
@@ -1092,7 +1093,7 @@
    "pro": "OK",
    "startTs": 1796425200,
    "firstTs": 1796354436,
-   "lastSeenTs": 1796368806,
+   "lastSeenTs": 1796394015,
    "status": "open",
    "result": ""
   },
@@ -1117,7 +1118,7 @@
    "pro": "OK",
    "startTs": 1796428800,
    "firstTs": 1796354436,
-   "lastSeenTs": 1796368806,
+   "lastSeenTs": 1796394015,
    "status": "open",
    "result": ""
   },
@@ -1221,10 +1222,36 @@
    "startTs": 1796383800,
    "firstTs": 1796366692,
    "lastSeenTs": 1796368806,
+   "status": "loss",
+   "result": "L",
+   "gradedTs": 1796394015
+  },
+  "2026-12-04|KXNBATOTAL-26DEC04PHIATL-227|NO": {
+   "ticker": "KXNBATOTAL-26DEC04PHIATL-227",
+   "side": "NO",
+   "label": "Full Game: Over 226.5 points scored — NO · Over 226.5 points",
+   "game": "Atlanta Hawks vs Philadelphia 76ers",
+   "league": "NBA",
+   "sport": "NBA",
+   "lane": "e-lead",
+   "lanes": [
+    "e-lead"
+   ],
+   "combo": false,
+   "legs": 0,
+   "price": 0.5,
+   "band": "40–54¢",
+   "agree": 1,
+   "verdict": "LEAN",
+   "tier": "proven",
+   "pro": "OK",
+   "startTs": 1796428800,
+   "firstTs": 1796394015,
+   "lastSeenTs": 1796394015,
    "status": "open",
    "result": ""
   }
  },
- "updatedTs": 1796368806,
- "updatedAt": "Thu Dec 3 · 11:20 PM PT"
+ "updatedTs": 1796394015,
+ "updatedAt": "Fri Dec 4 · 6:20 AM PT"
 }

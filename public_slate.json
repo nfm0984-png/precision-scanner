@@ -1,7 +1,7 @@
 {
  "source": "precision",
- "ts": 1796368806,
- "updatedAt": "Thu Dec 3 · 11:20 PM PT",
+ "ts": 1796394015,
+ "updatedAt": "Fri Dec 4 · 6:20 AM PT",
  "picks": [
   {
    "ticker": "KXNCAAFTOTAL-26DEC04UTAHTTU-62",
@@ -37,9 +37,22 @@
    "startTs": 1796425200,
    "lane": "e-lead",
    "verdict": "LEAN",
-   "price": 0.52,
+   "price": 0.53,
    "maxPay": 0.58,
    "url": "https://kalshi.com/markets/kxncaafspread/college-football-spread/kxncaafspread-26dec04jvstlib",
+   "combo": false
+  },
+  {
+   "ticker": "KXNBATOTAL-26DEC04PHIATL-227",
+   "yesNo": "No",
+   "side": "NO · Over 226.5 points",
+   "game": "Atlanta Hawks vs Philadelphia 76ers",
+   "startTs": 1796428800,
+   "lane": "e-lead",
+   "verdict": "LEAN",
+   "price": 0.5,
+   "maxPay": 0.55,
+   "url": "https://kalshi.com/markets/kxnbatotal/nba-total/kxnbatotal-26dec04phiatl",
    "combo": false
   },
   {
@@ -53,19 +66,6 @@
    "price": 0.57,
    "maxPay": 0.62,
    "url": "https://kalshi.com/markets/kxncaafspread/college-football-spread/kxncaafspread-26dec04ltgaso",
-   "combo": false
-  },
-  {
-   "ticker": "KXCS2GAME-26DEC040630BBAST-AST",
-   "yesNo": "Yes",
-   "side": "YES · Astralis",
-   "game": "Counter-Strike: Astralis vs BB Team",
-   "startTs": 1796383800,
-   "lane": "p-one",
-   "verdict": "LEAN",
-   "price": 0.42,
-   "maxPay": 0.46,
-   "url": "https://kalshi.com/markets/kxcs2game/counter-strike-2-game/kxcs2game-26dec040630bbast",
    "combo": false
   }
  ]
