@@ -784,8 +784,9 @@
    "startTs": 1796344200,
    "firstTs": 1796315640,
    "lastSeenTs": 1796334718,
-   "status": "open",
-   "result": ""
+   "status": "loss",
+   "result": "L",
+   "gradedTs": 1796354436
   },
   "2026-12-03|KXDOTA2MAP-26DEC031300PLATTY-1-TY|YES": {
    "ticker": "KXDOTA2MAP-26DEC031300PLATTY-1-TY",
@@ -987,7 +988,7 @@
    "pro": "OK",
    "startTs": 1796365800,
    "firstTs": 1796327525,
-   "lastSeenTs": 1796351937,
+   "lastSeenTs": 1796354436,
    "status": "open",
    "result": ""
   },
@@ -1015,8 +1016,108 @@
    "lastSeenTs": 1796337043,
    "status": "open",
    "result": ""
+  },
+  "2026-12-04|KXNCAAFTOTAL-26DEC04UTAHTTU-62|NO": {
+   "ticker": "KXNCAAFTOTAL-26DEC04UTAHTTU-62",
+   "side": "NO",
+   "label": "Full Game: Over 61.5 points scored — NO · Over 61.5 points",
+   "game": "Utah Utes vs Texas Tech Red Raiders",
+   "league": "CFB",
+   "sport": "NCAAF",
+   "lane": "p-one",
+   "lanes": [
+    "p-one"
+   ],
+   "combo": false,
+   "legs": 0,
+   "price": 0.51,
+   "band": "40–54¢",
+   "agree": 1,
+   "verdict": "STRONG",
+   "tier": "proven",
+   "pro": "OK",
+   "startTs": 1796432400,
+   "firstTs": 1796354436,
+   "lastSeenTs": 1796354436,
+   "status": "open",
+   "result": ""
+  },
+  "2026-12-04|KXNCAAFGAME-26DEC04UTAHTTU-TTU|YES": {
+   "ticker": "KXNCAAFGAME-26DEC04UTAHTTU-TTU",
+   "side": "YES",
+   "label": "Texas Tech wins — YES · Texas Tech",
+   "game": "Utah Utes vs Texas Tech Red Raiders",
+   "league": "CFB",
+   "sport": "NCAAF",
+   "lane": "p-one",
+   "lanes": [
+    "p-one"
+   ],
+   "combo": false,
+   "legs": 0,
+   "price": 0.45,
+   "band": "40–54¢",
+   "agree": 1,
+   "verdict": "GOOD",
+   "tier": "proven",
+   "pro": "CAUTION",
+   "startTs": 1796432400,
+   "firstTs": 1796354436,
+   "lastSeenTs": 1796354436,
+   "status": "open",
+   "result": ""
+  },
+  "2026-12-04|KXNCAAFSPREAD-26DEC04JVSTLIB-LIB14|NO": {
+   "ticker": "KXNCAAFSPREAD-26DEC04JVSTLIB-LIB14",
+   "side": "NO",
+   "label": "Liberty wins by over 13.5 points — NO · Liberty wins by over 13.5 points",
+   "game": "Liberty Flames vs Jacksonville State Gamecocks",
+   "league": "CFB",
+   "sport": "NCAAF",
+   "lane": "e-lead",
+   "lanes": [
+    "e-lead"
+   ],
+   "combo": false,
+   "legs": 0,
+   "price": 0.52,
+   "band": "40–54¢",
+   "agree": 1,
+   "verdict": "LEAN",
+   "tier": "proven",
+   "pro": "OK",
+   "startTs": 1796425200,
+   "firstTs": 1796354436,
+   "lastSeenTs": 1796354436,
+   "status": "open",
+   "result": ""
+  },
+  "2026-12-04|KXNCAAFSPREAD-26DEC04LTGASO-GASO2|YES": {
+   "ticker": "KXNCAAFSPREAD-26DEC04LTGASO-GASO2",
+   "side": "YES",
+   "label": "Georgia Southern wins by over 1.5 points — YES · Georgia Southern wins by over 1.5 points",
+   "game": "Georgia Southern Eagles vs Louisiana Tech Bulldogs",
+   "league": "CFB",
+   "sport": "NCAAF",
+   "lane": "e-lead",
+   "lanes": [
+    "e-lead"
+   ],
+   "combo": false,
+   "legs": 0,
+   "price": 0.57,
+   "band": "55–69¢",
+   "agree": 1,
+   "verdict": "LEAN",
+   "tier": "proven",
+   "pro": "OK",
+   "startTs": 1796428800,
+   "firstTs": 1796354436,
+   "lastSeenTs": 1796354436,
+   "status": "open",
+   "result": ""
   }
  },
- "updatedTs": 1796351937,
- "updatedAt": "Thu Dec 3 · 6:38 PM PT"
+ "updatedTs": 1796354436,
+ "updatedAt": "Thu Dec 3 · 7:20 PM PT"
 }
