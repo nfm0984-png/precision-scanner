@@ -1043,7 +1043,7 @@
    "pro": "OK",
    "startTs": 1796432400,
    "firstTs": 1796354436,
-   "lastSeenTs": 1796414054,
+   "lastSeenTs": 1796415253,
    "status": "open",
    "result": ""
   },
@@ -1068,7 +1068,7 @@
    "pro": "CAUTION",
    "startTs": 1796432400,
    "firstTs": 1796354436,
-   "lastSeenTs": 1796414054,
+   "lastSeenTs": 1796415253,
    "status": "open",
    "result": ""
   },
@@ -1093,7 +1093,7 @@
    "pro": "OK",
    "startTs": 1796425200,
    "firstTs": 1796354436,
-   "lastSeenTs": 1796414054,
+   "lastSeenTs": 1796415253,
    "status": "open",
    "result": ""
   },
@@ -1118,7 +1118,7 @@
    "pro": "OK",
    "startTs": 1796428800,
    "firstTs": 1796354436,
-   "lastSeenTs": 1796414054,
+   "lastSeenTs": 1796415253,
    "status": "open",
    "result": ""
   },
@@ -1273,8 +1273,9 @@
    "startTs": 1796407200,
    "firstTs": 1796398784,
    "lastSeenTs": 1796406321,
-   "status": "open",
-   "result": ""
+   "status": "win",
+   "result": "W",
+   "gradedTs": 1796415253
   },
   "2026-12-04|KXNBAGAME-26DEC04PHIATL-ATL|YES": {
    "ticker": "KXNBAGAME-26DEC04PHIATL-ATL",
@@ -1297,7 +1298,7 @@
    "pro": "OK",
    "startTs": 1796428800,
    "firstTs": 1796406321,
-   "lastSeenTs": 1796414054,
+   "lastSeenTs": 1796415253,
    "status": "open",
    "result": ""
   },
@@ -1322,7 +1323,7 @@
    "pro": "OK",
    "startTs": 1796450400,
    "firstTs": 1796409791,
-   "lastSeenTs": 1796414054,
+   "lastSeenTs": 1796415253,
    "status": "open",
    "result": ""
   },
@@ -1347,7 +1348,7 @@
    "pro": "OK",
    "startTs": 1796421600,
    "firstTs": 1796409791,
-   "lastSeenTs": 1796414054,
+   "lastSeenTs": 1796415253,
    "status": "open",
    "result": ""
   },
@@ -1378,6 +1379,6 @@
    "result": ""
   }
  },
- "updatedTs": 1796414054,
- "updatedAt": "Fri Dec 4 · 11:54 AM PT"
+ "updatedTs": 1796415253,
+ "updatedAt": "Fri Dec 4 · 12:14 PM PT"
 }
