@@ -1,7 +1,7 @@
 {
  "source": "precision",
- "ts": 1796411297,
- "updatedAt": "Fri Dec 4 · 11:08 AM PT",
+ "ts": 1796413152,
+ "updatedAt": "Fri Dec 4 · 11:39 AM PT",
  "picks": [
   {
    "ticker": "KXSERIEAGAME-26DEC04BFCROM-ROM",
@@ -11,7 +11,7 @@
    "startTs": 1796413500,
    "lane": "p-soccer",
    "verdict": "STRONG",
-   "price": 0.52,
+   "price": 0.51,
    "maxPay": 0.53,
    "url": "https://kalshi.com/markets/kxserieagame/serie-a-game/kxserieagame-26dec04bfcrom",
    "combo": false
@@ -24,7 +24,7 @@
    "startTs": 1796432400,
    "lane": "p-one",
    "verdict": "GOOD",
-   "price": 0.46,
+   "price": 0.47,
    "maxPay": 0.51,
    "url": "https://kalshi.com/markets/kxncaafgame/college-football-game/kxncaafgame-26dec04utahttu",
    "combo": false
