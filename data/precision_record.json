@@ -1042,7 +1042,7 @@
    "pro": "OK",
    "startTs": 1796432400,
    "firstTs": 1796354436,
-   "lastSeenTs": 1796363444,
+   "lastSeenTs": 1796366692,
    "status": "open",
    "result": ""
   },
@@ -1067,7 +1067,7 @@
    "pro": "CAUTION",
    "startTs": 1796432400,
    "firstTs": 1796354436,
-   "lastSeenTs": 1796363444,
+   "lastSeenTs": 1796366692,
    "status": "open",
    "result": ""
   },
@@ -1092,7 +1092,7 @@
    "pro": "OK",
    "startTs": 1796425200,
    "firstTs": 1796354436,
-   "lastSeenTs": 1796363444,
+   "lastSeenTs": 1796366692,
    "status": "open",
    "result": ""
   },
@@ -1117,7 +1117,7 @@
    "pro": "OK",
    "startTs": 1796428800,
    "firstTs": 1796354436,
-   "lastSeenTs": 1796363444,
+   "lastSeenTs": 1796366692,
    "status": "open",
    "result": ""
   },
@@ -1197,8 +1197,33 @@
    "lastSeenTs": 1796363444,
    "status": "open",
    "result": ""
+  },
+  "2026-12-04|KXCS2GAME-26DEC040630BBAST-AST|YES": {
+   "ticker": "KXCS2GAME-26DEC040630BBAST-AST",
+   "side": "YES",
+   "label": "Astralis wins — YES · Astralis",
+   "game": "Counter-Strike: Astralis vs BB Team",
+   "league": "CS2",
+   "sport": "Esports",
+   "lane": "p-one",
+   "lanes": [
+    "p-one"
+   ],
+   "combo": false,
+   "legs": 0,
+   "price": 0.4,
+   "band": "40–54¢",
+   "agree": 1,
+   "verdict": "LEAN",
+   "tier": "proven",
+   "pro": "OK",
+   "startTs": 1796383800,
+   "firstTs": 1796366692,
+   "lastSeenTs": 1796366692,
+   "status": "open",
+   "result": ""
   }
  },
- "updatedTs": 1796363444,
- "updatedAt": "Thu Dec 3 · 9:50 PM PT"
+ "updatedTs": 1796366692,
+ "updatedAt": "Thu Dec 3 · 10:44 PM PT"
 }
