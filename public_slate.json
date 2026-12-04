@@ -1,7 +1,7 @@
 {
  "source": "precision",
- "ts": 1796394015,
- "updatedAt": "Fri Dec 4 · 6:20 AM PT",
+ "ts": 1796398784,
+ "updatedAt": "Fri Dec 4 · 7:39 AM PT",
  "picks": [
   {
    "ticker": "KXNCAAFTOTAL-26DEC04UTAHTTU-62",
@@ -36,7 +36,7 @@
    "game": "Liberty Flames vs Jacksonville State Gamecocks",
    "startTs": 1796425200,
    "lane": "e-lead",
-   "verdict": "LEAN",
+   "verdict": "GOOD",
    "price": 0.53,
    "maxPay": 0.58,
    "url": "https://kalshi.com/markets/kxncaafspread/college-football-spread/kxncaafspread-26dec04jvstlib",
@@ -49,23 +49,23 @@
    "game": "Atlanta Hawks vs Philadelphia 76ers",
    "startTs": 1796428800,
    "lane": "e-lead",
-   "verdict": "LEAN",
+   "verdict": "GOOD",
    "price": 0.5,
-   "maxPay": 0.55,
+   "maxPay": 0.56,
    "url": "https://kalshi.com/markets/kxnbatotal/nba-total/kxnbatotal-26dec04phiatl",
    "combo": false
   },
   {
-   "ticker": "KXNCAAFSPREAD-26DEC04LTGASO-GASO2",
+   "ticker": "KXCS2GAME-26DEC041300APOGEEB8-B8",
    "yesNo": "Yes",
-   "side": "YES · Georgia Southern wins by over 1.5 points",
-   "game": "Georgia Southern Eagles vs Louisiana Tech Bulldogs",
-   "startTs": 1796428800,
+   "side": "YES · B8",
+   "game": "Counter-Strike: B8 vs Betclic Apogee Esports",
+   "startTs": 1796407200,
    "lane": "e-lead",
    "verdict": "LEAN",
-   "price": 0.57,
-   "maxPay": 0.62,
-   "url": "https://kalshi.com/markets/kxncaafspread/college-football-spread/kxncaafspread-26dec04ltgaso",
+   "price": 0.73,
+   "maxPay": 0.78,
+   "url": "https://kalshi.com/markets/kxcs2game/counter-strike-2-game/kxcs2game-26dec041300apogeeb8",
    "combo": false
   }
  ]

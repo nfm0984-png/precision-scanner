@@ -1043,7 +1043,7 @@
    "pro": "OK",
    "startTs": 1796432400,
    "firstTs": 1796354436,
-   "lastSeenTs": 1796394015,
+   "lastSeenTs": 1796398784,
    "status": "open",
    "result": ""
   },
@@ -1068,7 +1068,7 @@
    "pro": "CAUTION",
    "startTs": 1796432400,
    "firstTs": 1796354436,
-   "lastSeenTs": 1796394015,
+   "lastSeenTs": 1796398784,
    "status": "open",
    "result": ""
   },
@@ -1088,12 +1088,12 @@
    "price": 0.52,
    "band": "40–54¢",
    "agree": 1,
-   "verdict": "LEAN",
+   "verdict": "GOOD",
    "tier": "proven",
    "pro": "OK",
    "startTs": 1796425200,
    "firstTs": 1796354436,
-   "lastSeenTs": 1796394015,
+   "lastSeenTs": 1796398784,
    "status": "open",
    "result": ""
   },
@@ -1242,16 +1242,41 @@
    "price": 0.5,
    "band": "40–54¢",
    "agree": 1,
-   "verdict": "LEAN",
+   "verdict": "GOOD",
    "tier": "proven",
    "pro": "OK",
    "startTs": 1796428800,
    "firstTs": 1796394015,
-   "lastSeenTs": 1796394015,
+   "lastSeenTs": 1796398784,
+   "status": "open",
+   "result": ""
+  },
+  "2026-12-04|KXCS2GAME-26DEC041300APOGEEB8-B8|YES": {
+   "ticker": "KXCS2GAME-26DEC041300APOGEEB8-B8",
+   "side": "YES",
+   "label": "B8 wins — YES · B8",
+   "game": "Counter-Strike: B8 vs Betclic Apogee Esports",
+   "league": "CS2",
+   "sport": "Esports",
+   "lane": "e-lead",
+   "lanes": [
+    "e-lead"
+   ],
+   "combo": false,
+   "legs": 0,
+   "price": 0.73,
+   "band": "70–79¢",
+   "agree": 2,
+   "verdict": "LEAN",
+   "tier": "proven",
+   "pro": "OK",
+   "startTs": 1796407200,
+   "firstTs": 1796398784,
+   "lastSeenTs": 1796398784,
    "status": "open",
    "result": ""
   }
  },
- "updatedTs": 1796394015,
- "updatedAt": "Fri Dec 4 · 6:20 AM PT"
+ "updatedTs": 1796398784,
+ "updatedAt": "Fri Dec 4 · 7:39 AM PT"
 }
