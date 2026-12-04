@@ -1,21 +1,8 @@
 {
  "source": "precision",
- "ts": 1796413152,
- "updatedAt": "Fri Dec 4 · 11:39 AM PT",
+ "ts": 1796414054,
+ "updatedAt": "Fri Dec 4 · 11:54 AM PT",
  "picks": [
-  {
-   "ticker": "KXSERIEAGAME-26DEC04BFCROM-ROM",
-   "yesNo": "Yes",
-   "side": "YES · Roma",
-   "game": "Bologna vs AS Roma",
-   "startTs": 1796413500,
-   "lane": "p-soccer",
-   "verdict": "STRONG",
-   "price": 0.51,
-   "maxPay": 0.53,
-   "url": "https://kalshi.com/markets/kxserieagame/serie-a-game/kxserieagame-26dec04bfcrom",
-   "combo": false
-  },
   {
    "ticker": "KXNCAAFGAME-26DEC04UTAHTTU-TTU",
    "yesNo": "Yes",
@@ -63,7 +50,7 @@
    "startTs": 1796425200,
    "lane": "e-lead",
    "verdict": "LEAN",
-   "price": 0.53,
+   "price": 0.54,
    "maxPay": 0.58,
    "url": "https://kalshi.com/markets/kxncaafspread/college-football-spread/kxncaafspread-26dec04jvstlib",
    "combo": false
