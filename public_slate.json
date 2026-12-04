@@ -1,8 +1,21 @@
 {
  "source": "precision",
- "ts": 1796404102,
- "updatedAt": "Fri Dec 4 · 9:08 AM PT",
+ "ts": 1796405417,
+ "updatedAt": "Fri Dec 4 · 9:30 AM PT",
  "picks": [
+  {
+   "ticker": "KXNCAAFGAME-26DEC04UTAHTTU-TTU",
+   "yesNo": "Yes",
+   "side": "YES · Texas Tech",
+   "game": "Utah Utes vs Texas Tech Red Raiders",
+   "startTs": 1796432400,
+   "lane": "p-one",
+   "verdict": "GOOD",
+   "price": 0.46,
+   "maxPay": 0.51,
+   "url": "https://kalshi.com/markets/kxncaafgame/college-football-game/kxncaafgame-26dec04utahttu",
+   "combo": false
+  },
   {
    "ticker": "KXNCAAFTOTAL-26DEC04UTAHTTU-62",
    "yesNo": "No",
@@ -14,19 +27,6 @@
    "price": 0.5,
    "maxPay": 0.58,
    "url": "https://kalshi.com/markets/kxncaaftotal/college-football-total-points/kxncaaftotal-26dec04utahttu",
-   "combo": false
-  },
-  {
-   "ticker": "KXNCAAFGAME-26DEC04UTAHTTU-TTU",
-   "yesNo": "Yes",
-   "side": "YES · Texas Tech",
-   "game": "Utah Utes vs Texas Tech Red Raiders",
-   "startTs": 1796432400,
-   "lane": "p-one",
-   "verdict": "GOOD",
-   "price": 0.46,
-   "maxPay": 0.49,
-   "url": "https://kalshi.com/markets/kxncaafgame/college-football-game/kxncaafgame-26dec04utahttu",
    "combo": false
   },
   {
