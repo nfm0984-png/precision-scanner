@@ -1043,7 +1043,7 @@
    "pro": "OK",
    "startTs": 1796432400,
    "firstTs": 1796354436,
-   "lastSeenTs": 1796408896,
+   "lastSeenTs": 1796409791,
    "status": "open",
    "result": ""
   },
@@ -1068,7 +1068,7 @@
    "pro": "CAUTION",
    "startTs": 1796432400,
    "firstTs": 1796354436,
-   "lastSeenTs": 1796408896,
+   "lastSeenTs": 1796409791,
    "status": "open",
    "result": ""
   },
@@ -1093,7 +1093,7 @@
    "pro": "OK",
    "startTs": 1796425200,
    "firstTs": 1796354436,
-   "lastSeenTs": 1796408896,
+   "lastSeenTs": 1796409791,
    "status": "open",
    "result": ""
   },
@@ -1118,7 +1118,7 @@
    "pro": "OK",
    "startTs": 1796428800,
    "firstTs": 1796354436,
-   "lastSeenTs": 1796394015,
+   "lastSeenTs": 1796409791,
    "status": "open",
    "result": ""
   },
@@ -1297,11 +1297,61 @@
    "pro": "OK",
    "startTs": 1796428800,
    "firstTs": 1796406321,
-   "lastSeenTs": 1796408896,
+   "lastSeenTs": 1796409791,
+   "status": "open",
+   "result": ""
+  },
+  "2026-12-04|KXCS2GAME-26DEC050100VITNIP-VIT|YES": {
+   "ticker": "KXCS2GAME-26DEC050100VITNIP-VIT",
+   "side": "YES",
+   "label": "Vitality wins — YES · Vitality",
+   "game": "Counter-Strike: NIP vs Vitality",
+   "league": "CS2",
+   "sport": "Esports",
+   "lane": "e-lead",
+   "lanes": [
+    "e-lead"
+   ],
+   "combo": false,
+   "legs": 0,
+   "price": 0.8,
+   "band": "80–89¢",
+   "agree": 1,
+   "verdict": "GOOD",
+   "tier": "proven",
+   "pro": "OK",
+   "startTs": 1796450400,
+   "firstTs": 1796409791,
+   "lastSeenTs": 1796409791,
+   "status": "open",
+   "result": ""
+  },
+  "2026-12-04|KXCS2GAME-26DEC041700SHINBAR-SHIN|YES": {
+   "ticker": "KXCS2GAME-26DEC041700SHINBAR-SHIN",
+   "side": "YES",
+   "label": "ShindeN wins — YES · ShindeN",
+   "game": "Counter-Strike: ShindeN vs BARCA",
+   "league": "CS2",
+   "sport": "Esports",
+   "lane": "e-lead",
+   "lanes": [
+    "e-lead"
+   ],
+   "combo": false,
+   "legs": 0,
+   "price": 0.54,
+   "band": "40–54¢",
+   "agree": 1,
+   "verdict": "LEAN",
+   "tier": "proven",
+   "pro": "OK",
+   "startTs": 1796421600,
+   "firstTs": 1796409791,
+   "lastSeenTs": 1796409791,
    "status": "open",
    "result": ""
   }
  },
- "updatedTs": 1796408896,
- "updatedAt": "Fri Dec 4 · 10:28 AM PT"
+ "updatedTs": 1796409791,
+ "updatedAt": "Fri Dec 4 · 10:43 AM PT"
 }

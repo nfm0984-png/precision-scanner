@@ -1,7 +1,7 @@
 {
  "source": "precision",
- "ts": 1796408896,
- "updatedAt": "Fri Dec 4 · 10:28 AM PT",
+ "ts": 1796409791,
+ "updatedAt": "Fri Dec 4 · 10:43 AM PT",
  "picks": [
   {
    "ticker": "KXNCAAFGAME-26DEC04UTAHTTU-TTU",
@@ -30,6 +30,19 @@
    "combo": false
   },
   {
+   "ticker": "KXCS2GAME-26DEC050100VITNIP-VIT",
+   "yesNo": "Yes",
+   "side": "YES · Vitality",
+   "game": "Counter-Strike: NIP vs Vitality",
+   "startTs": 1796450400,
+   "lane": "e-lead",
+   "verdict": "GOOD",
+   "price": 0.8,
+   "maxPay": 0.85,
+   "url": "https://kalshi.com/markets/kxcs2game/counter-strike-2-game/kxcs2game-26dec050100vitnip",
+   "combo": false
+  },
+  {
    "ticker": "KXNBAGAME-26DEC04PHIATL-ATL",
    "yesNo": "Yes",
    "side": "YES · Atlanta",
@@ -53,6 +66,32 @@
    "price": 0.53,
    "maxPay": 0.58,
    "url": "https://kalshi.com/markets/kxncaafspread/college-football-spread/kxncaafspread-26dec04jvstlib",
+   "combo": false
+  },
+  {
+   "ticker": "KXNCAAFSPREAD-26DEC04LTGASO-GASO2",
+   "yesNo": "Yes",
+   "side": "YES · Georgia Southern wins by over 1.5 points",
+   "game": "Georgia Southern Eagles vs Louisiana Tech Bulldogs",
+   "startTs": 1796428800,
+   "lane": "e-lead",
+   "verdict": "LEAN",
+   "price": 0.6,
+   "maxPay": 0.62,
+   "url": "https://kalshi.com/markets/kxncaafspread/college-football-spread/kxncaafspread-26dec04ltgaso",
+   "combo": false
+  },
+  {
+   "ticker": "KXCS2GAME-26DEC041700SHINBAR-SHIN",
+   "yesNo": "Yes",
+   "side": "YES · ShindeN",
+   "game": "Counter-Strike: ShindeN vs BARCA",
+   "startTs": 1796421600,
+   "lane": "e-lead",
+   "verdict": "LEAN",
+   "price": 0.54,
+   "maxPay": 0.58,
+   "url": "https://kalshi.com/markets/kxcs2game/counter-strike-2-game/kxcs2game-26dec041700shinbar",
    "combo": false
   }
  ]
