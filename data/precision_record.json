@@ -991,7 +991,7 @@
    "pro": "OK",
    "startTs": 1796365800,
    "firstTs": 1796327525,
-   "lastSeenTs": 1796361888,
+   "lastSeenTs": 1796363444,
    "status": "open",
    "result": ""
   },
@@ -1042,7 +1042,7 @@
    "pro": "OK",
    "startTs": 1796432400,
    "firstTs": 1796354436,
-   "lastSeenTs": 1796361888,
+   "lastSeenTs": 1796363444,
    "status": "open",
    "result": ""
   },
@@ -1067,7 +1067,7 @@
    "pro": "CAUTION",
    "startTs": 1796432400,
    "firstTs": 1796354436,
-   "lastSeenTs": 1796361888,
+   "lastSeenTs": 1796363444,
    "status": "open",
    "result": ""
   },
@@ -1092,7 +1092,7 @@
    "pro": "OK",
    "startTs": 1796425200,
    "firstTs": 1796354436,
-   "lastSeenTs": 1796361888,
+   "lastSeenTs": 1796363444,
    "status": "open",
    "result": ""
   },
@@ -1117,7 +1117,7 @@
    "pro": "OK",
    "startTs": 1796428800,
    "firstTs": 1796354436,
-   "lastSeenTs": 1796361888,
+   "lastSeenTs": 1796363444,
    "status": "open",
    "result": ""
   },
@@ -1172,8 +1172,33 @@
    "status": "loss",
    "result": "L",
    "gradedTs": 1796361888
+  },
+  "2026-12-04|KXCS2GAME-26DEC040400NEMIMOUZ-MOUZ|YES": {
+   "ticker": "KXCS2GAME-26DEC040400NEMIMOUZ-MOUZ",
+   "side": "YES",
+   "label": "MOUZ wins — YES · MOUZ",
+   "game": "Counter-Strike: MOUZ vs Nemiga",
+   "league": "CS2",
+   "sport": "Esports",
+   "lane": "e-lead",
+   "lanes": [
+    "e-lead"
+   ],
+   "combo": false,
+   "legs": 0,
+   "price": 0.61,
+   "band": "55–69¢",
+   "agree": 3,
+   "verdict": "LEAN",
+   "tier": "proven",
+   "pro": "OK",
+   "startTs": 1796374800,
+   "firstTs": 1796363444,
+   "lastSeenTs": 1796363444,
+   "status": "open",
+   "result": ""
   }
  },
- "updatedTs": 1796361888,
- "updatedAt": "Thu Dec 3 · 9:24 PM PT"
+ "updatedTs": 1796363444,
+ "updatedAt": "Thu Dec 3 · 9:50 PM PT"
 }

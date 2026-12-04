@@ -1,7 +1,7 @@
 {
  "source": "precision",
- "ts": 1796361888,
- "updatedAt": "Thu Dec 3 · 9:24 PM PT",
+ "ts": 1796363444,
+ "updatedAt": "Thu Dec 3 · 9:50 PM PT",
  "picks": [
   {
    "ticker": "KXNCAAFTOTAL-26DEC04UTAHTTU-62",
@@ -56,15 +56,28 @@
    "combo": false
   },
   {
+   "ticker": "KXCS2GAME-26DEC040400NEMIMOUZ-MOUZ",
+   "yesNo": "Yes",
+   "side": "YES · MOUZ",
+   "game": "Counter-Strike: MOUZ vs Nemiga",
+   "startTs": 1796374800,
+   "lane": "e-lead",
+   "verdict": "LEAN",
+   "price": 0.61,
+   "maxPay": 0.77,
+   "url": "https://kalshi.com/markets/kxcs2game/counter-strike-2-game/kxcs2game-26dec040400nemimouz",
+   "combo": false
+  },
+  {
    "ticker": "KXCS2GAME-26DEC040130LGCG2-G2",
    "yesNo": "Yes",
    "side": "YES · G2",
    "game": "Counter-Strike: G2 vs Legacy",
    "startTs": 1796365800,
-   "lane": "p-dog",
+   "lane": "e-lead",
    "verdict": "LEAN",
-   "price": 0.26,
-   "maxPay": 0.68,
+   "price": 0.42,
+   "maxPay": 0.67,
    "url": "https://kalshi.com/markets/kxcs2game/counter-strike-2-game/kxcs2game-26dec040130lgcg2",
    "combo": false
   }
