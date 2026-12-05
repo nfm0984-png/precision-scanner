@@ -1644,7 +1644,7 @@
    "pro": "OK",
    "startTs": 1796517000,
    "firstTs": 1796441624,
-   "lastSeenTs": 1796489482,
+   "lastSeenTs": 1796491027,
    "status": "open",
    "result": ""
   },
@@ -1720,7 +1720,7 @@
    "pro": "OK",
    "startTs": 1796491800,
    "firstTs": 1796442581,
-   "lastSeenTs": 1796489482,
+   "lastSeenTs": 1796491027,
    "status": "open",
    "result": ""
   },
@@ -1773,8 +1773,9 @@
    "startTs": 1796482800,
    "firstTs": 1796443476,
    "lastSeenTs": 1796482307,
-   "status": "open",
-   "result": ""
+   "status": "win",
+   "result": "W",
+   "gradedTs": 1796491027
   },
   "2026-12-05|KXSERIEATOTAL-26DEC05NAPLEC-3|YES": {
    "ticker": "KXSERIEATOTAL-26DEC05NAPLEC-3",
@@ -1824,7 +1825,7 @@
    "pro": "OK",
    "startTs": 1796500800,
    "firstTs": 1796447135,
-   "lastSeenTs": 1796489482,
+   "lastSeenTs": 1796491027,
    "status": "open",
    "result": ""
   },
@@ -2058,11 +2059,11 @@
    "pro": "CAUTION",
    "startTs": 1796500800,
    "firstTs": 1796489482,
-   "lastSeenTs": 1796489482,
+   "lastSeenTs": 1796491027,
    "status": "open",
    "result": ""
   }
  },
- "updatedTs": 1796489482,
- "updatedAt": "Sat Dec 5 · 8:51 AM PT"
+ "updatedTs": 1796491027,
+ "updatedAt": "Sat Dec 5 · 9:17 AM PT"
 }

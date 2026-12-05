@@ -1,21 +1,8 @@
 {
  "source": "precision",
- "ts": 1796489482,
- "updatedAt": "Sat Dec 5 · 8:51 AM PT",
+ "ts": 1796491027,
+ "updatedAt": "Sat Dec 5 · 9:17 AM PT",
  "picks": [
-  {
-   "ticker": "KXHNLGAME-26DEC05SLAHAJ-TIE",
-   "yesNo": "Yes",
-   "side": "YES · Tie",
-   "game": "NK Slaven Belupo vs HNK Hajduk Split",
-   "startTs": 1796490000,
-   "lane": "p-dog",
-   "verdict": "STRONG",
-   "price": 0.27,
-   "maxPay": 0.91,
-   "url": "https://kalshi.com/markets/kxhnlgame/croatia-hnl-game/kxhnlgame-26dec05slahaj",
-   "combo": false
-  },
   {
    "ticker": "KXEPLGAME-26DEC05BREMCI-MCI",
    "yesNo": "Yes",
@@ -66,19 +53,6 @@
    "price": 0.51,
    "maxPay": 0.52,
    "url": "https://kalshi.com/markets/kxlaligatotal/la-liga-total/kxlaligatotal-26dec05barrcc",
-   "combo": false
-  },
-  {
-   "ticker": "KXNCAAFGAME-26DEC05WAKEMIA-WAKE",
-   "yesNo": "Yes",
-   "side": "YES · Wake Forest",
-   "game": "Miami Hurricanes vs Wake Forest Demon Deacons",
-   "startTs": 1796490000,
-   "lane": "e-lead",
-   "verdict": "LEAN",
-   "price": 0.42,
-   "maxPay": 0.47,
-   "url": "https://kalshi.com/markets/kxncaafgame/college-football-game/kxncaafgame-26dec05wakemia",
    "combo": false
   }
  ]
