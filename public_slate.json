@@ -1,7 +1,7 @@
 {
  "source": "precision",
- "ts": 1796453607,
- "updatedAt": "Fri Dec 4 · 10:53 PM PT",
+ "ts": 1796455630,
+ "updatedAt": "Fri Dec 4 · 11:27 PM PT",
  "picks": [
   {
    "ticker": "KXLIGUE1GAME-26DEC05RCSFCL-RCS",
@@ -14,32 +14,6 @@
    "price": 0.46,
    "maxPay": 0.6,
    "url": "https://kalshi.com/markets/kxligue1game/ligue-1-game/kxligue1game-26dec05rcsfcl",
-   "combo": false
-  },
-  {
-   "ticker": "KXLALIGA2TOTAL-26DEC05ANDOVI-3",
-   "yesNo": "Yes",
-   "side": "YES · Over 2.5 goals scored",
-   "game": "FC Andorra vs Real Oviedo",
-   "startTs": 1796491800,
-   "lane": "p-soccer",
-   "verdict": "STRONG",
-   "price": 0.54,
-   "maxPay": 0.59,
-   "url": "https://kalshi.com/markets/kxlaliga2total/point-total/kxlaliga2total-26dec05andovi",
-   "combo": false
-  },
-  {
-   "ticker": "KXSERIEATOTAL-26DEC05NAPLEC-3",
-   "yesNo": "Yes",
-   "side": "YES · Over 2.5 goals scored",
-   "game": "Napoli vs Lecce",
-   "startTs": 1796499900,
-   "lane": "p-soccer",
-   "verdict": "STRONG",
-   "price": 0.66,
-   "maxPay": 0.71,
-   "url": "https://kalshi.com/markets/kxserieatotal/serie-a-total/kxserieatotal-26dec05naplec",
    "combo": false
   },
   {
@@ -66,6 +40,19 @@
    "price": 0.58,
    "maxPay": 0.62,
    "url": "https://kalshi.com/markets/kxserieaspread/serie-a-spread/kxserieaspread-26dec05moncom",
+   "combo": false
+  },
+  {
+   "ticker": "KXLALIGA2TOTAL-26DEC05ANDOVI-3",
+   "yesNo": "Yes",
+   "side": "YES · Over 2.5 goals scored",
+   "game": "FC Andorra vs Real Oviedo",
+   "startTs": 1796491800,
+   "lane": "p-soccer",
+   "verdict": "STRONG",
+   "price": 0.54,
+   "maxPay": 0.59,
+   "url": "https://kalshi.com/markets/kxlaliga2total/point-total/kxlaliga2total-26dec05andovi",
    "combo": false
   },
   {
@@ -115,7 +102,7 @@
    "startTs": 1796490000,
    "lane": "e-lead",
    "verdict": "LEAN",
-   "price": 0.42,
+   "price": 0.43,
    "maxPay": 0.47,
    "url": "https://kalshi.com/markets/kxncaafgame/college-football-game/kxncaafgame-26dec05wakemia",
    "combo": false
