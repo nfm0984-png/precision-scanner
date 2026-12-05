@@ -1,19 +1,45 @@
 {
  "source": "precision",
- "ts": 1796465191,
- "updatedAt": "Sat Dec 5 · 2:06 AM PT",
+ "ts": 1796466472,
+ "updatedAt": "Sat Dec 5 · 2:27 AM PT",
  "picks": [
   {
-   "ticker": "KXLIGUE1GAME-26DEC05RCSFCL-RCS",
+   "ticker": "KXCS2GAME-26DEC050600BIGFNC-BIG",
    "yesNo": "Yes",
-   "side": "YES · Strasbourg Alsace",
-   "game": "Strasbourg vs Lorient",
-   "startTs": 1796499900,
+   "side": "YES · BIG",
+   "game": "Counter-Strike: fnatic vs BIG",
+   "startTs": 1796468400,
+   "lane": "e-lead",
+   "verdict": "STRONG",
+   "price": 0.52,
+   "maxPay": 0.58,
+   "url": "https://kalshi.com/markets/kxcs2game/counter-strike-2-game/kxcs2game-26dec050600bigfnc",
+   "combo": false
+  },
+  {
+   "ticker": "KXLALIGAGAME-26DEC05VILRSO-VIL",
+   "yesNo": "No",
+   "side": "NO · Villarreal",
+   "game": "Villarreal vs Real Sociedad",
+   "startTs": 1796491800,
    "lane": "p-soccer",
-   "verdict": "GOOD",
-   "price": 0.46,
-   "maxPay": 0.6,
-   "url": "https://kalshi.com/markets/kxligue1game/ligue-1-game/kxligue1game-26dec05rcsfcl",
+   "verdict": "STRONG",
+   "price": 0.53,
+   "maxPay": 0.57,
+   "url": "https://kalshi.com/markets/kxlaligagame/la-liga-game/kxlaligagame-26dec05vilrso",
+   "combo": false
+  },
+  {
+   "ticker": "KXCS2GAME-26DEC050900B8SAW-B8",
+   "yesNo": "Yes",
+   "side": "YES · B8",
+   "game": "Counter-Strike: SAW vs B8",
+   "startTs": 1796479200,
+   "lane": "e-lead",
+   "verdict": "STRONG",
+   "price": 0.75,
+   "maxPay": 0.79,
+   "url": "https://kalshi.com/markets/kxcs2game/counter-strike-2-game/kxcs2game-26dec050900b8saw",
    "combo": false
   },
   {
@@ -43,19 +69,6 @@
    "combo": false
   },
   {
-   "ticker": "KXLALIGAGAME-26DEC05VILRSO-VIL",
-   "yesNo": "Yes",
-   "side": "YES · Villarreal",
-   "game": "Villarreal vs Real Sociedad",
-   "startTs": 1796491800,
-   "lane": "p-soccer",
-   "verdict": "GOOD",
-   "price": 0.48,
-   "maxPay": 0.56,
-   "url": "https://kalshi.com/markets/kxlaligagame/la-liga-game/kxlaligagame-26dec05vilrso",
-   "combo": false
-  },
-  {
    "ticker": "KXNBASPREAD-26DEC05MEMPOR-POR4",
    "yesNo": "Yes",
    "side": "YES · Portland wins by over 3.5 points",
@@ -63,9 +76,22 @@
    "startTs": 1796526000,
    "lane": "e-lead",
    "verdict": "GOOD",
-   "price": 0.52,
+   "price": 0.51,
    "maxPay": 0.56,
    "url": "https://kalshi.com/markets/kxnbaspread/nba-spread/kxnbaspread-26dec05mempor",
+   "combo": false
+  },
+  {
+   "ticker": "KXCS2GAME-26DEC050600FALAUR-AUR",
+   "yesNo": "Yes",
+   "side": "YES · Aurora Gaming",
+   "game": "Counter-Strike: Aurora Gaming vs Team Falcons",
+   "startTs": 1796468400,
+   "lane": "e-lead",
+   "verdict": "LEAN",
+   "price": 0.43,
+   "maxPay": 0.45,
+   "url": "https://kalshi.com/markets/kxcs2game/counter-strike-2-game/kxcs2game-26dec050600falaur",
    "combo": false
   },
   {
@@ -82,16 +108,29 @@
    "combo": false
   },
   {
-   "ticker": "KXCS2GAME-26DEC050900B8SAW-B8",
+   "ticker": "KXEPLGAME-26DEC05CFCLFC-LFC",
    "yesNo": "Yes",
-   "side": "YES · B8",
-   "game": "Counter-Strike: SAW vs B8",
-   "startTs": 1796479200,
-   "lane": "e-lead",
+   "side": "YES · Liverpool",
+   "game": "Chelsea vs Liverpool",
+   "startTs": 1796473800,
+   "lane": "p-soccer",
    "verdict": "LEAN",
-   "price": 0.75,
-   "maxPay": 0.81,
-   "url": "https://kalshi.com/markets/kxcs2game/counter-strike-2-game/kxcs2game-26dec050900b8saw",
+   "price": 0.47,
+   "maxPay": 0.53,
+   "url": "https://kalshi.com/markets/kxeplgame/english-premier-league-game/kxeplgame-26dec05cfclfc",
+   "combo": false
+  },
+  {
+   "ticker": "KXBUNDESLIGATOTAL-26DEC05UNIHSV-3",
+   "yesNo": "No",
+   "side": "NO · Over 2.5 goals scored",
+   "game": "1. FC Union Berlin vs Hamburg SV",
+   "startTs": 1796481000,
+   "lane": "p-soccer",
+   "verdict": "LEAN",
+   "price": 0.48,
+   "maxPay": 0.53,
+   "url": "https://kalshi.com/markets/kxbundesligatotal/bundesliga-total/kxbundesligatotal-26dec05unihsv",
    "combo": false
   },
   {
@@ -105,6 +144,32 @@
    "price": 0.43,
    "maxPay": 0.47,
    "url": "https://kalshi.com/markets/kxncaafgame/college-football-game/kxncaafgame-26dec05wakemia",
+   "combo": false
+  },
+  {
+   "ticker": "KXEPLGAME-26DEC05MUNCOV-MUN",
+   "yesNo": "No",
+   "side": "NO · Manchester United",
+   "game": "Manchester United FC vs Coventry City FC",
+   "startTs": 1796482800,
+   "lane": "p-dog",
+   "verdict": "LEAN",
+   "price": 0.38,
+   "maxPay": 0.44,
+   "url": "https://kalshi.com/markets/kxeplgame/english-premier-league-game/kxeplgame-26dec05muncov",
+   "combo": false
+  },
+  {
+   "ticker": "KXEPLGAME-26DEC05BOUHUL-BOU",
+   "yesNo": "No",
+   "side": "NO · Bournemouth",
+   "game": "AFC Bournemouth vs Hull City",
+   "startTs": 1796482800,
+   "lane": "p-dog",
+   "verdict": "LEAN",
+   "price": 0.29,
+   "maxPay": 0.37,
+   "url": "https://kalshi.com/markets/kxeplgame/english-premier-league-game/kxeplgame-26dec05bouhul",
    "combo": false
   }
  ]
