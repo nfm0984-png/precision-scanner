@@ -1,21 +1,8 @@
 {
  "source": "precision",
- "ts": 1796466472,
- "updatedAt": "Sat Dec 5 · 2:27 AM PT",
+ "ts": 1796480277,
+ "updatedAt": "Sat Dec 5 · 6:17 AM PT",
  "picks": [
-  {
-   "ticker": "KXCS2GAME-26DEC050600BIGFNC-BIG",
-   "yesNo": "Yes",
-   "side": "YES · BIG",
-   "game": "Counter-Strike: fnatic vs BIG",
-   "startTs": 1796468400,
-   "lane": "e-lead",
-   "verdict": "STRONG",
-   "price": 0.52,
-   "maxPay": 0.58,
-   "url": "https://kalshi.com/markets/kxcs2game/counter-strike-2-game/kxcs2game-26dec050600bigfnc",
-   "combo": false
-  },
   {
    "ticker": "KXLALIGAGAME-26DEC05VILRSO-VIL",
    "yesNo": "No",
@@ -30,32 +17,6 @@
    "combo": false
   },
   {
-   "ticker": "KXCS2GAME-26DEC050900B8SAW-B8",
-   "yesNo": "Yes",
-   "side": "YES · B8",
-   "game": "Counter-Strike: SAW vs B8",
-   "startTs": 1796479200,
-   "lane": "e-lead",
-   "verdict": "STRONG",
-   "price": 0.75,
-   "maxPay": 0.79,
-   "url": "https://kalshi.com/markets/kxcs2game/counter-strike-2-game/kxcs2game-26dec050900b8saw",
-   "combo": false
-  },
-  {
-   "ticker": "KXSERIEASPREAD-26DEC05MONCOM-COM2",
-   "yesNo": "No",
-   "side": "NO · Como wins by more than 1.5 goals",
-   "game": "Monza vs Como",
-   "startTs": 1796479200,
-   "lane": "p-soccer",
-   "verdict": "STRONG",
-   "price": 0.58,
-   "maxPay": 0.62,
-   "url": "https://kalshi.com/markets/kxserieaspread/serie-a-spread/kxserieaspread-26dec05moncom",
-   "combo": false
-  },
-  {
    "ticker": "KXLALIGA2TOTAL-26DEC05ANDOVI-3",
    "yesNo": "Yes",
    "side": "YES · Over 2.5 goals scored",
@@ -63,9 +24,22 @@
    "startTs": 1796491800,
    "lane": "p-soccer",
    "verdict": "STRONG",
-   "price": 0.54,
+   "price": 0.52,
    "maxPay": 0.59,
    "url": "https://kalshi.com/markets/kxlaliga2total/point-total/kxlaliga2total-26dec05andovi",
+   "combo": false
+  },
+  {
+   "ticker": "KXLALIGATOTAL-26DEC05BARRCC-4",
+   "yesNo": "No",
+   "side": "NO · Over 3.5 goals scored",
+   "game": "Barcelona vs Celta Vigo",
+   "startTs": 1796500800,
+   "lane": "p-soccer",
+   "verdict": "STRONG",
+   "price": 0.51,
+   "maxPay": 0.52,
+   "url": "https://kalshi.com/markets/kxlaligatotal/la-liga-total/kxlaligatotal-26dec05barrcc",
    "combo": false
   },
   {
@@ -76,22 +50,9 @@
    "startTs": 1796526000,
    "lane": "e-lead",
    "verdict": "GOOD",
-   "price": 0.51,
+   "price": 0.53,
    "maxPay": 0.56,
    "url": "https://kalshi.com/markets/kxnbaspread/nba-spread/kxnbaspread-26dec05mempor",
-   "combo": false
-  },
-  {
-   "ticker": "KXCS2GAME-26DEC050600FALAUR-AUR",
-   "yesNo": "Yes",
-   "side": "YES · Aurora Gaming",
-   "game": "Counter-Strike: Aurora Gaming vs Team Falcons",
-   "startTs": 1796468400,
-   "lane": "e-lead",
-   "verdict": "LEAN",
-   "price": 0.43,
-   "maxPay": 0.45,
-   "url": "https://kalshi.com/markets/kxcs2game/counter-strike-2-game/kxcs2game-26dec050600falaur",
    "combo": false
   },
   {
@@ -105,19 +66,6 @@
    "price": 0.46,
    "maxPay": 0.51,
    "url": "https://kalshi.com/markets/kxnbatotal/nba-total/kxnbatotal-26dec05bosdet",
-   "combo": false
-  },
-  {
-   "ticker": "KXEPLGAME-26DEC05CFCLFC-LFC",
-   "yesNo": "Yes",
-   "side": "YES · Liverpool",
-   "game": "Chelsea vs Liverpool",
-   "startTs": 1796473800,
-   "lane": "p-soccer",
-   "verdict": "LEAN",
-   "price": 0.47,
-   "maxPay": 0.53,
-   "url": "https://kalshi.com/markets/kxeplgame/english-premier-league-game/kxeplgame-26dec05cfclfc",
    "combo": false
   },
   {
@@ -152,9 +100,9 @@
    "side": "NO · Manchester United",
    "game": "Manchester United FC vs Coventry City FC",
    "startTs": 1796482800,
-   "lane": "p-dog",
+   "lane": "p-soccer",
    "verdict": "LEAN",
-   "price": 0.38,
+   "price": 0.41,
    "maxPay": 0.44,
    "url": "https://kalshi.com/markets/kxeplgame/english-premier-league-game/kxeplgame-26dec05muncov",
    "combo": false
