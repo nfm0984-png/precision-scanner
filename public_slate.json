@@ -1,7 +1,7 @@
 {
  "source": "precision",
- "ts": 1796491027,
- "updatedAt": "Sat Dec 5 · 9:17 AM PT",
+ "ts": 1796492909,
+ "updatedAt": "Sat Dec 5 · 9:48 AM PT",
  "picks": [
   {
    "ticker": "KXEPLGAME-26DEC05BREMCI-MCI",
@@ -30,29 +30,55 @@
    "combo": false
   },
   {
-   "ticker": "KXLALIGAGAME-26DEC05VILRSO-VIL",
-   "yesNo": "No",
-   "side": "NO · Villarreal",
-   "game": "Villarreal vs Real Sociedad",
-   "startTs": 1796491800,
-   "lane": "p-soccer",
+   "ticker": "KXNBASPREAD-26DEC05BOSDET-BOS6",
+   "yesNo": "Yes",
+   "side": "YES · Boston wins by over 5.5 points",
+   "game": "Detroit Pistons vs Boston Celtics",
+   "startTs": 1796517000,
+   "lane": "e-lead",
    "verdict": "LEAN",
    "price": 0.51,
-   "maxPay": 0.57,
-   "url": "https://kalshi.com/markets/kxlaligagame/la-liga-game/kxlaligagame-26dec05vilrso",
+   "maxPay": 0.56,
+   "url": "https://kalshi.com/markets/kxnbaspread/nba-spread/kxnbaspread-26dec05bosdet",
+   "combo": false
+  },
+  {
+   "ticker": "KXSERIEATOTAL-26DEC05NAPLEC-3",
+   "yesNo": "Yes",
+   "side": "YES · Over 2.5 goals scored",
+   "game": "Napoli vs Lecce",
+   "startTs": 1796499900,
+   "lane": "p-soccer",
+   "verdict": "LEAN",
+   "price": 0.67,
+   "maxPay": 0.71,
+   "url": "https://kalshi.com/markets/kxserieatotal/serie-a-total/kxserieatotal-26dec05naplec",
    "combo": false
   },
   {
    "ticker": "KXLALIGATOTAL-26DEC05BARRCC-4",
    "yesNo": "No",
    "side": "NO · Over 3.5 goals scored",
-   "game": "FC Barcelona vs. RC Celta de Vigo - More Markets",
+   "game": "Barcelona vs Celta Vigo",
    "startTs": 1796500800,
    "lane": "p-soccer",
    "verdict": "LEAN",
-   "price": 0.51,
+   "price": 0.5,
    "maxPay": 0.52,
    "url": "https://kalshi.com/markets/kxlaligatotal/la-liga-total/kxlaligatotal-26dec05barrcc",
+   "combo": false
+  },
+  {
+   "ticker": "KXNCAAFGAME-26DEC05INDUCLA-UCLA",
+   "yesNo": "Yes",
+   "side": "YES · UCLA",
+   "game": "Indiana Hoosiers vs UCLA Bruins",
+   "startTs": 1796518800,
+   "lane": "p-dog",
+   "verdict": "LEAN",
+   "price": 0.14,
+   "maxPay": 0.2,
+   "url": "https://kalshi.com/markets/kxncaafgame/college-football-game/kxncaafgame-26dec05inducla",
    "combo": false
   }
  ]
