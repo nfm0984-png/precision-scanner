@@ -1,7 +1,7 @@
 {
  "source": "precision",
- "ts": 1796487271,
- "updatedAt": "Sat Dec 5 · 8:14 AM PT",
+ "ts": 1796489482,
+ "updatedAt": "Sat Dec 5 · 8:51 AM PT",
  "picks": [
   {
    "ticker": "KXHNLGAME-26DEC05SLAHAJ-TIE",
@@ -17,16 +17,16 @@
    "combo": false
   },
   {
-   "ticker": "KXLALIGA2TOTAL-26DEC05ANDOVI-3",
+   "ticker": "KXEPLGAME-26DEC05BREMCI-MCI",
    "yesNo": "Yes",
-   "side": "YES · Over 2.5 goals scored",
-   "game": "FC Andorra vs Real Oviedo",
-   "startTs": 1796491800,
+   "side": "YES · Manchester City",
+   "game": "Brentford FC vs Manchester City FC",
+   "startTs": 1796500800,
    "lane": "p-soccer",
-   "verdict": "STRONG",
-   "price": 0.52,
-   "maxPay": 0.59,
-   "url": "https://kalshi.com/markets/kxlaliga2total/point-total/kxlaliga2total-26dec05andovi",
+   "verdict": "GOOD",
+   "price": 0.47,
+   "maxPay": 0.53,
+   "url": "https://kalshi.com/markets/kxeplgame/english-premier-league-game/kxeplgame-26dec05bremci",
    "combo": false
   },
   {
@@ -37,7 +37,7 @@
    "startTs": 1796517000,
    "lane": "e-lead",
    "verdict": "GOOD",
-   "price": 0.47,
+   "price": 0.48,
    "maxPay": 0.51,
    "url": "https://kalshi.com/markets/kxnbatotal/nba-total/kxnbatotal-26dec05bosdet",
    "combo": false
@@ -46,11 +46,11 @@
    "ticker": "KXLALIGAGAME-26DEC05VILRSO-VIL",
    "yesNo": "No",
    "side": "NO · Villarreal",
-   "game": "Villarreal CF vs. Real Sociedad de Fútbol",
+   "game": "Villarreal vs Real Sociedad",
    "startTs": 1796491800,
    "lane": "p-soccer",
    "verdict": "LEAN",
-   "price": 0.53,
+   "price": 0.51,
    "maxPay": 0.57,
    "url": "https://kalshi.com/markets/kxlaligagame/la-liga-game/kxlaligagame-26dec05vilrso",
    "combo": false

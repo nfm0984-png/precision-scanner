@@ -1644,7 +1644,7 @@
    "pro": "OK",
    "startTs": 1796517000,
    "firstTs": 1796441624,
-   "lastSeenTs": 1796487271,
+   "lastSeenTs": 1796489482,
    "status": "open",
    "result": ""
   },
@@ -1694,7 +1694,7 @@
    "pro": "CAUTION",
    "startTs": 1796490000,
    "firstTs": 1796441624,
-   "lastSeenTs": 1796487271,
+   "lastSeenTs": 1796489482,
    "status": "open",
    "result": ""
   },
@@ -1720,7 +1720,7 @@
    "pro": "OK",
    "startTs": 1796491800,
    "firstTs": 1796442581,
-   "lastSeenTs": 1796487271,
+   "lastSeenTs": 1796489482,
    "status": "open",
    "result": ""
   },
@@ -1824,7 +1824,7 @@
    "pro": "OK",
    "startTs": 1796500800,
    "firstTs": 1796447135,
-   "lastSeenTs": 1796487271,
+   "lastSeenTs": 1796489482,
    "status": "open",
    "result": ""
   },
@@ -2007,8 +2007,9 @@
    "startTs": 1796481000,
    "firstTs": 1796466472,
    "lastSeenTs": 1796480277,
-   "status": "open",
-   "result": ""
+   "status": "loss",
+   "result": "L",
+   "gradedTs": 1796489482
   },
   "2026-12-05|KXHNLGAME-26DEC05SLAHAJ-TIE|YES": {
    "ticker": "KXHNLGAME-26DEC05SLAHAJ-TIE",
@@ -2031,11 +2032,37 @@
    "pro": "OK",
    "startTs": 1796490000,
    "firstTs": 1796484910,
-   "lastSeenTs": 1796487271,
+   "lastSeenTs": 1796489482,
+   "status": "open",
+   "result": ""
+  },
+  "2026-12-05|KXEPLGAME-26DEC05BREMCI-MCI|YES": {
+   "ticker": "KXEPLGAME-26DEC05BREMCI-MCI",
+   "side": "YES",
+   "label": "Manchester City wins — YES · Manchester City",
+   "game": "Brentford FC vs Manchester City FC",
+   "league": "EPL",
+   "sport": "Soccer",
+   "lane": "p-soccer",
+   "lanes": [
+    "p-soccer",
+    "p-one"
+   ],
+   "combo": false,
+   "legs": 0,
+   "price": 0.47,
+   "band": "40–54¢",
+   "agree": 1,
+   "verdict": "GOOD",
+   "tier": "proven",
+   "pro": "CAUTION",
+   "startTs": 1796500800,
+   "firstTs": 1796489482,
+   "lastSeenTs": 1796489482,
    "status": "open",
    "result": ""
   }
  },
- "updatedTs": 1796487271,
- "updatedAt": "Sat Dec 5 · 8:14 AM PT"
+ "updatedTs": 1796489482,
+ "updatedAt": "Sat Dec 5 · 8:51 AM PT"
 }
