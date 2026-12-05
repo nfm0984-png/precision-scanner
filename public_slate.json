@@ -1,7 +1,7 @@
 {
  "source": "precision",
- "ts": 1796447135,
- "updatedAt": "Fri Dec 4 · 9:05 PM PT",
+ "ts": 1796449070,
+ "updatedAt": "Fri Dec 4 · 9:37 PM PT",
  "picks": [
   {
    "ticker": "KXLIGUE1GAME-26DEC05ASMANG-ANG",
@@ -37,7 +37,7 @@
    "startTs": 1796491800,
    "lane": "p-soccer",
    "verdict": "STRONG",
-   "price": 0.54,
+   "price": 0.53,
    "maxPay": 0.59,
    "url": "https://kalshi.com/markets/kxlaliga2total/point-total/kxlaliga2total-26dec05andovi",
    "combo": false
@@ -63,7 +63,7 @@
    "startTs": 1796479200,
    "lane": "p-soccer",
    "verdict": "STRONG",
-   "price": 0.57,
+   "price": 0.58,
    "maxPay": 0.62,
    "url": "https://kalshi.com/markets/kxserieaspread/serie-a-spread/kxserieaspread-26dec05moncom",
    "combo": false
@@ -102,7 +102,7 @@
    "startTs": 1796499900,
    "lane": "p-soccer",
    "verdict": "LEAN",
-   "price": 0.68,
+   "price": 0.67,
    "maxPay": 0.88,
    "url": "https://kalshi.com/markets/kxligue1game/ligue-1-game/kxligue1game-26dec05parman",
    "combo": false
@@ -115,7 +115,7 @@
    "startTs": 1796450400,
    "lane": "p-one",
    "verdict": "LEAN",
-   "price": 0.43,
+   "price": 0.42,
    "maxPay": 0.48,
    "url": "https://kalshi.com/markets/kxcs2game/counter-strike-2-game/kxcs2game-26dec050100lgcnemi",
    "combo": false
@@ -128,7 +128,7 @@
    "startTs": 1796450400,
    "lane": "e-lead",
    "verdict": "LEAN",
-   "price": 0.81,
+   "price": 0.82,
    "maxPay": 0.85,
    "url": "https://kalshi.com/markets/kxcs2game/counter-strike-2-game/kxcs2game-26dec050100vitnip",
    "combo": false

@@ -1044,8 +1044,9 @@
    "startTs": 1796432400,
    "firstTs": 1796354436,
    "lastSeenTs": 1796431545,
-   "status": "open",
-   "result": ""
+   "status": "loss",
+   "result": "L",
+   "gradedTs": 1796449070
   },
   "2026-12-04|KXNCAAFGAME-26DEC04UTAHTTU-TTU|YES": {
    "ticker": "KXNCAAFGAME-26DEC04UTAHTTU-TTU",
@@ -1069,8 +1070,9 @@
    "startTs": 1796432400,
    "firstTs": 1796354436,
    "lastSeenTs": 1796431545,
-   "status": "open",
-   "result": ""
+   "status": "loss",
+   "result": "L",
+   "gradedTs": 1796449070
   },
   "2026-12-04|KXNCAAFSPREAD-26DEC04JVSTLIB-LIB14|NO": {
    "ticker": "KXNCAAFSPREAD-26DEC04JVSTLIB-LIB14",
@@ -1327,7 +1329,7 @@
    "pro": "OK",
    "startTs": 1796450400,
    "firstTs": 1796409791,
-   "lastSeenTs": 1796447135,
+   "lastSeenTs": 1796449070,
    "status": "open",
    "result": ""
   },
@@ -1431,7 +1433,7 @@
    "pro": "OK",
    "startTs": 1796450400,
    "firstTs": 1796425624,
-   "lastSeenTs": 1796447135,
+   "lastSeenTs": 1796449070,
    "status": "open",
    "result": ""
   },
@@ -1457,8 +1459,9 @@
    "startTs": 1796432400,
    "firstTs": 1796431545,
    "lastSeenTs": 1796431545,
-   "status": "open",
-   "result": ""
+   "status": "win",
+   "result": "W",
+   "gradedTs": 1796449070
   },
   "2026-12-04|KXNHLTOTAL-26DEC04BUFVAN-7|YES": {
    "ticker": "KXNHLTOTAL-26DEC04BUFVAN-7",
@@ -1535,7 +1538,7 @@
    "pro": "CAUTION",
    "startTs": 1796499900,
    "firstTs": 1796441624,
-   "lastSeenTs": 1796447135,
+   "lastSeenTs": 1796449070,
    "status": "open",
    "result": ""
   },
@@ -1561,7 +1564,7 @@
    "pro": "OK",
    "startTs": 1796491800,
    "firstTs": 1796441624,
-   "lastSeenTs": 1796447135,
+   "lastSeenTs": 1796449070,
    "status": "open",
    "result": ""
   },
@@ -1587,7 +1590,7 @@
    "pro": "OK",
    "startTs": 1796479200,
    "firstTs": 1796441624,
-   "lastSeenTs": 1796447135,
+   "lastSeenTs": 1796449070,
    "status": "open",
    "result": ""
   },
@@ -1613,7 +1616,7 @@
    "pro": "CAUTION",
    "startTs": 1796491800,
    "firstTs": 1796441624,
-   "lastSeenTs": 1796447135,
+   "lastSeenTs": 1796449070,
    "status": "open",
    "result": ""
   },
@@ -1638,7 +1641,7 @@
    "pro": "OK",
    "startTs": 1796517000,
    "firstTs": 1796441624,
-   "lastSeenTs": 1796447135,
+   "lastSeenTs": 1796449070,
    "status": "open",
    "result": ""
   },
@@ -1663,7 +1666,7 @@
    "pro": "GOOD",
    "startTs": 1796499900,
    "firstTs": 1796441624,
-   "lastSeenTs": 1796447135,
+   "lastSeenTs": 1796449070,
    "status": "open",
    "result": ""
   },
@@ -1688,7 +1691,7 @@
    "pro": "CAUTION",
    "startTs": 1796490000,
    "firstTs": 1796441624,
-   "lastSeenTs": 1796447135,
+   "lastSeenTs": 1796449070,
    "status": "open",
    "result": ""
   },
@@ -1792,7 +1795,7 @@
    "pro": "OK",
    "startTs": 1796499900,
    "firstTs": 1796446237,
-   "lastSeenTs": 1796447135,
+   "lastSeenTs": 1796449070,
    "status": "open",
    "result": ""
   },
@@ -1818,11 +1821,11 @@
    "pro": "OK",
    "startTs": 1796500800,
    "firstTs": 1796447135,
-   "lastSeenTs": 1796447135,
+   "lastSeenTs": 1796449070,
    "status": "open",
    "result": ""
   }
  },
- "updatedTs": 1796447135,
- "updatedAt": "Fri Dec 4 · 9:05 PM PT"
+ "updatedTs": 1796449070,
+ "updatedAt": "Fri Dec 4 · 9:37 PM PT"
 }
