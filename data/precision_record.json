@@ -1566,7 +1566,7 @@
    "pro": "OK",
    "startTs": 1796491800,
    "firstTs": 1796441624,
-   "lastSeenTs": 1796483378,
+   "lastSeenTs": 1796484910,
    "status": "open",
    "result": ""
   },
@@ -1643,7 +1643,7 @@
    "pro": "OK",
    "startTs": 1796517000,
    "firstTs": 1796441624,
-   "lastSeenTs": 1796483378,
+   "lastSeenTs": 1796484910,
    "status": "open",
    "result": ""
   },
@@ -1693,7 +1693,7 @@
    "pro": "CAUTION",
    "startTs": 1796490000,
    "firstTs": 1796441624,
-   "lastSeenTs": 1796483378,
+   "lastSeenTs": 1796484910,
    "status": "open",
    "result": ""
   },
@@ -1719,7 +1719,7 @@
    "pro": "OK",
    "startTs": 1796491800,
    "firstTs": 1796442581,
-   "lastSeenTs": 1796483378,
+   "lastSeenTs": 1796484910,
    "status": "open",
    "result": ""
   },
@@ -1823,7 +1823,7 @@
    "pro": "OK",
    "startTs": 1796500800,
    "firstTs": 1796447135,
-   "lastSeenTs": 1796483378,
+   "lastSeenTs": 1796484910,
    "status": "open",
    "result": ""
   },
@@ -1848,7 +1848,7 @@
    "pro": "OK",
    "startTs": 1796526000,
    "firstTs": 1796450493,
-   "lastSeenTs": 1796483378,
+   "lastSeenTs": 1796484910,
    "status": "open",
    "result": ""
   },
@@ -2007,8 +2007,33 @@
    "lastSeenTs": 1796480277,
    "status": "open",
    "result": ""
+  },
+  "2026-12-05|KXHNLGAME-26DEC05SLAHAJ-TIE|YES": {
+   "ticker": "KXHNLGAME-26DEC05SLAHAJ-TIE",
+   "side": "YES",
+   "label": "Tie is the result — YES · Tie",
+   "game": "NK Slaven Belupo vs HNK Hajduk Split",
+   "league": "HR1",
+   "sport": "HR1",
+   "lane": "p-dog",
+   "lanes": [
+    "p-dog"
+   ],
+   "combo": false,
+   "legs": 0,
+   "price": 0.27,
+   "band": "<40¢",
+   "agree": 4,
+   "verdict": "STRONG",
+   "tier": "proven",
+   "pro": "OK",
+   "startTs": 1796490000,
+   "firstTs": 1796484910,
+   "lastSeenTs": 1796484910,
+   "status": "open",
+   "result": ""
   }
  },
- "updatedTs": 1796483378,
- "updatedAt": "Sat Dec 5 · 7:09 AM PT"
+ "updatedTs": 1796484910,
+ "updatedAt": "Sat Dec 5 · 7:35 AM PT"
 }

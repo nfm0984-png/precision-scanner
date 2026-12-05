@@ -1,8 +1,21 @@
 {
  "source": "precision",
- "ts": 1796483378,
- "updatedAt": "Sat Dec 5 · 7:09 AM PT",
+ "ts": 1796484910,
+ "updatedAt": "Sat Dec 5 · 7:35 AM PT",
  "picks": [
+  {
+   "ticker": "KXHNLGAME-26DEC05SLAHAJ-TIE",
+   "yesNo": "Yes",
+   "side": "YES · Tie",
+   "game": "NK Slaven Belupo vs HNK Hajduk Split",
+   "startTs": 1796490000,
+   "lane": "p-dog",
+   "verdict": "STRONG",
+   "price": 0.27,
+   "maxPay": 0.91,
+   "url": "https://kalshi.com/markets/kxhnlgame/croatia-hnl-game/kxhnlgame-26dec05slahaj",
+   "combo": false
+  },
   {
    "ticker": "KXLALIGAGAME-26DEC05VILRSO-VIL",
    "yesNo": "No",
@@ -33,7 +46,7 @@
    "ticker": "KXLALIGATOTAL-26DEC05BARRCC-4",
    "yesNo": "No",
    "side": "NO · Over 3.5 goals scored",
-   "game": "Barcelona vs Celta Vigo",
+   "game": "FC Barcelona vs. RC Celta de Vigo - More Markets",
    "startTs": 1796500800,
    "lane": "p-soccer",
    "verdict": "STRONG",
