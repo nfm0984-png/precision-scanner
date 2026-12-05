@@ -1,19 +1,45 @@
 {
  "source": "precision",
- "ts": 1796450493,
- "updatedAt": "Fri Dec 4 · 10:01 PM PT",
+ "ts": 1796452406,
+ "updatedAt": "Fri Dec 4 · 10:33 PM PT",
  "picks": [
   {
-   "ticker": "KXLALIGAGAME-26DEC05VILRSO-VIL",
-   "yesNo": "No",
-   "side": "NO · Villarreal",
-   "game": "Villarreal vs Real Sociedad",
+   "ticker": "KXLIGUE1GAME-26DEC05RCSFCL-RCS",
+   "yesNo": "Yes",
+   "side": "YES · Strasbourg Alsace",
+   "game": "Strasbourg vs Lorient",
+   "startTs": 1796499900,
+   "lane": "p-soccer",
+   "verdict": "GOOD",
+   "price": 0.46,
+   "maxPay": 0.6,
+   "url": "https://kalshi.com/markets/kxligue1game/ligue-1-game/kxligue1game-26dec05rcsfcl",
+   "combo": false
+  },
+  {
+   "ticker": "KXLIGUE1GAME-26DEC05ASMANG-ANG",
+   "yesNo": "Yes",
+   "side": "YES · Angers",
+   "game": "AS Monaco FC vs Angers SCO",
+   "startTs": 1796499900,
+   "lane": "p-dog",
+   "verdict": "GOOD",
+   "price": 0.08,
+   "maxPay": 0.91,
+   "url": "https://kalshi.com/markets/kxligue1game/ligue-1-game/kxligue1game-26dec05asmang",
+   "combo": false
+  },
+  {
+   "ticker": "KXLALIGA2TOTAL-26DEC05ANDOVI-3",
+   "yesNo": "Yes",
+   "side": "YES · Over 2.5 goals scored",
+   "game": "FC Andorra vs Real Oviedo",
    "startTs": 1796491800,
    "lane": "p-soccer",
    "verdict": "STRONG",
-   "price": 0.51,
-   "maxPay": 0.54,
-   "url": "https://kalshi.com/markets/kxlaligagame/la-liga-game/kxlaligagame-26dec05vilrso",
+   "price": 0.54,
+   "maxPay": 0.59,
+   "url": "https://kalshi.com/markets/kxlaliga2total/point-total/kxlaliga2total-26dec05andovi",
    "combo": false
   },
   {
@@ -27,19 +53,6 @@
    "price": 0.66,
    "maxPay": 0.71,
    "url": "https://kalshi.com/markets/kxserieatotal/serie-a-total/kxserieatotal-26dec05naplec",
-   "combo": false
-  },
-  {
-   "ticker": "KXLALIGA2TOTAL-26DEC05ANDOVI-3",
-   "yesNo": "Yes",
-   "side": "YES · Over 2.5 goals scored",
-   "game": "FC Andorra vs Real Oviedo",
-   "startTs": 1796491800,
-   "lane": "p-soccer",
-   "verdict": "STRONG",
-   "price": 0.53,
-   "maxPay": 0.59,
-   "url": "https://kalshi.com/markets/kxlaliga2total/point-total/kxlaliga2total-26dec05andovi",
    "combo": false
   },
   {
@@ -69,6 +82,19 @@
    "combo": false
   },
   {
+   "ticker": "KXLALIGAGAME-26DEC05VILRSO-VIL",
+   "yesNo": "Yes",
+   "side": "YES · Villarreal",
+   "game": "Villarreal vs Real Sociedad",
+   "startTs": 1796491800,
+   "lane": "p-soccer",
+   "verdict": "GOOD",
+   "price": 0.5,
+   "maxPay": 0.54,
+   "url": "https://kalshi.com/markets/kxlaligagame/la-liga-game/kxlaligagame-26dec05vilrso",
+   "combo": false
+  },
+  {
    "ticker": "KXNBASPREAD-26DEC05MEMPOR-POR4",
    "yesNo": "Yes",
    "side": "YES · Portland wins by over 3.5 points",
@@ -76,7 +102,7 @@
    "startTs": 1796526000,
    "lane": "e-lead",
    "verdict": "GOOD",
-   "price": 0.51,
+   "price": 0.52,
    "maxPay": 0.56,
    "url": "https://kalshi.com/markets/kxnbaspread/nba-spread/kxnbaspread-26dec05mempor",
    "combo": false
@@ -89,7 +115,7 @@
    "startTs": 1796517000,
    "lane": "e-lead",
    "verdict": "GOOD",
-   "price": 0.46,
+   "price": 0.45,
    "maxPay": 0.51,
    "url": "https://kalshi.com/markets/kxnbatotal/nba-total/kxnbatotal-26dec05bosdet",
    "combo": false
@@ -102,35 +128,9 @@
    "startTs": 1796490000,
    "lane": "e-lead",
    "verdict": "LEAN",
-   "price": 0.42,
+   "price": 0.43,
    "maxPay": 0.47,
    "url": "https://kalshi.com/markets/kxncaafgame/college-football-game/kxncaafgame-26dec05wakemia",
-   "combo": false
-  },
-  {
-   "ticker": "KXEPLGAME-26DEC05MUNCOV-MUN",
-   "yesNo": "No",
-   "side": "NO · Manchester United",
-   "game": "Manchester United FC vs Coventry City FC",
-   "startTs": 1796482800,
-   "lane": "p-dog",
-   "verdict": "LEAN",
-   "price": 0.38,
-   "maxPay": 0.44,
-   "url": "https://kalshi.com/markets/kxeplgame/english-premier-league-game/kxeplgame-26dec05muncov",
-   "combo": false
-  },
-  {
-   "ticker": "KXEPLGAME-26DEC05BOUHUL-BOU",
-   "yesNo": "No",
-   "side": "NO · Bournemouth",
-   "game": "AFC Bournemouth vs Hull City",
-   "startTs": 1796482800,
-   "lane": "p-dog",
-   "verdict": "LEAN",
-   "price": 0.3,
-   "maxPay": 0.37,
-   "url": "https://kalshi.com/markets/kxeplgame/english-premier-league-game/kxeplgame-26dec05bouhul",
    "combo": false
   }
  ]
