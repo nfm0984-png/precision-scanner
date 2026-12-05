@@ -1,21 +1,8 @@
 {
  "source": "precision",
- "ts": 1796442581,
- "updatedAt": "Fri Dec 4 · 7:49 PM PT",
+ "ts": 1796443476,
+ "updatedAt": "Fri Dec 4 · 8:04 PM PT",
  "picks": [
-  {
-   "ticker": "KXLIGUE1GAME-26DEC05ASMANG-ANG",
-   "yesNo": "Yes",
-   "side": "YES · Angers",
-   "game": "AS Monaco FC vs Angers SCO",
-   "startTs": 1796499900,
-   "lane": "p-dog",
-   "verdict": "GOOD",
-   "price": 0.08,
-   "maxPay": 0.91,
-   "url": "https://kalshi.com/markets/kxligue1game/ligue-1-game/kxligue1game-26dec05asmang",
-   "combo": false
-  },
   {
    "ticker": "KXLALIGAGAME-26DEC05VILRSO-VIL",
    "yesNo": "No",
@@ -95,19 +82,6 @@
    "combo": false
   },
   {
-   "ticker": "KXNCAAFGAME-26DEC05WAKEMIA-WAKE",
-   "yesNo": "Yes",
-   "side": "YES · Wake Forest",
-   "game": "Miami Hurricanes vs Wake Forest Demon Deacons",
-   "startTs": 1796490000,
-   "lane": "e-lead",
-   "verdict": "LEAN",
-   "price": 0.42,
-   "maxPay": 0.47,
-   "url": "https://kalshi.com/markets/kxncaafgame/college-football-game/kxncaafgame-26dec05wakemia",
-   "combo": false
-  },
-  {
    "ticker": "KXCS2GAME-26DEC050100VITNIP-VIT",
    "yesNo": "Yes",
    "side": "YES · Vitality",
@@ -121,6 +95,19 @@
    "combo": false
   },
   {
+   "ticker": "KXNCAAFGAME-26DEC05WAKEMIA-WAKE",
+   "yesNo": "Yes",
+   "side": "YES · Wake Forest",
+   "game": "Miami Hurricanes vs Wake Forest Demon Deacons",
+   "startTs": 1796490000,
+   "lane": "e-lead",
+   "verdict": "LEAN",
+   "price": 0.42,
+   "maxPay": 0.47,
+   "url": "https://kalshi.com/markets/kxncaafgame/college-football-game/kxncaafgame-26dec05wakemia",
+   "combo": false
+  },
+  {
    "ticker": "KXEPLGAME-26DEC05MUNCOV-MUN",
    "yesNo": "No",
    "side": "NO · Manchester United",
@@ -131,6 +118,19 @@
    "price": 0.38,
    "maxPay": 0.44,
    "url": "https://kalshi.com/markets/kxeplgame/english-premier-league-game/kxeplgame-26dec05muncov",
+   "combo": false
+  },
+  {
+   "ticker": "KXEPLGAME-26DEC05BOUHUL-BOU",
+   "yesNo": "No",
+   "side": "NO · Bournemouth",
+   "game": "AFC Bournemouth vs Hull City",
+   "startTs": 1796482800,
+   "lane": "p-dog",
+   "verdict": "LEAN",
+   "price": 0.3,
+   "maxPay": 0.37,
+   "url": "https://kalshi.com/markets/kxeplgame/english-premier-league-game/kxeplgame-26dec05bouhul",
    "combo": false
   }
  ]
