@@ -1094,8 +1094,9 @@
    "startTs": 1796425200,
    "firstTs": 1796354436,
    "lastSeenTs": 1796424535,
-   "status": "open",
-   "result": ""
+   "status": "win",
+   "result": "W",
+   "gradedTs": 1796438718
   },
   "2026-12-04|KXNCAAFSPREAD-26DEC04LTGASO-GASO2|YES": {
    "ticker": "KXNCAAFSPREAD-26DEC04LTGASO-GASO2",
@@ -1248,8 +1249,9 @@
    "startTs": 1796428800,
    "firstTs": 1796394015,
    "lastSeenTs": 1796425624,
-   "status": "open",
-   "result": ""
+   "status": "win",
+   "result": "W",
+   "gradedTs": 1796438718
   },
   "2026-12-04|KXCS2GAME-26DEC041300APOGEEB8-B8|YES": {
    "ticker": "KXCS2GAME-26DEC041300APOGEEB8-B8",
@@ -1299,8 +1301,9 @@
    "startTs": 1796428800,
    "firstTs": 1796406321,
    "lastSeenTs": 1796427456,
-   "status": "open",
-   "result": ""
+   "status": "win",
+   "result": "W",
+   "gradedTs": 1796438718
   },
   "2026-12-04|KXCS2GAME-26DEC050100VITNIP-VIT|YES": {
    "ticker": "KXCS2GAME-26DEC050100VITNIP-VIT",
@@ -1323,7 +1326,7 @@
    "pro": "OK",
    "startTs": 1796450400,
    "firstTs": 1796409791,
-   "lastSeenTs": 1796421974,
+   "lastSeenTs": 1796438718,
    "status": "open",
    "result": ""
   },
@@ -1402,8 +1405,9 @@
    "startTs": 1796428800,
    "firstTs": 1796421974,
    "lastSeenTs": 1796427456,
-   "status": "open",
-   "result": ""
+   "status": "loss",
+   "result": "L",
+   "gradedTs": 1796438718
   },
   "2026-12-04|KXCS2GAME-26DEC050100LGCNEMI-LGC|YES": {
    "ticker": "KXCS2GAME-26DEC050100LGCNEMI-LGC",
@@ -1426,7 +1430,7 @@
    "pro": "OK",
    "startTs": 1796450400,
    "firstTs": 1796425624,
-   "lastSeenTs": 1796435961,
+   "lastSeenTs": 1796438718,
    "status": "open",
    "result": ""
   },
@@ -1506,6 +1510,6 @@
    "result": ""
   }
  },
- "updatedTs": 1796435961,
- "updatedAt": "Fri Dec 4 · 5:59 PM PT"
+ "updatedTs": 1796438718,
+ "updatedAt": "Fri Dec 4 · 6:45 PM PT"
 }
