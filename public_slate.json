@@ -1,7 +1,7 @@
 {
  "source": "precision",
- "ts": 1796463568,
- "updatedAt": "Sat Dec 5 · 1:39 AM PT",
+ "ts": 1796465191,
+ "updatedAt": "Sat Dec 5 · 2:06 AM PT",
  "picks": [
   {
    "ticker": "KXLIGUE1GAME-26DEC05RCSFCL-RCS",
@@ -14,19 +14,6 @@
    "price": 0.46,
    "maxPay": 0.6,
    "url": "https://kalshi.com/markets/kxligue1game/ligue-1-game/kxligue1game-26dec05rcsfcl",
-   "combo": false
-  },
-  {
-   "ticker": "KXLIGUE1GAME-26DEC05ASMANG-ANG",
-   "yesNo": "Yes",
-   "side": "YES · Angers",
-   "game": "AS Monaco FC vs Angers SCO",
-   "startTs": 1796499900,
-   "lane": "p-dog",
-   "verdict": "GOOD",
-   "price": 0.08,
-   "maxPay": 0.91,
-   "url": "https://kalshi.com/markets/kxligue1game/ligue-1-game/kxligue1game-26dec05asmang",
    "combo": false
   },
   {
