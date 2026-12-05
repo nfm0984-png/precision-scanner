@@ -57,7 +57,12 @@
     ".lrn-btn{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 16px;border-radius:999px;border:0;background:var(--l-accent);color:#fff!important;font:800 13px inherit;font-family:inherit;cursor:pointer}",
     ".lrn-btn.ghost{background:var(--l-soft);color:var(--l-accent)!important;border:1.5px solid var(--l-line)}",
     ".lrn-err{padding:12px 14px;border-radius:14px;background:#FEF2F2;border:1px solid #FCA5A5;color:#991B1B;font-size:13px;margin:0 0 10px}",
-    ".lrn-empty{padding:14px;text-align:center;color:var(--l-muted);font-size:13.5px}"
+    ".lrn-empty{padding:14px;text-align:center;color:var(--l-muted);font-size:13.5px}",
+    ".lrn-tag{display:inline-block;font-size:10px;font-weight:850;letter-spacing:.04em;text-transform:uppercase;color:var(--l-accent);background:var(--l-accentSoft);border-radius:999px;padding:2px 8px;margin-left:6px;vertical-align:middle}",
+    ".lrn-hrow{display:flex;gap:10px;padding:9px 0;border-top:1px solid var(--l-line)}",
+    ".lrn-hrow .rk{flex:none;width:22px;font-weight:850;color:var(--l-dim);padding-top:1px;font-variant-numeric:tabular-nums}",
+    ".lrn-hrow .m{flex:1;min-width:0}",
+    ".lrn-dim{color:var(--l-dim)}"
   ].join("\n");
 
   var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
@@ -124,6 +129,36 @@
     return esc(h.text || h.kind || "");
   }
 
+
+  function histRec(x) {
+    if (!x || !x.n) return "—";
+    return rec(x) + ' <span class="' + cls(x.pnl) + '">' + money(x.pnl) + "</span>" + (x.roi == null ? "" : ' <span class="lrn-dim">(' + (x.roi > 0 ? "+" : "") + x.roi + "%)</span>");
+  }
+  function historyCard(D, feed) {
+    var H = ((D.history || {}).feeds || {})[feed];
+    if (!H) return "";
+    var name = NAMES[feed] || feed;
+    var rows = (H.top || []).slice(0, 8).map(function (x) {
+      return '<div class="lrn-hrow"><div class="rk">' + x.rank + '</div><div class="m"><div class="t">' + esc(x.name) + '</div><div class="why">' + esc(x.why || "") + '</div><div class="w">Older 70%: ' + histRec(x.tune) + "<br>Newer 30% (unseen): " + histRec(x.unseen) + "</div></div></div>";
+    }).join("");
+    var bot = (H.bottom || []).map(function (x) {
+      return '<div class="lrn-hrow"><div class="rk">' + x.rank + '</div><div class="m"><div class="t">' + esc(x.name) + '</div><div class="w">Older 70%: ' + histRec(x.tune) + " · Unseen: " + histRec(x.unseen) + "</div></div></div>";
+    }).join("");
+    var lg = (H.leagues || []).slice(0, 8).map(function (l) {
+      return '<div class="lrn-hrow"><div class="m"><div class="t">' + esc(l.league) + '</div><div class="w">' + histRec(l) + "</div></div></div>";
+    }).join("");
+    var cp = (H.topCappers || []).slice(0, 6).map(function (x) { return esc(x.name) + " " + x.w + "–" + x.l; }).join(" · ");
+    var wc = (H.worstCappers || []).slice(0, 4).map(function (x) { return esc(x.name) + " " + x.w + "–" + x.l; }).join(" · ");
+    return '<h2 class="lrn-h">What history taught it <span class="lrn-tag">history (backfill)</span></h2>' +
+      '<div class="lrn-card"><p class="lrn-note" style="margin-top:0">' + esc(name) + " picks from " + esc(H.from) + " to " + esc(H.to) + ": <b>" + (H.w || 0) + "–" + (H.l || 0) + "</b> graded (" + (H.histGraded || 0) + " from before Dec 4, " + (H.liveGraded || 0) + " live). Rules are ranked on the older 70% (to " + esc(shortPt(H.cutPt)) + ") and checked on the newer 30% they never saw. Training only: this does not count toward the paper record, the trial or the readiness card.</p>" +
+      rows +
+      (bot ? '<h3 style="margin:12px 0 6px">Weakest rules</h3>' + bot : "") +
+      (lg ? '<h3 style="margin:12px 0 6px">Leagues (older 70%, every pick)</h3>' + lg : "") +
+      (cp ? '<p class="lrn-note"><b>Best cappers on history:</b> ' + cp + "</p>" : "") +
+      (wc ? '<p class="lrn-note"><b>Worst:</b> ' + wc + "</p>" : "") +
+      '<p class="lrn-note">Training replay: $4 paper per pick at the first-seen price + 1¢, Kalshi fees, one position per game. Only information known before each game is used. (Live paper trades use $4–$10; this board does not.)</p></div>';
+  }
+
   function render(D, feed, state) {
     var name = NAMES[feed] || feed;
     var B = (D.byFeed || {})[feed] || {};
@@ -156,6 +191,8 @@
       var rs = (S.reasons || []).slice(0, 3).map(function (r) { return esc(plain(r.reason)) + " (" + r.n + ")"; }).join(" · ");
       html += '<div class="lrn-note"><b>Screened ' + (S.screened || 0) + "</b> picks from this scanner, <b>" + (S.passed || 0) + " passed</b> to paper" + (rs ? ". Most common skip reasons: " + rs : "") + ".</div>";
     }
+
+    html += historyCard(D, feed);
 
     html += '<h2 class="lrn-h">Open paper picks (' + open.length + ")</h2>";
     html += '<div class="lrn-card">' + (open.length ? open.slice(0, state.openN).map(function (t) { return pickRow(t, "open"); }).join("") + (open.length > state.openN ? '<button type="button" class="lrn-more" data-lrn="more-open">Show all ' + open.length + " open picks</button>" : "") : '<div class="lrn-empty">No open paper picks right now.</div>') + "</div>";

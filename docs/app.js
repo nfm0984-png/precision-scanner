@@ -576,7 +576,7 @@
     if (learnerOn) return; learnerOn = true;
     var go = function () { var el = document.getElementById("learner-mount"); if (el && window.LearnerTab) window.LearnerTab.mount(el, { feed: "kalshi_scanner", theme: "kalshi" }); };
     if (window.LearnerTab) return go();
-    var sc = document.createElement("script"); sc.src = "learner.js?v=1"; sc.onload = go;
+    var sc = document.createElement("script"); sc.src = "learner.js?v=hist1"; sc.onload = go;
     sc.onerror = function () { learnerOn = false; var el = document.getElementById("learner-mount"); if (el) el.innerHTML = '<div class="empty">Could not load the Learner tab. Pull to refresh.</div>'; };
     document.body.appendChild(sc);
   }
