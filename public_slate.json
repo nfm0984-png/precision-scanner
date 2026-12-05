@@ -1,7 +1,7 @@
 {
  "source": "precision",
- "ts": 1796456761,
- "updatedAt": "Fri Dec 4 · 11:46 PM PT",
+ "ts": 1796463568,
+ "updatedAt": "Sat Dec 5 · 1:39 AM PT",
  "picks": [
   {
    "ticker": "KXLIGUE1GAME-26DEC05RCSFCL-RCS",
@@ -17,16 +17,16 @@
    "combo": false
   },
   {
-   "ticker": "KXLALIGATOTAL-26DEC05BARRCC-4",
-   "yesNo": "No",
-   "side": "NO · Over 3.5 goals scored",
-   "game": "Barcelona vs Celta Vigo",
-   "startTs": 1796500800,
-   "lane": "p-soccer",
-   "verdict": "STRONG",
-   "price": 0.49,
-   "maxPay": 0.52,
-   "url": "https://kalshi.com/markets/kxlaligatotal/la-liga-total/kxlaligatotal-26dec05barrcc",
+   "ticker": "KXLIGUE1GAME-26DEC05ASMANG-ANG",
+   "yesNo": "Yes",
+   "side": "YES · Angers",
+   "game": "AS Monaco FC vs Angers SCO",
+   "startTs": 1796499900,
+   "lane": "p-dog",
+   "verdict": "GOOD",
+   "price": 0.08,
+   "maxPay": 0.91,
+   "url": "https://kalshi.com/markets/kxligue1game/ligue-1-game/kxligue1game-26dec05asmang",
    "combo": false
   },
   {
@@ -63,8 +63,8 @@
    "startTs": 1796491800,
    "lane": "p-soccer",
    "verdict": "GOOD",
-   "price": 0.5,
-   "maxPay": 0.54,
+   "price": 0.48,
+   "maxPay": 0.56,
    "url": "https://kalshi.com/markets/kxlaligagame/la-liga-game/kxlaligagame-26dec05vilrso",
    "combo": false
   },
@@ -95,6 +95,19 @@
    "combo": false
   },
   {
+   "ticker": "KXCS2GAME-26DEC050900B8SAW-B8",
+   "yesNo": "Yes",
+   "side": "YES · B8",
+   "game": "Counter-Strike: SAW vs B8",
+   "startTs": 1796479200,
+   "lane": "e-lead",
+   "verdict": "LEAN",
+   "price": 0.75,
+   "maxPay": 0.81,
+   "url": "https://kalshi.com/markets/kxcs2game/counter-strike-2-game/kxcs2game-26dec050900b8saw",
+   "combo": false
+  },
+  {
    "ticker": "KXNCAAFGAME-26DEC05WAKEMIA-WAKE",
    "yesNo": "Yes",
    "side": "YES · Wake Forest",
@@ -105,19 +118,6 @@
    "price": 0.43,
    "maxPay": 0.47,
    "url": "https://kalshi.com/markets/kxncaafgame/college-football-game/kxncaafgame-26dec05wakemia",
-   "combo": false
-  },
-  {
-   "ticker": "KXEPLGAME-26DEC05MUNCOV-MUN",
-   "yesNo": "No",
-   "side": "NO · Manchester United",
-   "game": "Manchester United FC vs Coventry City FC",
-   "startTs": 1796482800,
-   "lane": "p-dog",
-   "verdict": "LEAN",
-   "price": 0.38,
-   "maxPay": 0.44,
-   "url": "https://kalshi.com/markets/kxeplgame/english-premier-league-game/kxeplgame-26dec05muncov",
    "combo": false
   }
  ]

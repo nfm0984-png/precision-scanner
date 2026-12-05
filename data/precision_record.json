@@ -1330,8 +1330,9 @@
    "startTs": 1796450400,
    "firstTs": 1796409791,
    "lastSeenTs": 1796449070,
-   "status": "open",
-   "result": ""
+   "status": "win",
+   "result": "W",
+   "gradedTs": 1796463568
   },
   "2026-12-04|KXCS2GAME-26DEC041700SHINBAR-SHIN|YES": {
    "ticker": "KXCS2GAME-26DEC041700SHINBAR-SHIN",
@@ -1434,8 +1435,9 @@
    "startTs": 1796450400,
    "firstTs": 1796425624,
    "lastSeenTs": 1796449070,
-   "status": "open",
-   "result": ""
+   "status": "win",
+   "result": "W",
+   "gradedTs": 1796463568
   },
   "2026-12-04|KXNCAAFSPREAD-26DEC04UTAHTTU-UTAH3|NO": {
    "ticker": "KXNCAAFSPREAD-26DEC04UTAHTTU-UTAH3",
@@ -1538,7 +1540,7 @@
    "pro": "CAUTION",
    "startTs": 1796499900,
    "firstTs": 1796441624,
-   "lastSeenTs": 1796452406,
+   "lastSeenTs": 1796463568,
    "status": "open",
    "result": ""
   },
@@ -1564,7 +1566,7 @@
    "pro": "OK",
    "startTs": 1796491800,
    "firstTs": 1796441624,
-   "lastSeenTs": 1796456761,
+   "lastSeenTs": 1796463568,
    "status": "open",
    "result": ""
   },
@@ -1590,7 +1592,7 @@
    "pro": "OK",
    "startTs": 1796479200,
    "firstTs": 1796441624,
-   "lastSeenTs": 1796456761,
+   "lastSeenTs": 1796463568,
    "status": "open",
    "result": ""
   },
@@ -1616,7 +1618,7 @@
    "pro": "CAUTION",
    "startTs": 1796491800,
    "firstTs": 1796441624,
-   "lastSeenTs": 1796456761,
+   "lastSeenTs": 1796463568,
    "status": "open",
    "result": ""
   },
@@ -1641,7 +1643,7 @@
    "pro": "OK",
    "startTs": 1796517000,
    "firstTs": 1796441624,
-   "lastSeenTs": 1796456761,
+   "lastSeenTs": 1796463568,
    "status": "open",
    "result": ""
   },
@@ -1691,7 +1693,7 @@
    "pro": "CAUTION",
    "startTs": 1796490000,
    "firstTs": 1796441624,
-   "lastSeenTs": 1796456761,
+   "lastSeenTs": 1796463568,
    "status": "open",
    "result": ""
   },
@@ -1846,7 +1848,7 @@
    "pro": "OK",
    "startTs": 1796526000,
    "firstTs": 1796450493,
-   "lastSeenTs": 1796456761,
+   "lastSeenTs": 1796463568,
    "status": "open",
    "result": ""
   },
@@ -1872,11 +1874,36 @@
    "pro": "CAUTION",
    "startTs": 1796499900,
    "firstTs": 1796452406,
-   "lastSeenTs": 1796456761,
+   "lastSeenTs": 1796463568,
+   "status": "open",
+   "result": ""
+  },
+  "2026-12-05|KXCS2GAME-26DEC050900B8SAW-B8|YES": {
+   "ticker": "KXCS2GAME-26DEC050900B8SAW-B8",
+   "side": "YES",
+   "label": "B8 wins — YES · B8",
+   "game": "Counter-Strike: SAW vs B8",
+   "league": "CS2",
+   "sport": "Esports",
+   "lane": "e-lead",
+   "lanes": [
+    "e-lead"
+   ],
+   "combo": false,
+   "legs": 0,
+   "price": 0.75,
+   "band": "70–79¢",
+   "agree": 1,
+   "verdict": "LEAN",
+   "tier": "proven",
+   "pro": "OK",
+   "startTs": 1796479200,
+   "firstTs": 1796463568,
+   "lastSeenTs": 1796463568,
    "status": "open",
    "result": ""
   }
  },
- "updatedTs": 1796456761,
- "updatedAt": "Fri Dec 4 · 11:46 PM PT"
+ "updatedTs": 1796463568,
+ "updatedAt": "Sat Dec 5 · 1:39 AM PT"
 }
