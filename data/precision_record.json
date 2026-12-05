@@ -1566,7 +1566,7 @@
    "pro": "OK",
    "startTs": 1796491800,
    "firstTs": 1796441624,
-   "lastSeenTs": 1796484910,
+   "lastSeenTs": 1796487271,
    "status": "open",
    "result": ""
   },
@@ -1593,8 +1593,9 @@
    "startTs": 1796479200,
    "firstTs": 1796441624,
    "lastSeenTs": 1796466472,
-   "status": "open",
-   "result": ""
+   "status": "win",
+   "result": "W",
+   "gradedTs": 1796487271
   },
   "2026-12-05|KXLALIGAGAME-26DEC05VILRSO-VIL|YES": {
    "ticker": "KXLALIGAGAME-26DEC05VILRSO-VIL",
@@ -1643,7 +1644,7 @@
    "pro": "OK",
    "startTs": 1796517000,
    "firstTs": 1796441624,
-   "lastSeenTs": 1796484910,
+   "lastSeenTs": 1796487271,
    "status": "open",
    "result": ""
   },
@@ -1693,7 +1694,7 @@
    "pro": "CAUTION",
    "startTs": 1796490000,
    "firstTs": 1796441624,
-   "lastSeenTs": 1796484910,
+   "lastSeenTs": 1796487271,
    "status": "open",
    "result": ""
   },
@@ -1714,12 +1715,12 @@
    "price": 0.5,
    "band": "40–54¢",
    "agree": 1,
-   "verdict": "STRONG",
+   "verdict": "LEAN",
    "tier": "proven",
    "pro": "OK",
    "startTs": 1796491800,
    "firstTs": 1796442581,
-   "lastSeenTs": 1796484910,
+   "lastSeenTs": 1796487271,
    "status": "open",
    "result": ""
   },
@@ -1818,12 +1819,12 @@
    "price": 0.48,
    "band": "40–54¢",
    "agree": 1,
-   "verdict": "STRONG",
+   "verdict": "LEAN",
    "tier": "proven",
    "pro": "OK",
    "startTs": 1796500800,
    "firstTs": 1796447135,
-   "lastSeenTs": 1796484910,
+   "lastSeenTs": 1796487271,
    "status": "open",
    "result": ""
   },
@@ -1900,8 +1901,9 @@
    "startTs": 1796479200,
    "firstTs": 1796463568,
    "lastSeenTs": 1796466472,
-   "status": "open",
-   "result": ""
+   "status": "loss",
+   "result": "L",
+   "gradedTs": 1796487271
   },
   "2026-12-05|KXCS2GAME-26DEC050600BIGFNC-BIG|YES": {
    "ticker": "KXCS2GAME-26DEC050600BIGFNC-BIG",
@@ -2029,11 +2031,11 @@
    "pro": "OK",
    "startTs": 1796490000,
    "firstTs": 1796484910,
-   "lastSeenTs": 1796484910,
+   "lastSeenTs": 1796487271,
    "status": "open",
    "result": ""
   }
  },
- "updatedTs": 1796484910,
- "updatedAt": "Sat Dec 5 · 7:35 AM PT"
+ "updatedTs": 1796487271,
+ "updatedAt": "Sat Dec 5 · 8:14 AM PT"
 }
