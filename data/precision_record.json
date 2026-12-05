@@ -1043,7 +1043,7 @@
    "pro": "OK",
    "startTs": 1796432400,
    "firstTs": 1796354436,
-   "lastSeenTs": 1796430292,
+   "lastSeenTs": 1796431545,
    "status": "open",
    "result": ""
   },
@@ -1068,7 +1068,7 @@
    "pro": "CAUTION",
    "startTs": 1796432400,
    "firstTs": 1796354436,
-   "lastSeenTs": 1796430292,
+   "lastSeenTs": 1796431545,
    "status": "open",
    "result": ""
   },
@@ -1426,11 +1426,36 @@
    "pro": "OK",
    "startTs": 1796450400,
    "firstTs": 1796425624,
-   "lastSeenTs": 1796430292,
+   "lastSeenTs": 1796431545,
+   "status": "open",
+   "result": ""
+  },
+  "2026-12-04|KXNCAAFSPREAD-26DEC04UTAHTTU-UTAH3|NO": {
+   "ticker": "KXNCAAFSPREAD-26DEC04UTAHTTU-UTAH3",
+   "side": "NO",
+   "label": "Utah wins by over 2.5 points — NO · Utah wins by over 2.5 points",
+   "game": "Utah Utes vs Texas Tech Red Raiders",
+   "league": "CFB",
+   "sport": "NCAAF",
+   "lane": "e-lead",
+   "lanes": [
+    "e-lead"
+   ],
+   "combo": false,
+   "legs": 0,
+   "price": 0.54,
+   "band": "40–54¢",
+   "agree": 1,
+   "verdict": "GOOD",
+   "tier": "building",
+   "pro": "OK",
+   "startTs": 1796432400,
+   "firstTs": 1796431545,
+   "lastSeenTs": 1796431545,
    "status": "open",
    "result": ""
   }
  },
- "updatedTs": 1796430292,
- "updatedAt": "Fri Dec 4 · 4:24 PM PT"
+ "updatedTs": 1796431545,
+ "updatedAt": "Fri Dec 4 · 4:45 PM PT"
 }
