@@ -1,7 +1,7 @@
 {
  "source": "precision",
- "ts": 1796452406,
- "updatedAt": "Fri Dec 4 · 10:33 PM PT",
+ "ts": 1796453607,
+ "updatedAt": "Fri Dec 4 · 10:53 PM PT",
  "picks": [
   {
    "ticker": "KXLIGUE1GAME-26DEC05RCSFCL-RCS",
@@ -14,19 +14,6 @@
    "price": 0.46,
    "maxPay": 0.6,
    "url": "https://kalshi.com/markets/kxligue1game/ligue-1-game/kxligue1game-26dec05rcsfcl",
-   "combo": false
-  },
-  {
-   "ticker": "KXLIGUE1GAME-26DEC05ASMANG-ANG",
-   "yesNo": "Yes",
-   "side": "YES · Angers",
-   "game": "AS Monaco FC vs Angers SCO",
-   "startTs": 1796499900,
-   "lane": "p-dog",
-   "verdict": "GOOD",
-   "price": 0.08,
-   "maxPay": 0.91,
-   "url": "https://kalshi.com/markets/kxligue1game/ligue-1-game/kxligue1game-26dec05asmang",
    "combo": false
   },
   {
@@ -115,7 +102,7 @@
    "startTs": 1796517000,
    "lane": "e-lead",
    "verdict": "GOOD",
-   "price": 0.45,
+   "price": 0.46,
    "maxPay": 0.51,
    "url": "https://kalshi.com/markets/kxnbatotal/nba-total/kxnbatotal-26dec05bosdet",
    "combo": false
@@ -128,9 +115,22 @@
    "startTs": 1796490000,
    "lane": "e-lead",
    "verdict": "LEAN",
-   "price": 0.43,
+   "price": 0.42,
    "maxPay": 0.47,
    "url": "https://kalshi.com/markets/kxncaafgame/college-football-game/kxncaafgame-26dec05wakemia",
+   "combo": false
+  },
+  {
+   "ticker": "KXEPLGAME-26DEC05MUNCOV-MUN",
+   "yesNo": "No",
+   "side": "NO · Manchester United",
+   "game": "Manchester United FC vs Coventry City FC",
+   "startTs": 1796482800,
+   "lane": "p-dog",
+   "verdict": "LEAN",
+   "price": 0.38,
+   "maxPay": 0.44,
+   "url": "https://kalshi.com/markets/kxeplgame/english-premier-league-game/kxeplgame-26dec05muncov",
    "combo": false
   }
  ]
