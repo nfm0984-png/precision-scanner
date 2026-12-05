@@ -1,7 +1,7 @@
 {
  "source": "precision",
- "ts": 1796441624,
- "updatedAt": "Fri Dec 4 · 7:33 PM PT",
+ "ts": 1796442581,
+ "updatedAt": "Fri Dec 4 · 7:49 PM PT",
  "picks": [
   {
    "ticker": "KXLIGUE1GAME-26DEC05ASMANG-ANG",
@@ -14,6 +14,19 @@
    "price": 0.08,
    "maxPay": 0.91,
    "url": "https://kalshi.com/markets/kxligue1game/ligue-1-game/kxligue1game-26dec05asmang",
+   "combo": false
+  },
+  {
+   "ticker": "KXLALIGAGAME-26DEC05VILRSO-VIL",
+   "yesNo": "No",
+   "side": "NO · Villarreal",
+   "game": "Villarreal vs Real Sociedad",
+   "startTs": 1796491800,
+   "lane": "p-soccer",
+   "verdict": "STRONG",
+   "price": 0.5,
+   "maxPay": 0.54,
+   "url": "https://kalshi.com/markets/kxlaligagame/la-liga-game/kxlaligagame-26dec05vilrso",
    "combo": false
   },
   {
@@ -40,19 +53,6 @@
    "price": 0.57,
    "maxPay": 0.62,
    "url": "https://kalshi.com/markets/kxserieaspread/serie-a-spread/kxserieaspread-26dec05moncom",
-   "combo": false
-  },
-  {
-   "ticker": "KXLALIGAGAME-26DEC05VILRSO-VIL",
-   "yesNo": "Yes",
-   "side": "YES · Villarreal",
-   "game": "Villarreal vs Real Sociedad",
-   "startTs": 1796491800,
-   "lane": "p-soccer",
-   "verdict": "GOOD",
-   "price": 0.51,
-   "maxPay": 0.54,
-   "url": "https://kalshi.com/markets/kxlaligagame/la-liga-game/kxlaligagame-26dec05vilrso",
    "combo": false
   },
   {
@@ -95,6 +95,19 @@
    "combo": false
   },
   {
+   "ticker": "KXNCAAFGAME-26DEC05WAKEMIA-WAKE",
+   "yesNo": "Yes",
+   "side": "YES · Wake Forest",
+   "game": "Miami Hurricanes vs Wake Forest Demon Deacons",
+   "startTs": 1796490000,
+   "lane": "e-lead",
+   "verdict": "LEAN",
+   "price": 0.42,
+   "maxPay": 0.47,
+   "url": "https://kalshi.com/markets/kxncaafgame/college-football-game/kxncaafgame-26dec05wakemia",
+   "combo": false
+  },
+  {
    "ticker": "KXCS2GAME-26DEC050100VITNIP-VIT",
    "yesNo": "Yes",
    "side": "YES · Vitality",
@@ -108,16 +121,16 @@
    "combo": false
   },
   {
-   "ticker": "KXNCAAFGAME-26DEC05WAKEMIA-WAKE",
-   "yesNo": "Yes",
-   "side": "YES · Wake Forest",
-   "game": "Miami Hurricanes vs Wake Forest Demon Deacons",
-   "startTs": 1796490000,
-   "lane": "e-lead",
+   "ticker": "KXEPLGAME-26DEC05MUNCOV-MUN",
+   "yesNo": "No",
+   "side": "NO · Manchester United",
+   "game": "Manchester United FC vs Coventry City FC",
+   "startTs": 1796482800,
+   "lane": "p-dog",
    "verdict": "LEAN",
-   "price": 0.42,
-   "maxPay": 0.47,
-   "url": "https://kalshi.com/markets/kxncaafgame/college-football-game/kxncaafgame-26dec05wakemia",
+   "price": 0.38,
+   "maxPay": 0.44,
+   "url": "https://kalshi.com/markets/kxeplgame/english-premier-league-game/kxeplgame-26dec05muncov",
    "combo": false
   }
  ]

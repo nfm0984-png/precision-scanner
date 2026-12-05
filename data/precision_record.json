@@ -1120,8 +1120,9 @@
    "startTs": 1796428800,
    "firstTs": 1796354436,
    "lastSeenTs": 1796427456,
-   "status": "open",
-   "result": ""
+   "status": "win",
+   "result": "W",
+   "gradedTs": 1796442581
   },
   "2026-12-03|KXCS2MAP-26DEC040130LGCG2-1-G2|YES": {
    "ticker": "KXCS2MAP-26DEC040130LGCG2-1-G2",
@@ -1326,7 +1327,7 @@
    "pro": "OK",
    "startTs": 1796450400,
    "firstTs": 1796409791,
-   "lastSeenTs": 1796441624,
+   "lastSeenTs": 1796442581,
    "status": "open",
    "result": ""
   },
@@ -1430,7 +1431,7 @@
    "pro": "OK",
    "startTs": 1796450400,
    "firstTs": 1796425624,
-   "lastSeenTs": 1796441624,
+   "lastSeenTs": 1796442581,
    "status": "open",
    "result": ""
   },
@@ -1532,7 +1533,7 @@
    "pro": "CAUTION",
    "startTs": 1796499900,
    "firstTs": 1796441624,
-   "lastSeenTs": 1796441624,
+   "lastSeenTs": 1796442581,
    "status": "open",
    "result": ""
   },
@@ -1558,7 +1559,7 @@
    "pro": "OK",
    "startTs": 1796491800,
    "firstTs": 1796441624,
-   "lastSeenTs": 1796441624,
+   "lastSeenTs": 1796442581,
    "status": "open",
    "result": ""
   },
@@ -1584,7 +1585,7 @@
    "pro": "OK",
    "startTs": 1796479200,
    "firstTs": 1796441624,
-   "lastSeenTs": 1796441624,
+   "lastSeenTs": 1796442581,
    "status": "open",
    "result": ""
   },
@@ -1635,7 +1636,7 @@
    "pro": "OK",
    "startTs": 1796517000,
    "firstTs": 1796441624,
-   "lastSeenTs": 1796441624,
+   "lastSeenTs": 1796442581,
    "status": "open",
    "result": ""
   },
@@ -1660,7 +1661,7 @@
    "pro": "GOOD",
    "startTs": 1796499900,
    "firstTs": 1796441624,
-   "lastSeenTs": 1796441624,
+   "lastSeenTs": 1796442581,
    "status": "open",
    "result": ""
   },
@@ -1685,11 +1686,63 @@
    "pro": "CAUTION",
    "startTs": 1796490000,
    "firstTs": 1796441624,
-   "lastSeenTs": 1796441624,
+   "lastSeenTs": 1796442581,
+   "status": "open",
+   "result": ""
+  },
+  "2026-12-05|KXLALIGAGAME-26DEC05VILRSO-VIL|NO": {
+   "ticker": "KXLALIGAGAME-26DEC05VILRSO-VIL",
+   "side": "NO",
+   "label": "Villarreal wins — NO · Villarreal",
+   "game": "Villarreal vs Real Sociedad",
+   "league": "LAL",
+   "sport": "Soccer",
+   "lane": "p-soccer",
+   "lanes": [
+    "p-soccer",
+    "p-one"
+   ],
+   "combo": false,
+   "legs": 0,
+   "price": 0.5,
+   "band": "40–54¢",
+   "agree": 1,
+   "verdict": "STRONG",
+   "tier": "proven",
+   "pro": "OK",
+   "startTs": 1796491800,
+   "firstTs": 1796442581,
+   "lastSeenTs": 1796442581,
+   "status": "open",
+   "result": ""
+  },
+  "2026-12-05|KXEPLGAME-26DEC05MUNCOV-MUN|NO": {
+   "ticker": "KXEPLGAME-26DEC05MUNCOV-MUN",
+   "side": "NO",
+   "label": "Manchester United wins — NO · Manchester United",
+   "game": "Manchester United FC vs Coventry City FC",
+   "league": "EPL",
+   "sport": "Soccer",
+   "lane": "p-dog",
+   "lanes": [
+    "p-dog",
+    "p-soccer"
+   ],
+   "combo": false,
+   "legs": 0,
+   "price": 0.38,
+   "band": "<40¢",
+   "agree": 1,
+   "verdict": "LEAN",
+   "tier": "building",
+   "pro": "CAUTION",
+   "startTs": 1796482800,
+   "firstTs": 1796442581,
+   "lastSeenTs": 1796442581,
    "status": "open",
    "result": ""
   }
  },
- "updatedTs": 1796441624,
- "updatedAt": "Fri Dec 4 · 7:33 PM PT"
+ "updatedTs": 1796442581,
+ "updatedAt": "Fri Dec 4 · 7:49 PM PT"
 }
