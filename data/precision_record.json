@@ -1566,7 +1566,7 @@
    "pro": "OK",
    "startTs": 1796491800,
    "firstTs": 1796441624,
-   "lastSeenTs": 1796480277,
+   "lastSeenTs": 1796482307,
    "status": "open",
    "result": ""
   },
@@ -1643,7 +1643,7 @@
    "pro": "OK",
    "startTs": 1796517000,
    "firstTs": 1796441624,
-   "lastSeenTs": 1796480277,
+   "lastSeenTs": 1796482307,
    "status": "open",
    "result": ""
   },
@@ -1693,7 +1693,7 @@
    "pro": "CAUTION",
    "startTs": 1796490000,
    "firstTs": 1796441624,
-   "lastSeenTs": 1796480277,
+   "lastSeenTs": 1796482307,
    "status": "open",
    "result": ""
   },
@@ -1719,7 +1719,7 @@
    "pro": "OK",
    "startTs": 1796491800,
    "firstTs": 1796442581,
-   "lastSeenTs": 1796480277,
+   "lastSeenTs": 1796482307,
    "status": "open",
    "result": ""
   },
@@ -1745,7 +1745,7 @@
    "pro": "CAUTION",
    "startTs": 1796482800,
    "firstTs": 1796442581,
-   "lastSeenTs": 1796480277,
+   "lastSeenTs": 1796482307,
    "status": "open",
    "result": ""
   },
@@ -1771,7 +1771,7 @@
    "pro": "CAUTION",
    "startTs": 1796482800,
    "firstTs": 1796443476,
-   "lastSeenTs": 1796480277,
+   "lastSeenTs": 1796482307,
    "status": "open",
    "result": ""
   },
@@ -1823,7 +1823,7 @@
    "pro": "OK",
    "startTs": 1796500800,
    "firstTs": 1796447135,
-   "lastSeenTs": 1796480277,
+   "lastSeenTs": 1796482307,
    "status": "open",
    "result": ""
   },
@@ -1848,7 +1848,7 @@
    "pro": "OK",
    "startTs": 1796526000,
    "firstTs": 1796450493,
-   "lastSeenTs": 1796480277,
+   "lastSeenTs": 1796482307,
    "status": "open",
    "result": ""
   },
@@ -1951,8 +1951,9 @@
    "startTs": 1796468400,
    "firstTs": 1796466472,
    "lastSeenTs": 1796466472,
-   "status": "open",
-   "result": ""
+   "status": "win",
+   "result": "W",
+   "gradedTs": 1796482307
   },
   "2026-12-05|KXEPLGAME-26DEC05CFCLFC-LFC|YES": {
    "ticker": "KXEPLGAME-26DEC05CFCLFC-LFC",
@@ -1977,8 +1978,9 @@
    "startTs": 1796473800,
    "firstTs": 1796466472,
    "lastSeenTs": 1796466472,
-   "status": "open",
-   "result": ""
+   "status": "loss",
+   "result": "L",
+   "gradedTs": 1796482307
   },
   "2026-12-05|KXBUNDESLIGATOTAL-26DEC05UNIHSV-3|NO": {
    "ticker": "KXBUNDESLIGATOTAL-26DEC05UNIHSV-3",
@@ -2007,6 +2009,6 @@
    "result": ""
   }
  },
- "updatedTs": 1796480277,
- "updatedAt": "Sat Dec 5 · 6:17 AM PT"
+ "updatedTs": 1796482307,
+ "updatedAt": "Sat Dec 5 · 6:51 AM PT"
 }
