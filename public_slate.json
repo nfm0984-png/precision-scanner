@@ -1,7 +1,7 @@
 {
  "source": "precision",
- "ts": 1796443476,
- "updatedAt": "Fri Dec 4 · 8:04 PM PT",
+ "ts": 1796445350,
+ "updatedAt": "Fri Dec 4 · 8:35 PM PT",
  "picks": [
   {
    "ticker": "KXLALIGAGAME-26DEC05VILRSO-VIL",
@@ -89,7 +89,7 @@
    "startTs": 1796450400,
    "lane": "e-lead",
    "verdict": "LEAN",
-   "price": 0.8,
+   "price": 0.81,
    "maxPay": 0.85,
    "url": "https://kalshi.com/markets/kxcs2game/counter-strike-2-game/kxcs2game-26dec050100vitnip",
    "combo": false
@@ -105,19 +105,6 @@
    "price": 0.42,
    "maxPay": 0.47,
    "url": "https://kalshi.com/markets/kxncaafgame/college-football-game/kxncaafgame-26dec05wakemia",
-   "combo": false
-  },
-  {
-   "ticker": "KXEPLGAME-26DEC05MUNCOV-MUN",
-   "yesNo": "No",
-   "side": "NO · Manchester United",
-   "game": "Manchester United FC vs Coventry City FC",
-   "startTs": 1796482800,
-   "lane": "p-dog",
-   "verdict": "LEAN",
-   "price": 0.38,
-   "maxPay": 0.44,
-   "url": "https://kalshi.com/markets/kxeplgame/english-premier-league-game/kxeplgame-26dec05muncov",
    "combo": false
   },
   {
