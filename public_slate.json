@@ -1,7 +1,7 @@
 {
  "source": "precision",
- "ts": 1796482307,
- "updatedAt": "Sat Dec 5 · 6:51 AM PT",
+ "ts": 1796483378,
+ "updatedAt": "Sat Dec 5 · 7:09 AM PT",
  "picks": [
   {
    "ticker": "KXLALIGAGAME-26DEC05VILRSO-VIL",
@@ -79,32 +79,6 @@
    "price": 0.43,
    "maxPay": 0.47,
    "url": "https://kalshi.com/markets/kxncaafgame/college-football-game/kxncaafgame-26dec05wakemia",
-   "combo": false
-  },
-  {
-   "ticker": "KXEPLGAME-26DEC05BOUHUL-BOU",
-   "yesNo": "No",
-   "side": "NO · Bournemouth",
-   "game": "AFC Bournemouth vs Hull City",
-   "startTs": 1796482800,
-   "lane": "p-dog",
-   "verdict": "LEAN",
-   "price": 0.28,
-   "maxPay": 0.37,
-   "url": "https://kalshi.com/markets/kxeplgame/english-premier-league-game/kxeplgame-26dec05bouhul",
-   "combo": false
-  },
-  {
-   "ticker": "KXEPLGAME-26DEC05MUNCOV-MUN",
-   "yesNo": "No",
-   "side": "NO · Manchester United",
-   "game": "Manchester United FC vs Coventry City FC",
-   "startTs": 1796482800,
-   "lane": "p-soccer",
-   "verdict": "LEAN",
-   "price": 0.43,
-   "maxPay": 0.44,
-   "url": "https://kalshi.com/markets/kxeplgame/english-premier-league-game/kxeplgame-26dec05muncov",
    "combo": false
   }
  ]
