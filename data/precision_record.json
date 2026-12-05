@@ -1426,7 +1426,7 @@
    "pro": "OK",
    "startTs": 1796450400,
    "firstTs": 1796425624,
-   "lastSeenTs": 1796434436,
+   "lastSeenTs": 1796435961,
    "status": "open",
    "result": ""
   },
@@ -1454,8 +1454,58 @@
    "lastSeenTs": 1796431545,
    "status": "open",
    "result": ""
+  },
+  "2026-12-04|KXNHLTOTAL-26DEC04BUFVAN-7|YES": {
+   "ticker": "KXNHLTOTAL-26DEC04BUFVAN-7",
+   "side": "YES",
+   "label": "Full Game: Over 6.5 goals scored — YES · Over 6.5 goals scored",
+   "game": "Vancouver Canucks vs Buffalo Sabres",
+   "league": "NHL",
+   "sport": "NHL",
+   "lane": "e-lead",
+   "lanes": [
+    "e-lead"
+   ],
+   "combo": false,
+   "legs": 0,
+   "price": 0.53,
+   "band": "40–54¢",
+   "agree": 1,
+   "verdict": "LEAN",
+   "tier": "proven",
+   "pro": "OK",
+   "startTs": 1796436000,
+   "firstTs": 1796435961,
+   "lastSeenTs": 1796435961,
+   "status": "open",
+   "result": ""
+  },
+  "2026-12-04|KXNHLGAME-26DEC04BUFVAN-BUF|YES": {
+   "ticker": "KXNHLGAME-26DEC04BUFVAN-BUF",
+   "side": "YES",
+   "label": "Buffalo wins — YES · Buffalo",
+   "game": "Vancouver Canucks vs Buffalo Sabres",
+   "league": "NHL",
+   "sport": "NHL",
+   "lane": "e-lead",
+   "lanes": [
+    "e-lead"
+   ],
+   "combo": false,
+   "legs": 0,
+   "price": 0.64,
+   "band": "55–69¢",
+   "agree": 1,
+   "verdict": "LEAN",
+   "tier": "proven",
+   "pro": "GOOD",
+   "startTs": 1796436000,
+   "firstTs": 1796435961,
+   "lastSeenTs": 1796435961,
+   "status": "open",
+   "result": ""
   }
  },
- "updatedTs": 1796434436,
- "updatedAt": "Fri Dec 4 · 5:33 PM PT"
+ "updatedTs": 1796435961,
+ "updatedAt": "Fri Dec 4 · 5:59 PM PT"
 }

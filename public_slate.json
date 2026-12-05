@@ -1,7 +1,7 @@
 {
  "source": "precision",
- "ts": 1796434436,
- "updatedAt": "Fri Dec 4 · 5:33 PM PT",
+ "ts": 1796435961,
+ "updatedAt": "Fri Dec 4 · 5:59 PM PT",
  "picks": [
   {
    "ticker": "KXCS2GAME-26DEC050100LGCNEMI-LGC",
@@ -14,6 +14,32 @@
    "price": 0.42,
    "maxPay": 0.48,
    "url": "https://kalshi.com/markets/kxcs2game/counter-strike-2-game/kxcs2game-26dec050100lgcnemi",
+   "combo": false
+  },
+  {
+   "ticker": "KXNHLTOTAL-26DEC04BUFVAN-7",
+   "yesNo": "Yes",
+   "side": "YES · Over 6.5 goals scored",
+   "game": "Vancouver Canucks vs Buffalo Sabres",
+   "startTs": 1796436000,
+   "lane": "e-lead",
+   "verdict": "LEAN",
+   "price": 0.53,
+   "maxPay": 0.59,
+   "url": "https://kalshi.com/markets/kxnhltotal/nhl-total-goals/kxnhltotal-26dec04bufvan",
+   "combo": false
+  },
+  {
+   "ticker": "KXNHLGAME-26DEC04BUFVAN-BUF",
+   "yesNo": "Yes",
+   "side": "YES · Buffalo",
+   "game": "Vancouver Canucks vs Buffalo Sabres",
+   "startTs": 1796436000,
+   "lane": "e-lead",
+   "verdict": "LEAN",
+   "price": 0.64,
+   "maxPay": 0.68,
+   "url": "https://kalshi.com/markets/kxnhlgame/nhl-game/kxnhlgame-26dec04bufvan",
    "combo": false
   }
  ]
