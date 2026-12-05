@@ -1,34 +1,8 @@
 {
  "source": "precision",
- "ts": 1796431545,
- "updatedAt": "Fri Dec 4 · 4:45 PM PT",
+ "ts": 1796432744,
+ "updatedAt": "Fri Dec 4 · 5:05 PM PT",
  "picks": [
-  {
-   "ticker": "KXNCAAFGAME-26DEC04UTAHTTU-TTU",
-   "yesNo": "Yes",
-   "side": "YES · Texas Tech",
-   "game": "Utah Utes vs Texas Tech Red Raiders",
-   "startTs": 1796432400,
-   "lane": "p-one",
-   "verdict": "STRONG",
-   "price": 0.48,
-   "maxPay": 0.51,
-   "url": "https://kalshi.com/markets/kxncaafgame/college-football-game/kxncaafgame-26dec04utahttu",
-   "combo": false
-  },
-  {
-   "ticker": "KXNCAAFTOTAL-26DEC04UTAHTTU-62",
-   "yesNo": "No",
-   "side": "NO · Over 61.5 points",
-   "game": "Utah Utes vs Texas Tech Red Raiders",
-   "startTs": 1796432400,
-   "lane": "p-one",
-   "verdict": "STRONG",
-   "price": 0.47,
-   "maxPay": 0.57,
-   "url": "https://kalshi.com/markets/kxncaaftotal/college-football-total-points/kxncaaftotal-26dec04utahttu",
-   "combo": false
-  },
   {
    "ticker": "KXCS2GAME-26DEC050100LGCNEMI-LGC",
    "yesNo": "Yes",
@@ -40,19 +14,6 @@
    "price": 0.42,
    "maxPay": 0.48,
    "url": "https://kalshi.com/markets/kxcs2game/counter-strike-2-game/kxcs2game-26dec050100lgcnemi",
-   "combo": false
-  },
-  {
-   "ticker": "KXNCAAFSPREAD-26DEC04UTAHTTU-UTAH3",
-   "yesNo": "No",
-   "side": "NO · Utah wins by over 2.5 points",
-   "game": "Utah Utes vs Texas Tech Red Raiders",
-   "startTs": 1796432400,
-   "lane": "e-lead",
-   "verdict": "GOOD",
-   "price": 0.54,
-   "maxPay": 0.6,
-   "url": "https://kalshi.com/markets/kxncaafspread/college-football-spread/kxncaafspread-26dec04utahttu",
    "combo": false
   }
  ]
