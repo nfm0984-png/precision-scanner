@@ -1327,7 +1327,7 @@
    "pro": "OK",
    "startTs": 1796450400,
    "firstTs": 1796409791,
-   "lastSeenTs": 1796446237,
+   "lastSeenTs": 1796447135,
    "status": "open",
    "result": ""
   },
@@ -1431,7 +1431,7 @@
    "pro": "OK",
    "startTs": 1796450400,
    "firstTs": 1796425624,
-   "lastSeenTs": 1796446237,
+   "lastSeenTs": 1796447135,
    "status": "open",
    "result": ""
   },
@@ -1535,7 +1535,7 @@
    "pro": "CAUTION",
    "startTs": 1796499900,
    "firstTs": 1796441624,
-   "lastSeenTs": 1796446237,
+   "lastSeenTs": 1796447135,
    "status": "open",
    "result": ""
   },
@@ -1561,7 +1561,7 @@
    "pro": "OK",
    "startTs": 1796491800,
    "firstTs": 1796441624,
-   "lastSeenTs": 1796446237,
+   "lastSeenTs": 1796447135,
    "status": "open",
    "result": ""
   },
@@ -1587,7 +1587,7 @@
    "pro": "OK",
    "startTs": 1796479200,
    "firstTs": 1796441624,
-   "lastSeenTs": 1796446237,
+   "lastSeenTs": 1796447135,
    "status": "open",
    "result": ""
   },
@@ -1613,7 +1613,7 @@
    "pro": "CAUTION",
    "startTs": 1796491800,
    "firstTs": 1796441624,
-   "lastSeenTs": 1796446237,
+   "lastSeenTs": 1796447135,
    "status": "open",
    "result": ""
   },
@@ -1638,7 +1638,7 @@
    "pro": "OK",
    "startTs": 1796517000,
    "firstTs": 1796441624,
-   "lastSeenTs": 1796446237,
+   "lastSeenTs": 1796447135,
    "status": "open",
    "result": ""
   },
@@ -1663,7 +1663,7 @@
    "pro": "GOOD",
    "startTs": 1796499900,
    "firstTs": 1796441624,
-   "lastSeenTs": 1796446237,
+   "lastSeenTs": 1796447135,
    "status": "open",
    "result": ""
   },
@@ -1688,7 +1688,7 @@
    "pro": "CAUTION",
    "startTs": 1796490000,
    "firstTs": 1796441624,
-   "lastSeenTs": 1796446237,
+   "lastSeenTs": 1796447135,
    "status": "open",
    "result": ""
   },
@@ -1792,11 +1792,37 @@
    "pro": "OK",
    "startTs": 1796499900,
    "firstTs": 1796446237,
-   "lastSeenTs": 1796446237,
+   "lastSeenTs": 1796447135,
+   "status": "open",
+   "result": ""
+  },
+  "2026-12-05|KXLALIGATOTAL-26DEC05BARRCC-4|NO": {
+   "ticker": "KXLALIGATOTAL-26DEC05BARRCC-4",
+   "side": "NO",
+   "label": "Will over 3.5 goals be scored? — NO · Over 3.5 goals scored",
+   "game": "Barcelona vs Celta Vigo",
+   "league": "LAL",
+   "sport": "Soccer",
+   "lane": "p-soccer",
+   "lanes": [
+    "p-soccer",
+    "p-one"
+   ],
+   "combo": false,
+   "legs": 0,
+   "price": 0.48,
+   "band": "40–54¢",
+   "agree": 1,
+   "verdict": "STRONG",
+   "tier": "proven",
+   "pro": "OK",
+   "startTs": 1796500800,
+   "firstTs": 1796447135,
+   "lastSeenTs": 1796447135,
    "status": "open",
    "result": ""
   }
  },
- "updatedTs": 1796446237,
- "updatedAt": "Fri Dec 4 · 8:50 PM PT"
+ "updatedTs": 1796447135,
+ "updatedAt": "Fri Dec 4 · 9:05 PM PT"
 }

@@ -1,7 +1,7 @@
 {
  "source": "precision",
- "ts": 1796446237,
- "updatedAt": "Fri Dec 4 · 8:50 PM PT",
+ "ts": 1796447135,
+ "updatedAt": "Fri Dec 4 · 9:05 PM PT",
  "picks": [
   {
    "ticker": "KXLIGUE1GAME-26DEC05ASMANG-ANG",
@@ -40,6 +40,19 @@
    "price": 0.54,
    "maxPay": 0.59,
    "url": "https://kalshi.com/markets/kxlaliga2total/point-total/kxlaliga2total-26dec05andovi",
+   "combo": false
+  },
+  {
+   "ticker": "KXLALIGATOTAL-26DEC05BARRCC-4",
+   "yesNo": "No",
+   "side": "NO · Over 3.5 goals scored",
+   "game": "Barcelona vs Celta Vigo",
+   "startTs": 1796500800,
+   "lane": "p-soccer",
+   "verdict": "STRONG",
+   "price": 0.48,
+   "maxPay": 0.52,
+   "url": "https://kalshi.com/markets/kxlaligatotal/la-liga-total/kxlaligatotal-26dec05barrcc",
    "combo": false
   },
   {
@@ -102,7 +115,7 @@
    "startTs": 1796450400,
    "lane": "p-one",
    "verdict": "LEAN",
-   "price": 0.42,
+   "price": 0.43,
    "maxPay": 0.48,
    "url": "https://kalshi.com/markets/kxcs2game/counter-strike-2-game/kxcs2game-26dec050100lgcnemi",
    "combo": false
