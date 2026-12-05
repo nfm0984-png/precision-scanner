@@ -1564,7 +1564,7 @@
    "pro": "OK",
    "startTs": 1796491800,
    "firstTs": 1796441624,
-   "lastSeenTs": 1796449070,
+   "lastSeenTs": 1796450493,
    "status": "open",
    "result": ""
   },
@@ -1590,7 +1590,7 @@
    "pro": "OK",
    "startTs": 1796479200,
    "firstTs": 1796441624,
-   "lastSeenTs": 1796449070,
+   "lastSeenTs": 1796450493,
    "status": "open",
    "result": ""
   },
@@ -1641,7 +1641,7 @@
    "pro": "OK",
    "startTs": 1796517000,
    "firstTs": 1796441624,
-   "lastSeenTs": 1796449070,
+   "lastSeenTs": 1796450493,
    "status": "open",
    "result": ""
   },
@@ -1691,7 +1691,7 @@
    "pro": "CAUTION",
    "startTs": 1796490000,
    "firstTs": 1796441624,
-   "lastSeenTs": 1796449070,
+   "lastSeenTs": 1796450493,
    "status": "open",
    "result": ""
   },
@@ -1717,7 +1717,7 @@
    "pro": "OK",
    "startTs": 1796491800,
    "firstTs": 1796442581,
-   "lastSeenTs": 1796445350,
+   "lastSeenTs": 1796450493,
    "status": "open",
    "result": ""
   },
@@ -1743,7 +1743,7 @@
    "pro": "CAUTION",
    "startTs": 1796482800,
    "firstTs": 1796442581,
-   "lastSeenTs": 1796443476,
+   "lastSeenTs": 1796450493,
    "status": "open",
    "result": ""
   },
@@ -1769,7 +1769,7 @@
    "pro": "CAUTION",
    "startTs": 1796482800,
    "firstTs": 1796443476,
-   "lastSeenTs": 1796445350,
+   "lastSeenTs": 1796450493,
    "status": "open",
    "result": ""
   },
@@ -1795,7 +1795,7 @@
    "pro": "OK",
    "startTs": 1796499900,
    "firstTs": 1796446237,
-   "lastSeenTs": 1796449070,
+   "lastSeenTs": 1796450493,
    "status": "open",
    "result": ""
   },
@@ -1821,11 +1821,36 @@
    "pro": "OK",
    "startTs": 1796500800,
    "firstTs": 1796447135,
-   "lastSeenTs": 1796449070,
+   "lastSeenTs": 1796450493,
+   "status": "open",
+   "result": ""
+  },
+  "2026-12-05|KXNBASPREAD-26DEC05MEMPOR-POR4|YES": {
+   "ticker": "KXNBASPREAD-26DEC05MEMPOR-POR4",
+   "side": "YES",
+   "label": "Portland wins by over 3.5 points — YES · Portland wins by over 3.5 points",
+   "game": "Portland Trail Blazers vs Memphis Grizzlies",
+   "league": "NBA",
+   "sport": "NBA",
+   "lane": "e-lead",
+   "lanes": [
+    "e-lead"
+   ],
+   "combo": false,
+   "legs": 0,
+   "price": 0.51,
+   "band": "40–54¢",
+   "agree": 1,
+   "verdict": "GOOD",
+   "tier": "proven",
+   "pro": "OK",
+   "startTs": 1796526000,
+   "firstTs": 1796450493,
+   "lastSeenTs": 1796450493,
    "status": "open",
    "result": ""
   }
  },
- "updatedTs": 1796449070,
- "updatedAt": "Fri Dec 4 · 9:37 PM PT"
+ "updatedTs": 1796450493,
+ "updatedAt": "Fri Dec 4 · 10:01 PM PT"
 }
