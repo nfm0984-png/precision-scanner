@@ -467,6 +467,7 @@
     ["coming", "Starting Soon", coming.length],
     ["money", "Combo Picks", tapeRows().length],
     ["score", "Scorecard"],
+    ["learner", "Learner"],
     ["picks", "Top picks", picks.length],
     ["deck", "On deck", deck.length],
     ["backed", "Backed 2+", qualifying.filter(backed2).length],
@@ -482,12 +483,12 @@
     ["how", "How it works"]
   ];
   var tabs = primaryTabs.concat(moreTabs);
-  var alias = { golden: "all", upcoming: "coming", starting: "coming", soon: "coming", kalshi: "all", big: "money", biggest: "money", "big-money": "money", "combo-picks": "money", combopicks: "money", "whale-combos": "combos", "big-whale-combos": "combos", scorecard: "score" };
+  var alias = { golden: "all", upcoming: "coming", starting: "coming", soon: "coming", kalshi: "all", big: "money", biggest: "money", "big-money": "money", "combo-picks": "money", combopicks: "money", "whale-combos": "combos", "big-whale-combos": "combos", scorecard: "score", learning: "learner", "learning-bot": "learner" };
   var start = (location.hash || "#ranked").slice(1);
   if (alias[start]) start = alias[start];
   var feeds = D.feeds || {};
   var MORE_KEYS = {}; moreTabs.forEach(function (t) { MORE_KEYS[t[0]] = true; });
-  // Main bar: Ranked (default), Combo Picks, Starting Soon, Scorecard. Everything else stays one tap away under More.
+  // Main bar: Ranked (default), Combo Picks, Starting Soon, Scorecard. Learner (paper learning bot, display only) is the first tab under More: a fifth pill wraps the phone bar to three rows. Everything else stays one tap away under More.
   var mainKeys = ["ranked", "money", "coming", "score"];
   var mainTabs = mainKeys.map(function (k) { return tabs.filter(function (t) { return t[0] === k; })[0]; });
   var restTabs = tabs.filter(function (t) { return mainKeys.indexOf(t[0]) < 0; });
@@ -566,9 +567,21 @@
     '<h2 class="sec">OrcaLayer this scan</h2><div class="card tw"><div class="note">' + (O.calls || 0) + " live calls · " + (O.cached || 0) + " from cache" + (O.smTrackSports != null ? " · smart-money lean has been right " + O.smTrackSports + "% in sports" : "") + '</div><table class="t"><tr><th>Endpoint</th><th>Live</th><th>Cached</th><th>Errors</th></tr>' +
     Object.keys(O.endpoints || {}).map(function (k) { var e = O.endpoints[k]; return "<tr><td>" + esc(k) + "</td><td>" + e.calls + "</td><td>" + e.cached + "</td><td>" + e.errors + "</td></tr>"; }).join("") + "</table></div>" +
     '<p class="note">Feed: Polymarket Scanner ' + esc((D.feeds || {}).poly || "—") + ". Paper/display only — nothing here places a bet.</p></section>";
+  // Learner tab (display only): this scanner's own paper learning bot. Data comes from the public Learning Bot site; nothing here changes a pick.
+  html += '<section data-panel="learner" hidden><div id="learner-mount"></div></section>';
   html += "</div>";
   document.getElementById("root").innerHTML = html;
+  var learnerOn = false;
+  function mountLearner() {
+    if (learnerOn) return; learnerOn = true;
+    var go = function () { var el = document.getElementById("learner-mount"); if (el && window.LearnerTab) window.LearnerTab.mount(el, { feed: "kalshi_scanner", theme: "kalshi" }); };
+    if (window.LearnerTab) return go();
+    var sc = document.createElement("script"); sc.src = "learner.js?v=1"; sc.onload = go;
+    sc.onerror = function () { learnerOn = false; var el = document.getElementById("learner-mount"); if (el) el.innerHTML = '<div class="empty">Could not load the Learner tab. Pull to refresh.</div>'; };
+    document.body.appendChild(sc);
+  }
   function show(t) {
+    if (t === "learner") mountLearner();
     document.querySelectorAll(".tabs button[data-tab]").forEach(function (b) { b.setAttribute("aria-selected", String(b.getAttribute("data-tab") === t)); });
     document.querySelectorAll("[data-panel]").forEach(function (p) { p.hidden = p.getAttribute("data-panel") !== t; });
     var mt = document.getElementById("more-toggle"), mp = document.getElementById("more-tabs");
